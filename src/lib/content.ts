@@ -309,6 +309,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'hewitt-hewitt',
+    name: 'Hewitt & Hewitt',
+    type: 'Bestelplatform',
+    sector: 'Restaurant met bezorging en afhalen',
+    url: 'https://hewitt-hewitt.nl/',
+    desktop: '/img/hh-desktop.webp',
+    mobile: '/img/hh-mobile.webp',
+    accent: '#2F6B3F',
+    summary: 'Eigen bestelplatform voor een restaurant: online bestellen, bezorgen en afhalen, betalen via iDEAL, zonder commissie per bestelling.',
+    goal: 'Minder afhankelijk zijn van bestelplatforms met commissie en vaste klanten direct laten bestellen onder de eigen naam.',
+    built: ['Online menu, bestellen en afrekenen via Mollie (iDEAL)', 'Bezorgen of afhalen, met melding en bon in de keuken', 'Beheeromgeving: bestellingen, producten en omzet met Excel-export', 'Bevestigingsmails vanaf het eigen domein'],
+    services: ['web-apps', 'websites-laten-maken']
+  },
+  {
     slug: 'sg-onderneming',
     name: 'SG Onderneming',
     type: 'Website',

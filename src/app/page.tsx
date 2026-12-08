@@ -4,6 +4,7 @@ import Hero from '@/components/home/Hero';
 import ServicesGrid from '@/components/home/ServicesGrid';
 import FlowStory from '@/components/home/FlowStory';
 import ProjectsRail from '@/components/home/ProjectsRail';
+import CaseHighlight from '@/components/home/CaseHighlight';
 import Process from '@/components/home/Process';
 import Marquee from '@/components/Marquee';
 import Counter from '@/components/Counter';
@@ -28,6 +29,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <CaseHighlight />
 
       <section className="border-y border-line bg-white/60 py-7 backdrop-blur">
         <Marquee
