@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, CalendarCheck, Check, MessageCircle, Star } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Check, MessageCircle } from 'lucide-react';
 import { useRef, type PointerEvent } from 'react';
 import { BrowserFrame, ScreenCard } from '../Frames';
 import { site } from '@/lib/site';
@@ -69,7 +69,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.08, delayChildren: 1.2 } } }} className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[14px] text-muted">
-            {['100+ websites in 5 jaar', 'Werk vanaf €100', 'Geen contracten', 'Directe lijn'].map((t) => (
+            {['5 jaar ervaring', 'Website vanaf €350', 'Hosting en onderhoud geregeld', 'Directe lijn'].map((t) => (
               <motion.li key={t} variants={{ h: { opacity: 0, y: 8 }, s: { opacity: 1, y: 0 } }} className="flex items-center gap-2">
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-accent-50 text-accent"><Check size={12} strokeWidth={3} /></span>{t}
               </motion.li>
@@ -94,10 +94,10 @@ export default function Hero() {
               <Float><div className="card flex items-center gap-3 rounded-2xl px-4 py-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#16a34a] text-white"><MessageCircle size={17} /></span><span className="leading-tight"><b className="block text-[13px]">Nieuwe aanvraag</b><span className="text-[12px] text-muted">via WhatsApp · nu</span></span></div></Float>
             </motion.div>
             <motion.div style={l2} initial={{ opacity: 0, scale: 0.8, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 1.6, type: 'spring', stiffness: 160, damping: 16 }} className="absolute bottom-[12%] left-[2%] origin-bottom-left scale-[.82] sm:left-[6%] sm:scale-100">
-              <Float delay={1.2}><div className="card flex items-center gap-3 rounded-2xl px-4 py-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white"><CalendarCheck size={17} /></span><span className="leading-tight"><b className="block text-[13px]">Afspraak ingepland</b><span className="text-[12px] text-muted">do 12 nov · 11:00</span></span></div></Float>
+              <Float delay={1.2}><div className="card flex items-center gap-3 rounded-2xl px-4 py-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white"><CalendarCheck size={17} /></span><span className="leading-tight"><b className="block text-[13px]">Afspraak ingepland</b><span className="text-[12px] text-muted">morgen · 11:00</span></span></div></Float>
             </motion.div>
             <motion.div style={l1} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, type: 'spring', stiffness: 160, damping: 16 }} className="absolute right-[0%] top-[-2%] hidden md:block">
-              <Float delay={0.6}><div className="card flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px]"><span className="flex text-[#f5a524]">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span><b>100+</b> websites live</div></Float>
+              <Float delay={0.6}><div className="card flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px]"><b>Eerst zien,</b> dan beslissen</div></Float>
             </motion.div>
           </motion.div>
         </motion.div>

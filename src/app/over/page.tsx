@@ -11,7 +11,7 @@ import { LogoMark } from '@/components/Logo';
 
 export const metadata: Metadata = {
   title: 'Over Lorvex: AI tech company en webbureau uit Alkmaar',
-  description: 'Lorvex is een AI tech company uit Alkmaar, opgericht door developer Robert Rocha. 100+ websites in 5 jaar. Websites, apps, SaaS en AI-oplossingen voor het mkb.',
+  description: 'Lorvex is een AI tech company uit Alkmaar, opgericht door developer Robert Rocha, met 5 jaar ervaring. Websites, apps, SaaS en AI-oplossingen voor het mkb.',
   alternates: { canonical: '/over' }
 };
 
@@ -21,8 +21,8 @@ const facts = [
   ['Vestiging', 'Alkmaar, Noord-Holland'],
   ['Werkgebied', 'Alkmaar, Heiloo, Heerhugowaard, Castricum, Bergen, Langedijk, Schagen, Den Helder en online in heel Nederland'],
   ['Oprichter', 'Robert Rocha, developer en systeembeheerder'],
-  ['Ervaring', 'Meer dan 100 websites en platformen in 5 jaar'],
-  ['Werkwijze', 'Vaste prijs per klus, werk vanaf €100, geen contracten of vaste kosten'],
+  ['Ervaring', '5 jaar als developer en systeembeheerder'],
+  ['Werkwijze', 'Gratis voorbeeldontwerp, daarna een vast pakket: website vanaf €350, hosting en onderhoud per maand'],
   ['Contact', '+31 6 28669488 (bellen en WhatsApp)']
 ];
 
@@ -32,7 +32,7 @@ const values = [
   { icon: Server, t: 'Techniek geregeld', d: 'Als systeembeheerder regel ik ook hosting, mail, data en beveiliging.' },
   { icon: Sparkles, t: 'Slim automatiseren', d: 'AI-agents en koppelingen waar ze je echt tijd besparen.' },
   { icon: Code2, t: 'Modern en snel', d: 'React, Next.js, Node.js en Docker. Gebouwd om lang mee te gaan.' },
-  { icon: Wrench, t: 'Blijven helpen', d: 'Geen contract, wel een directe lijn. Bel wanneer je me nodig hebt.' }
+  { icon: Wrench, t: 'Blijven helpen', d: 'Onderhoud inbegrepen en een directe lijn. Bel wanneer je me nodig hebt.' }
 ];
 
 export default function Over() {
@@ -49,7 +49,7 @@ export default function Over() {
           <div className="grid gap-5 text-[17px] leading-[1.75] text-muted">
             <p>Lorvex is een AI tech company en webbureau uit Alkmaar. We ontwerpen en bouwen websites, web apps, SaaS-platformen en apps, en we zetten AI in waar het ondernemers echt tijd en klanten oplevert: een assistent die WhatsApp-berichten beantwoordt, een agent die afspraken in de agenda zet of software die administratie overneemt.</p>
             <p>We werken voor het mkb in Alkmaar en de rest van Noord-Holland: installateurs, bouwbedrijven, salons, coaches, praktijken en startende SaaS-bedrijven. Klein genoeg om direct bereikbaar te zijn, technisch sterk genoeg om ook complexe platformen te bouwen en te beheren.</p>
-            <p>Onze werkwijze is simpel. Geen contracten en geen vaste maandkosten. Je krijgt eerst een gratis voorbeeld, daarna een vaste prijs per klus. Werk begint vanaf €100. En na de livegang bel of app je gewoon wanneer je ons nodig hebt.</p>
+            <p>De werkwijze is simpel. Je krijgt eerst een gratis voorbeeld. Kies je daarna voor Lorvex, dan betaal je de bouw eenmalig en één vast maandbedrag voor hosting, mail en onderhoud. Een website begint bij €350. En na de livegang bel of app je gewoon wanneer je me nodig hebt.</p>
           </div>
         </Reveal>
       </section>
@@ -65,12 +65,12 @@ export default function Over() {
           <p className="eyebrow">De oprichter</p>
           <SplitHeading text="Hoi, ik ben *Robert*." className="h2 mt-4" />
           <Reveal delay={0.15}>
-            <p className="lead mt-8">Ik ben 24 en kom uit {site.city}. Ik heb een opleiding als developer en kennis van technische systemen vanuit mijn werk als systeembeheerder. De afgelopen vijf jaar bouwde ik meer dan honderd websites.</p>
+            <p className="lead mt-8">Ik ben 24 en kom uit {site.city}. Ik heb een opleiding als developer en kennis van technische systemen vanuit mijn werk als systeembeheerder. De afgelopen vijf jaar bouwde ik websites, web apps en SaaS voor ondernemers.</p>
             <p className="lead mt-5">Ik ontwerp en bouw zelf. Websites, web apps, SaaS en apps, en de systemen erachter. Ik moderniseer bestaande software, koppel API&apos;s en zet AI-agents in waar dat tijd bespaart.</p>
             <p className="lead mt-5">Ik kijk niet alleen naar hoe iets eruitziet, maar naar wat het oplevert: meer aanvragen, minder gemiste klanten en minder handwerk.</p>
           </Reveal>
           <div className="mt-12 grid grid-cols-3 gap-6">
-            {[{ n: 100, s: '+', l: 'websites' }, { n: 5, s: '', l: 'jaar ervaring' }, { n: 24, s: '', l: 'jaar, uit Alkmaar' }].map((x) => (
+            {[{ n: 5, s: '', l: 'uitgelichte projecten' }, { n: 5, s: '', l: 'jaar ervaring' }, { n: 24, s: '', l: 'jaar, uit Alkmaar' }].map((x) => (
               <Reveal key={x.l}>
                 <p className="text-[clamp(44px,4.6vw,72px)] font-semibold leading-none tracking-[-0.04em]" style={{ fontStretch: '110%' }}><Counter to={x.n} suffix={x.s} /></p>
                 <p className="mt-2 text-[14px] text-muted">{x.l}</p>

@@ -54,12 +54,14 @@ Prijzen lopen in Nederland ver uiteen, van een paar honderd euro tot vele duizen
 
 Bij Lorvex werken we met duidelijke prijzen:
 
-- een simpele site tot 3 pagina's: €100;
-- een website: maximaal €250;
-- een webshop: ongeveer €500;
-- een web app of SaaS: ongeveer €750.
+- Start: website van 4 pagina's, €350 eenmalig en €25 per maand;
+- Groei: website tot 8 pagina's met lokale SEO, €750 en €49 per maand;
+- Webshop: tot 100 producten met iDEAL, €1.495 en €79 per maand;
+- CRM, ERP en platformen op maat: vanaf €2.950.
 
-Werk begint vanaf €100. Je zit nergens aan vast: geen contracten en geen vaste kosten. Wil je weten waar de prijs van een website in het algemeen van afhangt? Lees dan [wat een website laten maken kost](/kennisbank/wat-kost-een-website-laten-maken).
+Het maandbedrag dekt hosting, domein, mail, back-ups en onderhoud. Alle prijzen zijn excl. btw. Bekijk alle [pakketten en prijzen](/prijzen).
+
+Je ziet eerst gratis een voorbeeld en beslist daarna. Wil je weten waar de prijs van een website in het algemeen van afhangt? Lees dan [wat een website laten maken kost](/kennisbank/wat-kost-een-website-laten-maken).
 
 ## Vragen die je altijd stelt voordat je kiest
 

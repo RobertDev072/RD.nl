@@ -37,6 +37,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error('concept action failed', e instanceof Error ? e.message : e);
-    return NextResponse.json({ error: 'Er ging iets mis. Mail gerust naar rb085@icloud.com.' }, { status: 500 });
+    return NextResponse.json({ error: 'Er ging iets mis. Mail gerust naar lorvexweb@gmail.com.' }, { status: 500 });
   }
 }

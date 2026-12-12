@@ -28,7 +28,7 @@ export default function ConceptResponse({ slug, name }: { slug: string; name: st
 
   const no = async () => {
     setState('busy');
-    try { await send({ action: 'opt_out' }); setState('no'); } catch { setState('idle'); setError('Er ging iets mis. Mail gerust naar rb085@icloud.com.'); }
+    try { await send({ action: 'opt_out' }); setState('no'); } catch { setState('idle'); setError('Er ging iets mis. Mail gerust naar lorvexweb@gmail.com.'); }
   };
 
   if (state === 'yes') return <div className="card p-8 text-[17px]"><b>Bedankt!</b> Robert van Lorvex neemt snel contact met u op over het ontwerp voor {name}.</div>;
@@ -38,7 +38,7 @@ export default function ConceptResponse({ slug, name }: { slug: string; name: st
     <div className="card grid gap-5 p-[clamp(24px,3.5vw,44px)]">
       <div>
         <p className="text-[26px] font-semibold">Spreekt dit ontwerp u aan?</p>
-        <p className="mt-2 text-[15px] text-muted">Eerst zien, dan beslissen. Geen contracten, werk vanaf €100. Laat uw gegevens achter en Robert neemt contact op.</p>
+        <p className="mt-2 text-[15px] text-muted">Eerst zien, dan beslissen. Een website begint bij €350, met hosting en onderhoud in één maandbedrag. Laat uw gegevens achter en Robert neemt contact op.</p>
       </div>
       <form onSubmit={yes} className="grid gap-4" noValidate>
         <div className="grid gap-4 sm:grid-cols-3">

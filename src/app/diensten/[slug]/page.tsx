@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div>
             <p className="eyebrow">Wat je krijgt</p>
             <SplitHeading text="Alles erin, *niets* vergeten." className="h2 mt-4 text-[clamp(38px,4.4vw,72px)]" />
-            <Reveal delay={0.2}><p className="lead mt-6 max-w-[46ch]">Werk begint vanaf €100. Geen contracten en geen vaste kosten: je krijgt vooraf een prijs per klus.</p></Reveal>
+            <Reveal delay={0.2}><p className="lead mt-6 max-w-[46ch]">Een website begint bij €350. Hosting, mail en onderhoud zitten in één vast maandbedrag, zodat je nergens zelf naar om hoeft te kijken.</p></Reveal>
           </div>
           <ul className="grid content-start gap-3 sm:grid-cols-2">
             {s.includes.map((x, i) => (

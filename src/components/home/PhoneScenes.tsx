@@ -152,7 +152,7 @@ function SceneChat({ step }: { step: number }) {
         {step >= 4 && (
           <motion.div initial={{ y: -90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5, type: 'spring', stiffness: 220, damping: 22 }} className="absolute inset-x-2.5 top-11 z-20 flex items-center gap-3 rounded-[18px] bg-white/90 p-3 shadow-[0_18px_40px_-14px_rgba(0,0,0,.4)] backdrop-blur">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white"><CalendarCheck size={17} /></span>
-            <span className="leading-tight"><b className="block text-[12.5px]">Agenda · nu</b><span className="text-[12px] text-muted">Knippen · do 12 nov, 11:00</span></span>
+            <span className="leading-tight"><b className="block text-[12.5px]">Agenda · nu</b><span className="text-[12px] text-muted">Knippen · morgen, 11:00</span></span>
             <Check size={16} className="ml-auto text-[#16a34a]" />
           </motion.div>
         )}

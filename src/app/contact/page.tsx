@@ -7,14 +7,14 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact: bel of app Lorvex in Alkmaar',
-  description: `Directe lijn met Robert van Lorvex. Bel of app ${site.phone}. Geen contracten, geen vaste kosten, werk vanaf €100.`,
+  description: `Directe lijn met Robert van Lorvex. Bel of app ${site.phone}. Website vanaf €350, hosting en onderhoud inbegrepen.`,
   alternates: { canonical: '/contact' }
 };
 
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Bel me wanneer je me *nodig* hebt." intro="Geen ticketsysteem en geen accountmanager. Je spreekt mij direct. Werk begint vanaf €100, zonder contract of vaste kosten." />
+      <PageHero eyebrow="Contact" title="Bel me wanneer je me *nodig* hebt." intro="Geen ticketsysteem en geen accountmanager. Je spreekt mij direct. Een website begint bij €350, met hosting en onderhoud in één maandbedrag." />
       <section className="wrap grid gap-10 pb-[clamp(96px,12vw,170px)] lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
         <div className="grid content-start gap-4">
           <Reveal>

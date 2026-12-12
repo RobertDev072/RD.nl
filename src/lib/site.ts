@@ -12,7 +12,7 @@ export const site = {
   region: 'Noord-Holland',
   areas: ['Alkmaar', 'Heiloo', 'Heerhugowaard', 'Castricum', 'Bergen', 'Langedijk', 'Schagen', 'Den Helder'],
   tagline: 'Websites, web apps, SaaS, apps en AI-automatisering uit Alkmaar',
-  description: 'Lorvex is een AI tech company uit Alkmaar. We bouwen websites, web apps, SaaS, apps en AI-oplossingen voor ondernemers in Noord-Holland. Werk vanaf €100, geen contracten.',
+  description: 'Lorvex is een AI tech company uit Alkmaar. We bouwen websites, web apps, SaaS, apps en AI-oplossingen voor ondernemers in Noord-Holland. Website vanaf €350, hosting en onderhoud inbegrepen.',
   geo: { lat: 52.6324, lng: 4.7534 }
 };
 

@@ -210,7 +210,7 @@ function CardBody({ i }: { i: number }) {
   return (
     <div>
       <div className="rounded-2xl bg-accent p-4 text-white">
-        <span className="text-[12px] text-white/70">Donderdag 12 november</span>
+        <span className="text-[12px] text-white/70">Morgen</span>
         <p className="text-[20px] font-semibold tracking-tight">11:00 · Knippen · Sanne</p>
       </div>
       <ul className="mt-3 grid gap-2 text-[13.5px]">
