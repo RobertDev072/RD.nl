@@ -27,7 +27,7 @@ export default function Footer() {
               <LogoFull className="h-[46px] w-auto" />
             </Link>
             <p className="mt-5 text-[15px] leading-relaxed text-white/60">
-              Lorvex is een AI tech company uit {site.city}. We bouwen websites, web apps, SaaS, apps en AI-oplossingen. Geen contracten, geen vaste kosten, één directe lijn.
+              Lorvex is een AI tech company uit {site.city}. We bouwen websites, web apps, SaaS, apps en AI-oplossingen. Heldere pakketten, alles geregeld, één directe lijn.
             </p>
           </div>
           <FooterCol title="Diensten" items={services.map((s) => ({ href: `/diensten/${s.slug}`, label: s.menu }))} />
@@ -39,6 +39,7 @@ export default function Footer() {
               { href: '/over', label: 'Over Lorvex' },
               { href: '/website-check', label: 'Gratis website-check' },
               { href: '/kennisbank', label: 'Kennisbank' },
+              { href: '/prijzen', label: 'Prijzen en pakketten' },
               { href: '/contact', label: 'Contact' },
               { href: '/diensten', label: 'Alle diensten' }
             ]}
@@ -55,7 +56,7 @@ export default function Footer() {
               <a href={`mailto:${legal.email}`} className="hover:text-white">{legal.email}</a> ·{' '}
               <Link href="/privacy" className="hover:text-white">Privacyverklaring</Link>
             </span>
-            <span>Werk vanaf €100 · Geen contracten · Geen vaste kosten</span>
+            <span>Website vanaf €350 · Hosting en onderhoud inbegrepen · Prijzen excl. btw</span>
           </div>
         </div>
       </div>

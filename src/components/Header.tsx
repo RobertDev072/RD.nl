@@ -11,6 +11,7 @@ import { LogoCompact } from './Logo';
 
 const links = [
   { href: '/projecten', label: 'Projecten' },
+  { href: '/prijzen', label: 'Prijzen' },
   { href: '/automatisering', label: 'Automatisering' },
   { href: '/kennisbank', label: 'Kennisbank' },
   { href: '/over', label: 'Over' },

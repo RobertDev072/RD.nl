@@ -9,7 +9,7 @@ const clean = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
 export const legal = {
   tradeName: 'Lorvex',
   owner: 'Robert Rocha',
-  email: 'rb085@icloud.com',
+  email: 'lorvexweb@gmail.com',
   phone: '+31 6 28669488',
   city: 'Alkmaar',
   kvk: clean(process.env.NEXT_PUBLIC_LEGAL_KVK),

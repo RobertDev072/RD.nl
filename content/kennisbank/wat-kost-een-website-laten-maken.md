@@ -17,7 +17,7 @@ Bij een website heb je te maken met twee soorten kosten.
 
 **Terugkerende kosten** betaal je om de site online te houden: je domeinnaam, hosting en eventueel zakelijke mailboxen. Een .nl-domein kost meestal niet meer dan een paar tientjes per jaar. Hosting varieert van gratis voor eenvoudige sites tot een vast bedrag per maand voor grotere platformen.
 
-Let goed op abonnementen die alles bundelen. Een vast bedrag per maand lijkt overzichtelijk, maar na een paar jaar betaal je vaak veel meer dan voor een site die gewoon van jou is.
+Een vast bedrag per maand voor hosting en onderhoud is overzichtelijk, zolang je weet wat erin zit. Vraag na wat het maandbedrag dekt, of de website van jou blijft en of je je domein kosteloos meeneemt als je stopt.
 
 ## Waar hangt de prijs van af?
 
@@ -50,7 +50,7 @@ Een snelle site met een nette technische basis is het begin. Wil je bovenaan sta
 
 ## Hoe Lorvex het aanpakt
 
-Bij Lorvex begint werk vanaf €100. Je krijgt vooraf een vaste prijs per klus, zonder contract en zonder vaste maandkosten. Je ziet eerst gratis een voorbeeld van je nieuwe site, zodat je weet waar je aan begint. Na de livegang blijven we bereikbaar: heb je een aanpassing nodig, dan bel of app je gewoon.
+Bij Lorvex begint een website van 4 pagina's bij €350, plus €25 per maand voor hosting, domein, mail en onderhoud. Alle pakketten staan op de [prijzenpagina](/prijzen). Je ziet eerst gratis een voorbeeld van je nieuwe site, zodat je weet waar je aan begint. Na de livegang blijven we bereikbaar: heb je een aanpassing nodig, dan bel of app je gewoon.
 
 Het domein en de site zijn van jou. Wil je dat wij domein, mail en hosting regelen, dan kan dat, maar het hoeft niet.
 

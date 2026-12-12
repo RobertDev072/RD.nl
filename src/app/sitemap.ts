@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/diensten', 0.9, 'monthly'],
     ['/kennisbank', 0.8, 'weekly'],
     ['/projecten', 0.8, 'monthly'],
+    ['/prijzen', 0.9, 'monthly'],
     ['/automatisering', 0.8, 'monthly'],
     ['/over', 0.7, 'monthly'],
     ['/contact', 0.7, 'yearly'],

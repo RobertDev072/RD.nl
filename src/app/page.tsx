@@ -17,7 +17,7 @@ import ArticleCard from '@/components/ArticleCard';
 import { LogoMark } from '@/components/Logo';
 
 const faq = [
-  { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Werk begint vanaf €100. Je krijgt vooraf een prijs per klus. Geen contracten en geen vaste maandkosten.' },
+  { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Een website van 4 pagina’s begint bij €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud. Op de prijzenpagina zie je alle pakketten, van website tot webshop, CRM en ERP.' },
   { q: 'Bouw je ook web apps, SaaS en apps?', a: 'Ja. Van klantportaal en boekingssysteem tot SaaS-platform en mobiele app, met koppelingen en automatisering.' },
   { q: 'Zorg je dat ik gevonden word in Google?', a: 'Ja. Elke site krijgt een goede SEO-basis en snelle laadtijd, en ik help met je Google Bedrijfsprofiel.' },
   { q: 'Regel je ook domein, mailboxen en hosting?', a: 'Ja. Met mijn achtergrond als systeembeheerder regel ik domein, zakelijke mail, hosting, back-ups en veilige opslag.' },
@@ -67,11 +67,11 @@ export default function Home() {
             <p className="eyebrow">Achter Lorvex</p>
             <SplitHeading text="Hoi, ik ben Robert. Van *schets* tot productie." className="h2 mt-4" />
             <Reveal delay={0.2}>
-              <p className="lead mt-8 max-w-[56ch]">Ik ben 24, kom uit Alkmaar en heb een opleiding als developer, met kennis van technische systemen vanuit mijn werk als systeembeheerder. In vijf jaar bouwde ik meer dan honderd websites.</p>
+              <p className="lead mt-8 max-w-[56ch]">Ik ben 24, kom uit Alkmaar en heb een opleiding als developer, met kennis van technische systemen vanuit mijn werk als systeembeheerder. De afgelopen vijf jaar bouwde ik websites, web apps en SaaS voor ondernemers.</p>
               <p className="lead mt-5 max-w-[56ch]">Ik ontwerp en bouw zelf: UI/UX, front-end en back-end. Ik moderniseer bestaande systemen, koppel API&apos;s en zet AI-agents in waar dat je tijd bespaart.</p>
             </Reveal>
             <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
-              {[{ n: 100, s: '+', l: 'websites gebouwd' }, { n: 5, s: ' jaar', l: 'ervaring' }, { n: 100, s: '', l: 'startprijs per klus', p: '€' }, { n: 1, s: '', l: 'directe lijn' }].map((x) => (
+              {[{ n: 5, s: '', l: 'uitgelichte projecten' }, { n: 5, s: ' jaar', l: 'ervaring' }, { n: 350, s: '', l: 'startprijs website', p: '€' }, { n: 1, s: '', l: 'directe lijn' }].map((x) => (
                 <Reveal key={x.l}>
                   <p className="text-[clamp(40px,4vw,64px)] font-semibold leading-none tracking-[-0.04em]" style={{ fontStretch: '110%' }}>{x.p}<Counter to={x.n} suffix={x.s} /></p>
                   <p className="mt-2 text-[14px] text-muted">{x.l}</p>

@@ -26,7 +26,7 @@ export const services: Service[] = [
     menu: 'Website laten maken',
     short: 'Snelle, strakke sites die bezoekers laten bellen, boeken of kopen.',
     seoTitle: 'Website laten maken in Alkmaar',
-    seoDescription: 'Website laten maken in Alkmaar? Lorvex bouwt snelle, moderne websites die goed vindbaar zijn in Google. Werk vanaf €100, geen contracten.',
+    seoDescription: 'Website laten maken in Alkmaar? Lorvex bouwt snelle, moderne websites die goed vindbaar zijn in Google. Website vanaf €350, hosting en onderhoud inbegrepen.',
     headline: 'Een website die klanten oplevert.',
     intro: 'Geen sjabloon met jouw logo erop, maar een site die past bij je zaak. Mobiel eerst, razendsnel en gebouwd om van bezoekers klanten te maken.',
     features: [
@@ -37,7 +37,7 @@ export const services: Service[] = [
     ],
     includes: ['Ontwerp op maat', 'Mobiel en desktop', 'SEO-basis', 'WhatsApp- of belknop', 'Domein, mail en hosting', 'Statistieken'],
     faq: [
-      { q: 'Wat kost een website laten maken?', a: 'Werk begint vanaf €100. Je krijgt vooraf een prijs per klus, zonder contract of vaste maandkosten.' },
+      { q: 'Wat kost een website laten maken?', a: 'Een website van 4 pagina’s begint bij €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud. Grotere sites en webshops staan op de prijzenpagina.' },
       { q: 'Hoe snel staat mijn site live?', a: 'Een eenvoudige site staat vaak binnen een paar weken online. Je ziet eerst een voorbeeld.' },
       { q: 'Kan mijn bestaande site vernieuwd worden?', a: 'Ja. Je domein blijft gewoon, ik verbeter ontwerp, snelheid, teksten en foto’s.' }
     ],
@@ -53,10 +53,10 @@ export const services: Service[] = [
       ] },
       { h: 'Zo werken we', p: [
         'Je appt of belt ons en vertelt kort wat je zoekt. Daarna krijg je een gratis eerste voorbeeld, zodat je ziet hoe je nieuwe site eruit kan zien voordat je iets beslist. Ben je enthousiast, dan bouwen we de site af, zetten we hem live op je eigen domein en regelen we mail en hosting als je dat wilt.',
-        'Na de livegang blijven we bereikbaar. Geen onderhoudscontract en geen vaste maandkosten: heb je een aanpassing nodig, dan bel of app je en regelen we het.'
+        'Na de livegang blijven we bereikbaar. Hosting, back-ups, updates en kleine wijzigingen zitten in je maandbedrag: heb je een aanpassing nodig, dan bel of app je en regelen we het.'
       ] },
       { h: 'Wat kost een website laten maken?', p: [
-        'Werk begint vanaf €100. De prijs hangt af van wat je nodig hebt: het aantal pagina’s, of er een boekingssysteem of webshop in moet, en of wij teksten en foto’s verzorgen. Je krijgt altijd vooraf een vaste prijs per klus, zodat je nooit voor verrassingen komt te staan.'
+        'Een website van 4 pagina’s begint bij €350. De prijs hangt af van wat je nodig hebt: het aantal pagina’s, of er een boekingssysteem of webshop in moet, en of wij teksten en foto’s verzorgen. Hosting, mail en onderhoud betaal je met één vast maandbedrag vanaf €25. Je weet vooraf precies waar je aan toe bent.'
       ] },
       { h: 'Ook buiten Alkmaar', p: [
         'We werken voor ondernemers in Alkmaar, Heiloo, Heerhugowaard, Castricum, Bergen, Langedijk, Schagen, Den Helder en de rest van Noord-Holland. Kennismaken kan op locatie, telefonisch of via een videogesprek.'
@@ -205,7 +205,7 @@ export const services: Service[] = [
     menu: 'AI-development',
     short: 'AI-agents, chatbots en slimme koppelingen in je eigen software.',
     seoTitle: 'AI-development: AI-agents en chatbots op maat',
-    seoDescription: 'AI-development door Lorvex uit Alkmaar: AI-agents, chatbots op je eigen kennis en AI-koppelingen in je website, web app of systemen. Werk vanaf €100.',
+    seoDescription: 'AI-development door Lorvex uit Alkmaar: AI-agents, chatbots op je eigen kennis en AI-koppelingen in je website, web app of systemen. Vaste prijs vooraf.',
     headline: 'AI gebouwd in jouw software.',
     intro: 'We bouwen AI in je website, web app of interne systemen. Een assistent die je eigen documenten kent, een agent die taken afrondt of een koppeling die data automatisch verwerkt.',
     features: [
@@ -253,7 +253,7 @@ export const services: Service[] = [
     faq: [
       { q: 'Wat kan AI voor mijn bedrijf doen?', a: 'Vooral terugkerend werk overnemen: vragen beantwoorden, plannen, teksten opstellen en gegevens verwerken. In een korte scan bekijken we waar het bij jou het meest oplevert.' },
       { q: 'Heb ik technische kennis nodig?', a: 'Nee. Wij bouwen en koppelen alles. Jij gebruikt het via de apps die je al kent, zoals WhatsApp, mail en je agenda.' },
-      { q: 'Wat kost een AI-oplossing?', a: 'Werk begint vanaf €100. Je krijgt vooraf een vaste prijs per klus, zonder contract.' }
+      { q: 'Wat kost een AI-oplossing?', a: 'Je krijgt vooraf een vaste prijs. AI-assistenten beginnen bij €99 per maand; grotere koppelingen en agents op maat krijgen een offerte.' }
     ],
     projects: [],
     body: [

@@ -67,7 +67,7 @@ const jsonLd = {
       image: `${site.url}/brand/og-lorvex.png`,
       logo: `${site.url}/brand/lorvex-logo-512.png`,
       telephone: '+31628669488',
-      priceRange: 'Vanaf €100',
+      priceRange: 'Vanaf €350',
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'NL' },
       geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
       areaServed: site.areas.map((a) => ({ '@type': 'City', name: a })),
