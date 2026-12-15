@@ -34,10 +34,10 @@ Eén zoekwoord = één hoofdpagina. Schrijf geen tweede pagina voor een zoekwoor
 | Zoekwoord | Prio | Slug | Status |
 |---|---|---|---|
 | wat kost een website laten maken | 1 | wat-kost-een-website-laten-maken | gepubliceerd 2026-11-09, bijgewerkt 2026-12-15 (2027) |
-| website laten maken alkmaar (tips) | 1 | website-laten-maken-alkmaar | gepubliceerd 2026-11-09 |
+| webbouwer kiezen alkmaar (tips) | 1 | website-laten-maken-alkmaar | gepubliceerd 2026-11-09, 2026-12-16 omgezet naar keuzehulp; ondersteunt /diensten/websites-laten-maken, mag het hoofdzoekwoord niet krijgen |
 | ai automatisering mkb | 1 | ai-automatisering-mkb | gepubliceerd 2026-11-08 |
 | google bedrijfsprofiel alkmaar | 1 | google-bedrijfsprofiel-alkmaar | gepubliceerd 2026-11-07 |
-| website laten maken heerhugowaard | 1 | website-laten-maken-heerhugowaard | gepubliceerd 2026-11-11 |
+| website laten maken heerhugowaard | 1 | website-laten-maken-heerhugowaard | gepubliceerd 2026-11-11, 2026-12-16 BN Elektra-case toegevoegd |
 | webshop zonder commissie | 1 | webshop-zonder-commissie | gepubliceerd 2026-12-15 |
 | crm vs erp | 1 | crm-vs-erp | gepubliceerd 2026-12-15 |
 | website kost klanten / website verbeteren | 1 | tekenen-dat-je-website-klanten-kost | gepubliceerd 2026-12-15 |

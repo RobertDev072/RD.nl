@@ -2,12 +2,15 @@
 title: "Website laten maken in Heerhugowaard: waar let je op?"
 description: Website laten maken in Heerhugowaard? Lees waar je op let, wat het kost en hoe je lokaal gevonden wordt in Heerhugowaard en Dijk en Waard.
 date: 2026-11-11
+updated: 2026-12-16
 keyword: website laten maken heerhugowaard
 category: Websites
 service: websites-laten-maken
 ---
 
-Wil je een website laten maken in Heerhugowaard? Dan wil je vooral weten wat het kost, hoe lang het duurt en of de site straks ook echt klanten oplevert. In dit artikel lees je waar je als ondernemer in Heerhugowaard op let, welke keuzes ertoe doen en hoe je ervoor zorgt dat mensen uit de buurt je vinden.
+Wil je een website laten maken in Heerhugowaard? Dan wil je vooral weten wat het kost, hoe lang het duurt en of de site straks ook echt klanten oplevert. In dit artikel lees je waar je als ondernemer in Heerhugowaard op let, welke keuzes ertoe doen en hoe je ervoor zorgt dat mensen uit de buurt je vinden. Met een echt voorbeeld uit de regio: de website van elektricien BN Elektra.
+
+Zoek je direct een bouwer? Op de pagina [website laten maken](/diensten/websites-laten-maken) lees je wat Lorvex bouwt, wat het kost en hoe het werkt.
 
 ## Waarom een eigen website nog steeds telt
 
@@ -73,12 +76,24 @@ Of je nu kiest voor een bureau in Heerhugowaard, Alkmaar of verderop, deze vrage
 4. **Kan ik eerst een voorbeeld zien?** Zo weet je of de stijl en aanpak bij je passen voordat je beslist.
 5. **Is de partij makkelijk bereikbaar?** Na de livegang komen er vragen. Dan wil je iemand die je gewoon kunt bellen of appen.
 
+## Voorbeeld uit de buurt: BN Elektra
+
+[BN Elektra](/projecten/bn-elektra) is een zelfstandige elektricien voor zonnepanelen, thuisbatterijen, laadpalen, meterkasten en verlichting, actief in Alkmaar, Heerhugowaard en de rest van de regio. Lorvex bouwde de website.
+
+Voor een vakman die bij mensen thuis komt, draait alles om vertrouwen. Daarom laat de site recent werk zien met foto’s en video, de merken waarmee gewerkt wordt en een duidelijk werkgebied, van Alkmaar en Heiloo tot Schagen en Hoorn. Precies de punten uit dit artikel:
+
+- **Eén duidelijke actie:** een offerte aanvragen kost een paar tikken. Het formulier zet een voorgevuld WhatsApp-bericht klaar, zodat de aanvraag direct bij de elektricien binnenkomt.
+- **Werkgebied zichtbaar:** bezoekers zien meteen of hun plaats erbij hoort.
+- **Echt werk laten zien:** installaties met foto en video in plaats van stockfoto’s.
+
+Bekijk de [case van BN Elektra](/projecten/bn-elektra) of de live site op [bnelektra.nl](https://www.bnelektra.nl/).
+
 ## Een partij uit de regio
 
 Heerhugowaard ligt vlak naast Alkmaar. Een bouwer uit de regio kent het gebied, weet hoe mensen hier zoeken en kan ook eens langskomen of afspreken. Dat maakt het makkelijker om snel te schakelen, zeker als je site na de lancering nog groeit.
 
 ## Website laten maken bij Lorvex
 
-Lorvex is een AI tech company en webbureau uit Alkmaar. We bouwen websites, webshops, web apps en AI-oplossingen voor ondernemers in Heerhugowaard, Alkmaar, Heiloo, Langedijk, Castricum, Bergen en de rest van Noord-Holland. Je krijgt eerst een gratis voorbeeld, zodat je ziet hoe je nieuwe site eruit kan zien voordat je iets beslist.
+Lorvex is een webbureau in Alkmaar dat websites vanaf €350 bouwt met een gratis voorbeeldontwerp vooraf. We bouwen websites, webshops en systemen op maat voor ondernemers in Heerhugowaard, Langedijk, Alkmaar, Heiloo, Castricum, Bergen en de rest van [Noord-Holland](/werkgebied).
 
-Benieuwd wat we voor jou kunnen maken? Lees meer over [website laten maken](/diensten/websites-laten-maken), bekijk [onze projecten](/projecten) of [neem contact op](/contact) voor een vrijblijvend gesprek.
+Alles over aanpak, pakketten en prijzen lees je op de pagina [website laten maken](/diensten/websites-laten-maken). Liever eerst zien? [Vraag een gratis voorbeeldontwerp aan](/contact#voorbeeldontwerp).
