@@ -2,6 +2,17 @@
 
 Nieuwste bovenaan. De SEO-agent voegt hier elke week een entry toe.
 
+## 2026-12-16 · Interne concurrentie en Heerhugowaard (branch `seo/interne-links-alkmaar-heerhugowaard`)
+
+- Nulmeting Search Console (28 dagen): "website laten maken alkmaar" 422 vertoningen, positie ~90; Google koppelde de
+  term vooral aan /kennisbank/website-laten-maken-alkmaar (561 vertoningen) in plaats van aan de dienstpagina (80).
+- Kennisbankartikel omgezet naar keuzehulp: titel "Webbouwer kiezen in Alkmaar: 7 tips…", zoekwoord "webbouwer kiezen
+  alkmaar". Het linkt al in de intro en aan het eind naar /diensten/websites-laten-maken met de anker "website laten maken
+  in Alkmaar". URL ongewijzigd, zodat bestaande vertoningen blijven. Hoofdzoekwoord blijft bij de dienstpagina.
+- Heerhugowaard-artikel (positie ~45): sectie "Voorbeeld uit de buurt: BN Elektra" met link naar de case en de live site,
+  extra link naar de dienstpagina in de intro, slot met link naar het gratis voorbeeldontwerp.
+- Volgende meting half januari: gaat de dienstpagina de vertoningen op "website laten maken alkmaar" overnemen?
+
 ## 2026-12-16 · SEO- en GEO-optimalisatie (branch `seo/vindbaarheid-alkmaar-geo`)
 
 - Live gecontroleerd (15-12): robots.txt en sitemap 200; www → lorvex.nl met 308; Google Bedrijfsprofiel "Lorvex",
