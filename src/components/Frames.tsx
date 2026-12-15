@@ -5,7 +5,7 @@ export function BrowserFrame({ src, alt, url, priority = false, className = '' }
     <div className={'overflow-hidden rounded-[18px] border border-black/[.06] bg-white shadow-[0_40px_90px_-40px_rgba(10,10,10,.55)] ' + className}>
       <div className="flex h-9 items-center gap-3 border-b border-line bg-[#f7f8fa] px-3.5">
         <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" /></span>
-        <span className="mx-auto max-w-[60%] truncate rounded-md bg-white px-3 py-0.5 text-[11px] text-soft">{url}</span>
+        <span className="mx-auto max-w-[60%] truncate rounded-md bg-white px-3 py-0.5 text-[11px] text-muted">{url}</span>
       </div>
       <div className="relative aspect-[16/10]">
         <Image src={src} alt={alt} fill quality={90} sizes="(max-width: 900px) 100vw, 70vw" className="object-cover object-top" priority={priority} />

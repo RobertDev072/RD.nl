@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { ArrowUpRight, MessageCircle, Phone, Star } from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import { projects, services } from '@/lib/content';
-import { site } from '@/lib/site';
+import { site, waLink, WA_VOORBEELD } from '@/lib/site';
 import { legal } from '@/lib/legal';
+import { areaSlug } from '@/lib/werkgebied';
 import { LogoFull, Wordmark } from './Logo';
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
             Bel me wanneer je me <span className="script text-[1.15em] text-white/70">nodig</span> hebt.
           </h2>
           <div className="flex flex-wrap gap-3">
-            <a href={site.whatsapp} className="btn-light"><MessageCircle size={18} /> App me direct</a>
+            <a href={waLink(WA_VOORBEELD)} className="btn-light"><MessageCircle size={18} /> App me direct</a>
             <a href={site.phoneHref} className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10"><Phone size={16} /> {site.phone}</a>
             <a href={site.googleReview} target="_blank" rel="noopener" className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10"><Star size={16} /> Beoordeel ons op Google</a>
           </div>
@@ -26,30 +27,39 @@ export default function Footer() {
             <Link href="/" className="block text-white" aria-label="Lorvex, naar de homepage">
               <LogoFull className="h-[46px] w-auto" />
             </Link>
-            <p className="mt-5 text-[15px] leading-relaxed text-white/60">
-              Lorvex is een AI tech company uit {site.city}. We bouwen websites, web apps, SaaS, apps en AI-oplossingen. Heldere pakketten, alles geregeld, één directe lijn.
+            <p className="mt-5 text-[15px] leading-relaxed text-white/70">
+              {site.oneLiner} We bouwen ook webshops, CRM, ERP en AI-automatisering. Heldere pakketten, direct contact met de bouwer.
             </p>
+            <ul className="mt-6 grid gap-2.5 text-[14.5px] text-white/80">
+              <li className="flex items-center gap-2.5"><MapPin size={15} className="text-white/60" /> {site.city}, {site.region}</li>
+              <li><a href={site.instagram} target="_blank" rel="noopener me" className="inline-flex items-center gap-2.5 hover:text-white"><Instagram size={15} className="text-white/60" /> Instagram {site.instagramHandle}</a></li>
+              <li><a href={site.googleProfile} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-white"><Star size={15} className="text-white/60" /> Lorvex op Google</a></li>
+            </ul>
           </div>
           <FooterCol title="Diensten" items={services.map((s) => ({ href: `/diensten/${s.slug}`, label: s.menu }))} />
-          <FooterCol title="Projecten" items={projects.map((p) => ({ href: `/projecten/${p.slug}`, label: p.name }))} />
+          <div className="grid content-start gap-12">
+            <FooterCol title="Projecten" items={projects.map((p) => ({ href: `/projecten/${p.slug}`, label: p.name }))} />
+            <FooterCol title="Werkgebied" items={[{ href: '/werkgebied', label: 'Alle plaatsen' }, ...site.areas.slice(0, 6).map((a) => ({ href: `/werkgebied#${areaSlug(a)}`, label: `Website laten maken ${a}` }))]} />
+          </div>
           <FooterCol
             title="Lorvex"
             items={[
-              { href: '/automatisering', label: 'AI-automatisering demo' },
-              { href: '/over', label: 'Over Lorvex' },
-              { href: '/website-check', label: 'Gratis website-check' },
-              { href: '/kennisbank', label: 'Kennisbank' },
               { href: '/prijzen', label: 'Prijzen en pakketten' },
+              { href: '/contact#voorbeeldontwerp', label: 'Gratis voorbeeldontwerp' },
+              { href: '/website-check', label: 'Gratis website-check' },
+              { href: '/automatisering', label: 'AI-automatisering demo' },
+              { href: '/kennisbank', label: 'Kennisbank' },
+              { href: '/over', label: 'Over Lorvex' },
               { href: '/contact', label: 'Contact' },
               { href: '/diensten', label: 'Alle diensten' }
             ]}
           />
         </div>
 
-        <div className="border-t border-white/10 py-8 text-[13px] text-white/50">
-          <p className="mb-4">Website laten maken in {site.areas.join(', ')} en heel {site.region}.</p>
+        <div className="border-t border-white/10 py-8 text-[13px] text-white/60">
+          <p className="mb-4">{site.brandLine}. Websites, webshops en software voor ondernemers in {site.areas.join(', ')} en heel {site.region}.</p>
           <div className="flex flex-wrap justify-between gap-4">
-            <span>© {new Date().getFullYear()} Lorvex · AI Tech Company · {site.city}</span>
+            <span>© {new Date().getFullYear()} Lorvex · Webbureau en AI Tech Company · {site.city}</span>
             <span>
               {[legal.address, legal.kvk && `KvK ${legal.kvk}`, legal.btw && `Btw ${legal.btw}`].filter(Boolean).join(' · ')}
               {(legal.address || legal.kvk || legal.btw) && ' · '}
@@ -70,7 +80,7 @@ export default function Footer() {
 function FooterCol({ title, items }: { title: string; items: { href: string; label: string }[] }) {
   return (
     <div>
-      <p className="eyebrow mb-5 text-white/40">{title}</p>
+      <p className="eyebrow mb-5 text-white/60">{title}</p>
       <ul className="grid gap-3">
         {items.map((i) => (
           <li key={i.href}>

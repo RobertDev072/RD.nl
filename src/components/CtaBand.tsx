@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { site } from '@/lib/site';
+import { waLink, WA_VOORBEELD } from '@/lib/site';
 import { Reveal } from './Reveal';
 
-export default function CtaBand({ title = 'Klaar om te bouwen?', text = 'Vertel kort wat je wilt maken. Je krijgt snel antwoord en een gratis eerste voorbeeld.' }: { title?: string; text?: string }) {
+// Vaste afsluiter op elke pagina: het hoofddoel van de site is een aanvraag voor een gratis voorbeeldontwerp.
+export default function CtaBand({
+  title = 'Eerst zien, dan beslissen.',
+  text = 'Vraag een gratis voorbeeldontwerp aan. Je ziet hoe je nieuwe website eruit kan zien voordat je iets betaalt. Website vanaf €350, met direct contact met de bouwer.'
+}: { title?: string; text?: string }) {
   return (
     <section className="wrap pb-[clamp(80px,10vw,150px)]">
       <Reveal>
@@ -15,8 +19,8 @@ export default function CtaBand({ title = 'Klaar om te bouwen?', text = 'Vertel 
               <p className="lead mt-6 text-white/65">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={site.whatsapp} className="btn-light"><MessageCircle size={18} /> App me</a>
-              <Link href="/contact" className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10">Contact <ArrowRight size={16} /></Link>
+              <Link href="/contact#voorbeeldontwerp" className="btn-light">Vraag gratis voorbeeldontwerp aan <ArrowRight size={16} /></Link>
+              <a href={waLink(WA_VOORBEELD)} className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10"><MessageCircle size={18} /> App direct</a>
             </div>
           </div>
         </div>

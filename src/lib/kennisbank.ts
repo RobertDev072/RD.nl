@@ -13,11 +13,15 @@ import { marked } from 'marked';
  * keyword: wat kost een website laten maken
  * category: Websites
  * service: websites-laten-maken
+ * seoTitle: (optioneel) kortere titel voor Google als de kop te lang is
+ * updated: (optioneel) datum van de laatste inhoudelijke wijziging
  * ---
  */
 export type Article = {
   slug: string;
   title: string;
+  /** Optionele kortere titel voor Google (<title>), als de kop langer is dan ~50 tekens. */
+  seoTitle?: string;
   description: string;
   date: string;
   updated?: string;
@@ -58,6 +62,7 @@ function parse(file: string): Article {
   return {
     slug: file.replace(/\.md$/, ''),
     title: meta.title,
+    seoTitle: meta.seoTitle || undefined,
     description: meta.description,
     date: meta.date,
     updated: meta.updated || undefined,

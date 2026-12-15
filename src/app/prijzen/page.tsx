@@ -5,20 +5,20 @@ import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import Faq from '@/components/Faq';
 import { Reveal } from '@/components/Reveal';
-import { addons, euro, plans, pricingTerms, PRICE_FROM, VAT_NOTE } from '@/lib/pricing';
-import { site } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { addons, euro, plans, pricingTerms, PRICE_FROM, MONTHLY_FROM, VAT_NOTE } from '@/lib/pricing';
+import { abs, breadcrumbLd, faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
+import { planOffer } from '@/lib/schema';
 
-const title = 'Prijzen: website laten maken vanaf €350 | Lorvex';
-const description = `Heldere prijzen van Lorvex uit Alkmaar. Website van 4 pagina’s vanaf ${euro(PRICE_FROM)}, webshops, CRM en ERP op maat. Hosting, mail en onderhoud in één maandbedrag.`;
+const title = 'Prijzen: website laten maken vanaf €350';
+const description = `Prijzen van Lorvex, webbureau in Alkmaar: website vanaf ${euro(PRICE_FROM)} + ${euro(MONTHLY_FROM)} p/m, webshop vanaf € 1.495, CRM en ERP op maat. Hosting en onderhoud inbegrepen.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/prijzen' },
-  openGraph: { title, description, url: `${site.url}/prijzen` }
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/prijzen', ogTitle: 'Website vanaf €350, alles geregeld', kicker: 'Prijzen en pakketten' });
 
 const faq = [
+  { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Bij Lorvex kost een website van 4 pagina’s €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud. Een site tot 8 pagina’s met lokale SEO kost €750 en €49 per maand. Alle prijzen zijn exclusief btw.' },
+  { q: 'Wat kost een webshop of bestelsysteem?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand. Een grotere webshop of een bestelplatform voor restaurants begint bij €2.495 eenmalig en €129 per maand. Lorvex rekent geen commissie per bestelling.' },
+  { q: 'Wat kosten CRM en ERP op maat?', a: 'Een CRM op maat begint bij €2.950 eenmalig en vanaf €149 per maand. ERP en bedrijfssystemen beginnen bij €5.950 eenmalig en vanaf €249 per maand. Na een kort gesprek krijg je een vaste prijs.' },
   { q: 'Wat zit er in het maandbedrag?', a: 'Hosting, SSL, je .nl-domein, zakelijke mailboxen, dagelijkse back-ups, updates en een aantal uur wijzigingen per maand. Je hebt één aanspreekpunt en één factuur.' },
   { q: 'Hoe betaal ik?', a: 'De bouw betaal je eenmalig: de helft bij akkoord, de rest bij livegang. Het maandbedrag betaal je maandelijks per factuur of automatische incasso.' },
   { q: 'Kan ik opzeggen?', a: 'Na de eerste 12 maanden is het pakket maandelijks opzegbaar. Je domein en website zetten we dan kosteloos naar jou over.' },
@@ -27,11 +27,20 @@ const faq = [
 ];
 
 export default function Prijzen() {
+  const ld = graph(
+    webPageLd({ path: '/prijzen', name: title, description, dateModified: '2026-12-15' }),
+    { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: plans.map(planOffer) },
+    faqLd(faq, '/prijzen'),
+    breadcrumbLd([{ name: 'Prijzen', path: '/prijzen' }])
+  );
   return (
     <>
       <PageHero eyebrow="Prijzen" title="Heldere *prijzen*, alles geregeld." intro={`Eén keer betalen voor de bouw, daarna één vast maandbedrag voor hosting, mail en onderhoud. Een website van 4 pagina’s begint bij ${euro(PRICE_FROM)}. ${VAT_NOTE}`} />
 
       <section className="wrap -mt-10 pb-24">
+        <p className="mb-10 max-w-[70ch] rounded-[24px] border border-line bg-white px-6 py-5 text-[16px] leading-relaxed text-muted">
+          <b className="font-semibold text-ink">Kort antwoord:</b> bij Lorvex, webbureau in Alkmaar, kost een website van 4 pagina’s {euro(PRICE_FROM)} eenmalig en {euro(MONTHLY_FROM)} per maand voor hosting, domein, mail en onderhoud. Je ziet eerst gratis een voorbeeldontwerp. {VAT_NOTE}
+        </p>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {plans.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 0.08}>
@@ -55,7 +64,7 @@ export default function Prijzen() {
                   {p.care.map((c) => <li key={c} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-accent" />{c}</li>)}
                 </ul>
                 <div className="mt-auto pt-8">
-                  <Link href={`/contact?pakket=${p.slug}`} className={p.highlight ? 'btn-primary w-full justify-center' : 'btn w-full justify-center border border-line bg-white'}>Kies {p.name}</Link>
+                  <Link href={`/contact?pakket=${p.slug}#voorbeeldontwerp`} className={p.highlight ? 'btn-primary w-full justify-center' : 'btn w-full justify-center border border-line bg-white'}>Kies {p.name}</Link>
                 </div>
               </article>
             </Reveal>
@@ -87,6 +96,7 @@ export default function Prijzen() {
       </section>
 
       <CtaBand title="Twijfel je welk pakket past?" text="App kort wat je zoekt. Je krijgt advies en een gratis voorbeeldontwerp voordat je iets beslist." />
+      <JsonLd data={ld} />
     </>
   );
 }

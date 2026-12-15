@@ -6,16 +6,16 @@ import TiltCard from '@/components/TiltCard';
 import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import { Reveal, SplitHeading } from '@/components/Reveal';
+import JsonLd from '@/components/JsonLd';
 import { getService } from '@/lib/content';
 import { waLink } from '@/lib/site';
+import { breadcrumbLd, faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
 
 const s = getService('ai-automatisering')!;
+const title = 'Demo AI-automatisering: van WhatsApp naar afspraak';
+const description = 'Zie hoe een AI-assistent van Lorvex een WhatsApp-bericht beantwoordt, je agenda checkt en de afspraak inplant. Vanaf €99 per maand. Webbureau in Alkmaar.';
 
-export const metadata: Metadata = {
-  title: 'AI-automatisering: mis nooit meer een klant',
-  description: s.seoDescription,
-  alternates: { canonical: '/automatisering' }
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/automatisering', ogTitle: 'Mis nooit meer een klant', kicker: 'Demo AI-automatisering' });
 
 export default function Automatisering() {
   return (
@@ -46,6 +46,11 @@ export default function Automatisering() {
         <Faq items={s.faq} />
       </section>
       <CtaBand title="Benieuwd wat het voor jouw zaak doet?" />
+      <JsonLd data={graph(
+        webPageLd({ path: '/automatisering', name: title, description }),
+        faqLd(s.faq, '/automatisering'),
+        breadcrumbLd([{ name: 'Diensten', path: '/diensten' }, { name: 'AI-automatisering', path: '/diensten/ai-automatisering' }, { name: 'Demo', path: '/automatisering' }])
+      )} />
     </>
   );
 }

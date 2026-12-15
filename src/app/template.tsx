@@ -1,10 +1,5 @@
-'use client';
-import { motion } from 'framer-motion';
-
+// Pagina-overgang. Een template wordt bij elke navigatie opnieuw gemount, dus de CSS-animatie
+// speelt opnieuw af. Bewust zonder JavaScript: de inhoud is direct bij de eerste paint zichtbaar.
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="page-enter">{children}</div>;
 }

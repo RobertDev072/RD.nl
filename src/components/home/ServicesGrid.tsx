@@ -14,16 +14,21 @@ export default function ServicesGrid({ heading = true }: { heading?: boolean }) 
             <p className="eyebrow">Diensten</p>
             <SplitHeading text="Alles wat je online nodig *hebt*." className="h2 mt-4 max-w-[16ch]" />
           </div>
-          <Reveal><p className="lead max-w-[42ch]">Eén aanspreekpunt voor ontwerp, bouw, techniek en vindbaarheid. Van domein tot mailbox geregeld.</p></Reveal>
+          <Reveal><p className="lead max-w-[42ch]">Websites, webshops, bestelsystemen, CRM, ERP en AI-automatisering. Eén aanspreekpunt voor ontwerp, bouw, techniek en vindbaarheid.</p></Reveal>
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {services.map((s, i) => {
+          const n = services.length;
           const big = i < 2;
           const dark = s.slug.startsWith('ai-');
-          const last = i === services.length - 1;
+          const last = i === n - 1;
+          // Middengroep in rijen van 3; blijft er 1 of 2 over, dan worden de laatste kaarten halve breedte.
+          const rest = n - 3;
+          const half = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
+          const span = big ? 'lg:col-span-3' : last ? 'lg:col-span-6' : i >= n - 1 - half ? 'lg:col-span-3' : 'lg:col-span-2';
           return (
-            <Reveal key={s.slug} delay={(i % 3) * 0.08} className={big ? 'lg:col-span-3' : last ? 'lg:col-span-6' : 'lg:col-span-2'}>
+            <Reveal key={s.slug} delay={(i % 3) * 0.08} className={span}>
               <TiltCard max={big ? 6 : 9}>
                 <Link href={`/diensten/${s.slug}`} className={'card group/card relative flex h-full [transform-style:preserve-3d] flex-col overflow-hidden p-7 transition-colors duration-500 hover:border-accent/40 ' + (big ? 'min-h-[340px]' : 'min-h-[280px]') + (dark ? ' bg-night text-white' : '')}>
                   {dark && <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/[.12] blur-3xl" />}

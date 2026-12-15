@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { SplitHeading, Reveal } from './Reveal';
+import { Enter, HeroTitle } from './Enter';
 
 export default function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
   return (
@@ -7,10 +7,10 @@ export default function PageHero({ eyebrow, title, intro, children }: { eyebrow:
       <div aria-hidden className="absolute inset-0 bg-grid" />
       <div aria-hidden className="absolute -top-40 right-[-10%] h-[70vh] w-[70vh] rounded-full bg-haze/50 blur-[130px]" />
       <div className="wrap relative pb-[clamp(56px,8vw,120px)] pt-[clamp(64px,10vw,150px)]">
-        <Reveal><p className="eyebrow">{eyebrow}</p></Reveal>
-        <SplitHeading as="h1" text={title} className="display mt-6 max-w-[18ch] text-[clamp(48px,7vw,124px)]" />
-        {intro && <Reveal delay={0.3}><p className="lead mt-8 max-w-[58ch]">{intro}</p></Reveal>}
-        {children && <Reveal delay={0.45} className="mt-10">{children}</Reveal>}
+        <Enter><p className="eyebrow">{eyebrow}</p></Enter>
+        <HeroTitle text={title} className="display mt-6 max-w-[18ch] text-[clamp(48px,7vw,124px)]" />
+        {intro && <Enter delay={0.15}><p className="lead mt-8 max-w-[58ch]">{intro}</p></Enter>}
+        {children && <Enter delay={0.25} className="mt-10">{children}</Enter>}
       </div>
     </section>
   );

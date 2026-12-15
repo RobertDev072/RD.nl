@@ -3,25 +3,33 @@ import PageHero from '@/components/PageHero';
 import ArticleCard from '@/components/ArticleCard';
 import CtaBand from '@/components/CtaBand';
 import { Reveal } from '@/components/Reveal';
+import JsonLd from '@/components/JsonLd';
 import { getArticles } from '@/lib/kennisbank';
 import { site } from '@/lib/site';
+import { breadcrumbLd, graph, ORG_ID, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Kennisbank: websites, SEO en AI voor ondernemers',
-  description: 'Praktische artikelen van Lorvex over website laten maken, vindbaarheid in Google en AI-automatisering voor ondernemers in Alkmaar en Noord-Holland.',
-  alternates: { canonical: '/kennisbank' }
-};
+  description: 'Praktische artikelen van Lorvex, webbureau in Alkmaar: wat een website kost, webshops zonder commissie, CRM vs ERP, lokaal gevonden worden en AI.',
+  path: '/kennisbank',
+  ogTitle: 'Eerlijke uitleg, zonder jargon',
+  kicker: 'Kennisbank'
+});
 
 export default function Kennisbank() {
   const articles = getArticles();
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    name: 'Lorvex Kennisbank',
-    url: `${site.url}/kennisbank`,
-    publisher: { '@id': `${site.url}/#organization` },
-    blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: `${site.url}/kennisbank/${a.slug}`, datePublished: a.date }))
-  };
+  const ld = graph(
+    {
+      '@type': 'Blog',
+      '@id': `${site.url}/kennisbank#blog`,
+      name: 'Lorvex Kennisbank',
+      url: `${site.url}/kennisbank`,
+      inLanguage: 'nl-NL',
+      publisher: { '@id': ORG_ID },
+      blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: `${site.url}/kennisbank/${a.slug}`, datePublished: a.date, ...(a.updated ? { dateModified: a.updated } : {}) }))
+    },
+    breadcrumbLd([{ name: 'Kennisbank', path: '/kennisbank' }])
+  );
   return (
     <>
       <PageHero eyebrow="Kennisbank" title="Slimmer online *ondernemen*." intro="Eerlijke uitleg over websites, vindbaarheid in Google en AI-automatisering. Geschreven voor ondernemers, zonder vakjargon." />
@@ -33,7 +41,7 @@ export default function Kennisbank() {
         ))}
       </section>
       <CtaBand title="Liever direct een antwoord?" text="Bel of app ons met je vraag. Je krijgt snel en eerlijk antwoord, zonder verkooppraatje." />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={ld} />
     </>
   );
 }

@@ -2,6 +2,7 @@
 title: "AI-automatisering voor het mkb: 5 taken die AI vandaag al van je overneemt"
 description: Welke taken kan AI in een klein bedrijf overnemen? Vijf praktische voorbeelden van AI-automatisering voor het mkb, van klantvragen tot planning.
 date: 2026-11-08
+seoTitle: "AI-automatisering voor het mkb: 5 praktische taken"
 keyword: ai automatisering mkb
 category: AI
 service: ai-automatisering
