@@ -2,10 +2,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { services } from '@/lib/content';
-import { site } from '@/lib/site';
+import { site, waLink, WA_VOORBEELD } from '@/lib/site';
 import { ServiceIcon } from './icons';
 import { LogoCompact } from './Logo';
 
@@ -92,8 +92,8 @@ export default function Header() {
             <a href={site.phoneHref} className="hidden items-center gap-2 whitespace-nowrap text-[14px] font-medium text-ink/75 hover:text-ink 2xl:flex">
               <Phone size={15} /> {site.phone}
             </a>
-            <Link href="/contact" className="btn-primary hidden min-h-[44px] px-5 text-[14px] sm:inline-flex">
-              Plan een gesprek <ArrowRight size={16} />
+            <Link href="/contact#voorbeeldontwerp" className="btn-primary hidden min-h-[44px] px-5 text-[14px] sm:inline-flex">
+              Gratis voorbeeldontwerp <ArrowRight size={16} />
             </Link>
             <button type="button" onClick={() => setMobile(true)} className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white lg:hidden" aria-label="Menu openen">
               <Menu size={20} />
@@ -179,8 +179,11 @@ export default function Header() {
               </ul>
             </nav>
             <div className="wrap grid gap-3 border-t border-line py-5">
-              <a href={site.whatsapp} className="btn-accent w-full">App me via WhatsApp</a>
-              <a href={site.phoneHref} className="btn-ghost w-full"><Phone size={16} /> {site.phone}</a>
+              <Link href="/contact#voorbeeldontwerp" className="btn-accent w-full">Vraag gratis voorbeeldontwerp aan</Link>
+              <div className="grid grid-cols-2 gap-3">
+                <a href={waLink(WA_VOORBEELD)} className="btn-ghost w-full"><MessageCircle size={16} /> WhatsApp</a>
+                <a href={site.phoneHref} className="btn-ghost w-full"><Phone size={16} /> Bellen</a>
+              </div>
             </div>
           </motion.div>
         )}

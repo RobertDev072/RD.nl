@@ -24,7 +24,7 @@ export default function CaseHighlight() {
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/projecten/hewitt-hewitt" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-medium text-night">Bekijk het project <ArrowRight size={17} /></Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[15px]">Ook voor jouw restaurant</Link>
+            <Link href="/diensten/online-bestellen-zonder-commissie" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[15px]">Bestelsysteem zonder commissie</Link>
           </div>
         </Reveal>
         <Reveal>
@@ -35,7 +35,7 @@ export default function CaseHighlight() {
                 <p className="mt-1 text-[14px] text-white/65">{l}</p>
               </div>
             ))}
-            <p className="col-span-2 mt-1 text-[12.5px] text-white/50">Cijfers uit het eigen dashboard van Hewitt &amp; Hewitt, eerste 3 dagen live (december 2026).</p>
+            <p className="col-span-2 mt-1 text-[12.5px] text-white/60">Cijfers uit het eigen dashboard van Hewitt &amp; Hewitt, eerste 3 dagen live (december 2026).</p>
           </div>
         </Reveal>
       </div>

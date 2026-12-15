@@ -10,8 +10,16 @@ en volgt dit bestand. Doel: Lorvex in de top 3 van Google krijgen op lokale zoek
 - Repo: github.com/RobertDev072/RD.nl. `main` = productie (Vercel deployt `main` automatisch). **De agent schrijft nooit
   rechtstreeks naar `main`**: alle wijzigingen gaan via een eigen branch en een pull request die Robert goedkeurt.
 - Eigenaar: Robert Rocha, Lorvex, Alkmaar. Telefoon/WhatsApp +31 6 28669488.
-- Prijzen (niet afwijken): simpele site tot 3 pagina's €100 · websites tot max €250 · webshop/e-commerce ca. €500 ·
-  web apps en SaaS ca. €750 · werk begint vanaf €100 · geen contracten, geen vaste kosten.
+- Prijzen (niet afwijken): de enige bron is `src/lib/pricing.ts` (ook te zien op /prijzen en in /llms.txt). Op 2026-12-15:
+  website van 4 pagina's €350 eenmalig + €25 p/m · Groei €750 + €49 p/m · webshop €1.495 + €79 p/m ·
+  pro webshop/bestelplatform vanaf €2.495 + €129 p/m · CRM vanaf €2.950 + vanaf €149 p/m · ERP vanaf €5.950 + vanaf €249 p/m ·
+  AI-assistent vanaf €99 p/m. Alles excl. btw. Gratis voorbeeldontwerp vooraf.
+- Merkregel: "Lorvex, webbureau in Alkmaar". Kernzin (letterlijk gelijk houden met het Google Bedrijfsprofiel):
+  "Lorvex is een webbureau in Alkmaar dat websites vanaf €350 bouwt met een gratis voorbeeldontwerp vooraf." (`site.oneLiner`)
+- Metadata en structured data gaan altijd via `pageMetadata()` in `src/lib/seo.ts` en de bouwstenen in `src/lib/schema.ts`.
+  Titel max ~60 tekens inclusief " | Lorvex", description max 155 tekens.
+- Werkgebied: `src/lib/werkgebied.ts` (één pagina /werkgebied met een blok per plaats; geen losse doorway-plaatspagina's).
+- /llms.txt wordt automatisch gegenereerd uit content, prijzen en artikelen; niet handmatig bewerken.
 - Zoekwoorden en planning: `seo/zoekwoorden.md`. Logboek: `seo/logboek.md`.
 - Artikelen: `content/kennisbank/<slug>.md` (formaat: zie `content/kennisbank/_TEMPLATE.md`).
 
@@ -33,11 +41,13 @@ en volgt dit bestand. Doel: Lorvex in de top 3 van Google krijgen op lokale zoek
    - Kies het eerstvolgende zoekwoord met status `gepland` in `seo/zoekwoorden.md`.
    - Schrijf 700 tot 1100 woorden in natuurlijk Nederlands, voor ondernemers, zonder jargon. Beantwoord de echte vraag achter het zoekwoord.
    - Gebruik het zoekwoord in de titel, de description, de eerste alinea en minstens één H2. Niet volproppen.
-   - Interne links: minstens 2 naar relevante pagina's (`/diensten/...`, `/kennisbank/...`, `/contact`, `/automatisering`).
+   - Interne links: minstens 2 naar relevante pagina's (`/diensten/...`, `/kennisbank/...`, `/werkgebied`, `/prijzen`, `/contact#voorbeeldontwerp`).
    - Eindig met een korte, eerlijke call-to-action naar Lorvex.
    - **Nooit verzinnen**: geen nep-reviews, geen klantnamen of resultaten die niet in de repo staan, geen garanties
      ("nummer 1 in Google"), geen andere prijzen dan hierboven, geen cijfers zonder bron. Twijfel je over een feit, laat het weg.
    - Zet het zoekwoord in `seo/zoekwoorden.md` op `gepubliceerd` met datum en slug.
+   - Is de kop langer dan ~50 tekens, voeg dan `seoTitle:` toe aan de frontmatter (kortere titel voor Google).
+   - Wijzig je een bestaand artikel inhoudelijk, zet dan `updated: JJJJ-MM-DD` in de frontmatter.
 5. **Bestaande pagina's verbeteren (klein).** Als er tijd is: verbeter één bestaande pagina of artikel (betere title/description,
    extra FAQ, interne link). Houd wijzigingen klein en veilig. Geen ontwerp- of layoutwijzigingen.
 6. **Bouwen en controleren.** `npm ci && npx next build`. Alleen bij een geslaagde build verder. Bij fouten: herstel of draai je

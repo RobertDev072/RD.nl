@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { Code2, Compass, Layers, Server, Sparkles, Wrench } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import Counter from '@/components/Counter';
@@ -8,22 +10,25 @@ import { Reveal, SplitHeading } from '@/components/Reveal';
 import { stack } from '@/lib/content';
 import { site } from '@/lib/site';
 import { LogoMark } from '@/components/Logo';
+import JsonLd from '@/components/JsonLd';
+import { abs, breadcrumbLd, graph, ORG_ID, pageMetadata, PERSON_ID } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Over Lorvex: AI tech company en webbureau uit Alkmaar',
-  description: 'Lorvex is een AI tech company uit Alkmaar, opgericht door developer Robert Rocha, met 5 jaar ervaring. Websites, apps, SaaS en AI-oplossingen voor het mkb.',
-  alternates: { canonical: '/over' }
-};
+const description = 'Lorvex is een webbureau in Alkmaar, opgericht door developer Robert Rocha. Websites vanaf €350, webshops, CRM, ERP en AI, met direct contact met de bouwer.';
 
-const facts = [
-  ['Bedrijfsnaam', 'Lorvex'],
-  ['Wat we doen', 'Websites, web apps, SaaS, apps, AI-automatisering, AI-development en SEO'],
+export const metadata: Metadata = pageMetadata({ title: 'Over Lorvex, webbureau in Alkmaar', description, path: '/over', ogTitle: 'Over Lorvex', kicker: 'Webbureau in Alkmaar' });
+
+const a = 'underline decoration-ink/30 underline-offset-4 hover:decoration-ink';
+const facts: [string, ReactNode][] = [
+  ['Bedrijfsnaam', 'Lorvex (lorvex.nl), webbureau en AI tech company'],
+  ['Wat we doen', 'Websites, webshops, online bestellen zonder commissie, CRM en ERP op maat, web apps, SaaS, apps, AI-automatisering en SEO'],
   ['Vestiging', 'Alkmaar, Noord-Holland'],
-  ['Werkgebied', 'Alkmaar, Heiloo, Heerhugowaard, Castricum, Bergen, Langedijk, Schagen, Den Helder en online in heel Nederland'],
+  ['Werkgebied', <>{site.areas.join(', ')} en online in heel Nederland. <Link href="/werkgebied" className={a}>Bekijk het werkgebied</Link></>],
   ['Oprichter', 'Robert Rocha, developer en systeembeheerder'],
   ['Ervaring', '5 jaar als developer en systeembeheerder'],
   ['Werkwijze', 'Gratis voorbeeldontwerp, daarna een vast pakket: website vanaf €350, hosting en onderhoud per maand'],
-  ['Contact', '+31 6 28669488 (bellen en WhatsApp)']
+  ['Contact', <><a href={site.phoneHref} className={a}>{site.phone}</a> (bellen en WhatsApp) · <a href={`mailto:${site.email}`} className={a}>{site.email}</a></>],
+  ['Online', <><a href={site.googleProfile} target="_blank" rel="noopener" className={a}>Google Bedrijfsprofiel</a> · <a href={site.instagram} target="_blank" rel="noopener me" className={a}>Instagram {site.instagramHandle}</a></>],
+  ['Let op', 'Lorvex (lorvex.nl) heeft geen band met andere merken of apps die ook Lorvex heten.']
 ];
 
 const values = [
@@ -38,7 +43,7 @@ const values = [
 export default function Over() {
   return (
     <>
-      <PageHero eyebrow="Over Lorvex" title="Een AI tech company uit *Alkmaar*." intro={`Lorvex bouwt websites, web apps, SaaS, apps en AI-oplossingen voor ondernemers. Opgericht in ${site.city} door Robert Rocha, met één doel: technologie die jouw zaak laat groeien en zorgt dat je geen klant mist.`} />
+      <PageHero eyebrow="Over Lorvex" title="Een webbureau uit *Alkmaar*." intro={`${site.oneLiner} Opgericht in ${site.city} door Robert Rocha, met één doel: technologie die jouw zaak laat groeien en zorgt dat je geen klant mist.`} />
 
       <section className="wrap grid gap-12 pb-[clamp(96px,12vw,170px)] lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
         <div>
@@ -47,14 +52,14 @@ export default function Over() {
         </div>
         <Reveal>
           <div className="grid gap-5 text-[17px] leading-[1.75] text-muted">
-            <p>Lorvex is een AI tech company en webbureau uit Alkmaar. We ontwerpen en bouwen websites, web apps, SaaS-platformen en apps, en we zetten AI in waar het ondernemers echt tijd en klanten oplevert: een assistent die WhatsApp-berichten beantwoordt, een agent die afspraken in de agenda zet of software die administratie overneemt.</p>
+            <p>Lorvex is een webbureau en AI tech company uit Alkmaar. We ontwerpen en bouwen websites, webshops, CRM- en ERP-systemen, web apps, SaaS-platformen en apps, en we zetten AI in waar het ondernemers echt tijd en klanten oplevert: een assistent die WhatsApp-berichten beantwoordt, een agent die afspraken in de agenda zet of software die administratie overneemt.</p>
             <p>We werken voor het mkb in Alkmaar en de rest van Noord-Holland: installateurs, bouwbedrijven, salons, coaches, praktijken en startende SaaS-bedrijven. Klein genoeg om direct bereikbaar te zijn, technisch sterk genoeg om ook complexe platformen te bouwen en te beheren.</p>
             <p>De werkwijze is simpel. Je krijgt eerst een gratis voorbeeld. Kies je daarna voor Lorvex, dan betaal je de bouw eenmalig en één vast maandbedrag voor hosting, mail en onderhoud. Een website begint bij €350. En na de livegang bel of app je gewoon wanneer je me nodig hebt.</p>
           </div>
         </Reveal>
       </section>
 
-      <section className="wrap grid items-center gap-14 pb-[clamp(96px,12vw,170px)] lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+      <section id="robert" className="wrap grid scroll-mt-28 items-center gap-14 pb-[clamp(96px,12vw,170px)] lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
         <Reveal>
           <div className="relative aspect-[4/5] max-w-[540px] overflow-hidden rounded-[36px] bg-night shadow-glow">
             <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/[.12] blur-3xl" />
@@ -126,14 +131,10 @@ export default function Over() {
         </div>
       </section>
       <CtaBand title="Zullen we kennismaken?" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'AboutPage',
-        name: 'Over Lorvex',
-        url: `${site.url}/over`,
-        about: { '@id': `${site.url}/#organization` },
-        mainEntity: { '@type': 'Person', name: site.owner, jobTitle: 'Oprichter van Lorvex', worksFor: { '@id': `${site.url}/#organization` }, address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'NL' }, knowsAbout: stack }
-      }) }} />
+      <JsonLd data={graph(
+        { '@type': 'AboutPage', '@id': `${abs('/over')}#webpage`, url: abs('/over'), name: 'Over Lorvex, webbureau in Alkmaar', description, inLanguage: 'nl-NL', about: { '@id': ORG_ID }, mainEntity: { '@id': PERSON_ID } },
+        breadcrumbLd([{ name: 'Over Lorvex', path: '/over' }])
+      )} />
     </>
   );
 }

@@ -5,6 +5,9 @@ import Lenis from 'lenis';
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Op touchscreens doet Lenis niets (scrollen met de vinger blijft native), maar de animatielus draait wel.
+    // Daarom alleen starten bij een muis of trackpad: minder werk op telefoons, beter voor INP.
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let id = 0;
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };

@@ -2,6 +2,29 @@
 
 Nieuwste bovenaan. De SEO-agent voegt hier elke week een entry toe.
 
+## 2026-12-16 · SEO- en GEO-optimalisatie (branch `seo/vindbaarheid-alkmaar-geo`)
+
+- Live gecontroleerd (15-12): robots.txt en sitemap 200; www → lorvex.nl met 308; Google Bedrijfsprofiel "Lorvex",
+  categorie Webdesign, 5,0 uit 1 review. Google-zoekopdracht "Lorvex" toont naast ons ook lorvex.com (visaas), lorvex.app
+  en een forexpartij: entiteit moet duidelijk "Lorvex, webbureau in Alkmaar" zijn.
+- Gevonden en opgelost:
+  - FAQ-antwoorden stonden niet in de HTML (alleen het eerste); nu altijd in de HTML, klopt met FAQPage-schema.
+  - Subpagina's misten og:image, og:locale en og:site_name (Next.js vervangt het openGraph-object). Nu per pagina een eigen deelafbeelding via `/og`.
+  - /prijzen had "| Lorvex | Lorvex" in de titel. Opgelost.
+  - Sitemap gaf elke pagina de builddatum als lastmod; nu echte wijzigingsdatums.
+  - `formatDetection: { telephone: true }` zette juist `telephone=no`; verwijderd.
+  - Hele pagina startte onzichtbaar tot JavaScript laadde (template + framer-motion): LCP op mobiel (realistische throttling)
+    van 6,7 s naar 2,1 s op home en van 5,0 s naar 1,7 s op dienstpagina's.
+- Nieuw: dienstpagina's webshop, online bestellen zonder commissie, CRM op maat, ERP op maat; /werkgebied; /llms.txt;
+  4 nieuwe kennisbankartikelen en "Wat kost een website laten maken in 2027?" bijgewerkt; uitgebreide cases met Hewitt & Hewitt-cijfers.
+- Structured data: Organization (sameAs, disambiguatingDescription), ProfessionalService met makesOffer en prijzen, Service per
+  dienst, FAQPage, BreadcrumbList, WebPage, BlogPosting, CreativeWork. Lokale check: 38 pagina's zonder fouten.
+- Adviezen voor Robert:
+  1. Supabase-project lorvex-os staat op gepauzeerd: het contactformulier kan in productie niets opslaan. Het formulier biedt nu
+     WhatsApp als terugvaloptie, maar zet het project weer aan (Supabase → Restore) of laat het weten.
+  2. Vraag Hewitt & Hewitt, SG Onderneming en BN Elektra om een Google-review (nu 1 review).
+  3. Zet in het Google Bedrijfsprofiel dezelfde kernzin, diensten en openingstijden als op de site, en stel als servicegebied dezelfde plaatsen in als op /werkgebied.
+
 ## 2026-11-11 · Week 1
 
 - Gezondheid: homepage, `/sitemap.xml` en `/robots.txt` op de Vercel-URL geven 200; sitemap bevat alle kennisbankartikelen.

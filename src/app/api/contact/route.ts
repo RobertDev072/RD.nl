@@ -2,14 +2,15 @@ import { NextResponse } from 'next/server';
 import { crmConfigured, saveContactRequest } from '@/lib/crm';
 import { clientIp, rateLimited } from '@/lib/rate-limit';
 import { CONTACT_NOTICE_TEXT, MARKETING_CONSENT_TEXT } from '@/lib/consent';
-import { services } from '@/lib/content';
+import { formTopics, services } from '@/lib/content';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const preferredRegion = 'dub1';
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
-const SERVICE_TITLES = new Set(services.map((s) => s.title));
+// Onderwerpen uit het formulier, plus de diensttitels (oudere formulierversie).
+const SERVICE_TITLES = new Set<string>([...formTopics, ...services.map((s) => s.title)]);
 
 export async function POST(req: Request) {
   const ip = clientIp(req.headers);

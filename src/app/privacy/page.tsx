@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import { legal, PRIVACY_UPDATED } from '@/lib/legal';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacyverklaring',
   description: 'Hoe Lorvex omgaat met je gegevens: welke gegevens, waarvoor, hoe lang en wat je rechten zijn.',
-  alternates: { canonical: '/privacy' },
-  robots: { index: true, follow: true }
-};
+  path: '/privacy',
+  kicker: 'Privacy'
+});
 
 export default function Privacy() {
   const date = new Date(`${PRIVACY_UPDATED}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });

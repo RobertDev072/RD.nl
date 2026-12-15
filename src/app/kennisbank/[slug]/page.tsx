@@ -4,11 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import ArticleCard from '@/components/ArticleCard';
 import CtaBand from '@/components/CtaBand';
+import JsonLd from '@/components/JsonLd';
+import { Enter } from '@/components/Enter';
 import { ServiceIcon } from '@/components/icons';
 import { Reveal } from '@/components/Reveal';
 import { getService } from '@/lib/content';
 import { formatDate, getArticle, getArticles } from '@/lib/kennisbank';
 import { site, waLink } from '@/lib/site';
+import { abs, breadcrumbLd, graph, ogImage, ORG_ID, pageMetadata, PERSON_ID } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }));
@@ -17,12 +20,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
-  return {
-    title: a.title,
-    description: a.description,
-    alternates: { canonical: `/kennisbank/${a.slug}` },
-    openGraph: { type: 'article', title: a.title, description: a.description, publishedTime: a.date, modifiedTime: a.updated || a.date, authors: [site.owner] }
-  };
+  // Titel + " | Lorvex" mag niet langer zijn dan ~60 tekens; anders zonder merk (of de kortere seoTitle).
+  const t = a.seoTitle || a.title;
+  return pageMetadata({ title: t, absoluteTitle: t.length + 9 > 60, description: a.description, path: `/kennisbank/${a.slug}`, ogTitle: a.title, kicker: `Kennisbank · ${a.category}`, type: 'article', publishedTime: a.date, modifiedTime: a.updated || a.date });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,55 +30,47 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!a) notFound();
   const service = a.service ? getService(a.service) : undefined;
   const more = getArticles().filter((x) => x.slug !== a.slug).slice(0, 3);
-  const url = `${site.url}/kennisbank/${a.slug}`;
-  const ld = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BlogPosting',
-        '@id': `${url}#article`,
-        headline: a.title,
-        description: a.description,
-        datePublished: a.date,
-        dateModified: a.updated || a.date,
-        wordCount: a.words,
-        keywords: a.keyword,
-        inLanguage: 'nl-NL',
-        mainEntityOfPage: url,
-        image: `${site.url}/brand/og-lorvex.png`,
-        author: { '@type': 'Person', name: site.owner, url: `${site.url}/over` },
-        publisher: { '@id': `${site.url}/#organization` }
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-          { '@type': 'ListItem', position: 2, name: 'Kennisbank', item: `${site.url}/kennisbank` },
-          { '@type': 'ListItem', position: 3, name: a.title, item: url }
-        ]
-      }
-    ]
-  };
+  const url = abs(`/kennisbank/${a.slug}`);
+  const ld = graph(
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: a.title,
+      description: a.description,
+      datePublished: a.date,
+      dateModified: a.updated || a.date,
+      wordCount: a.words,
+      keywords: a.keyword,
+      articleSection: a.category,
+      inLanguage: 'nl-NL',
+      mainEntityOfPage: url,
+      image: abs(ogImage(a.title, `Kennisbank · ${a.category}`)),
+      author: { '@type': 'Person', '@id': PERSON_ID, name: site.owner, url: abs('/over') },
+      publisher: { '@id': ORG_ID },
+      ...(service ? { about: { '@type': 'Service', name: service.menu, url: abs(`/diensten/${service.slug}`) } } : {})
+    },
+    breadcrumbLd([{ name: 'Kennisbank', path: '/kennisbank' }, { name: a.title, path: `/kennisbank/${a.slug}` }])
+  );
 
   return (
     <>
       <article className="relative pt-[76px]">
         <div aria-hidden className="absolute inset-x-0 top-0 h-[520px] bg-grid" />
         <header className="wrap relative max-w-[1100px] pb-12 pt-[clamp(56px,8vw,120px)]">
-          <Reveal>
+          <Enter>
             <nav aria-label="Kruimelpad" className="flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[.1em] text-muted">
               <Link href="/kennisbank" className="inline-flex items-center gap-1.5 hover:text-ink"><ArrowLeft size={13} /> Kennisbank</Link>
               <span>/</span><span>{a.category}</span>
             </nav>
-          </Reveal>
-          <Reveal delay={0.1}><h1 className="display mt-6 text-[clamp(40px,5.4vw,84px)]">{a.title}</h1></Reveal>
-          <Reveal delay={0.2}>
+          </Enter>
+          <Enter delay={0.05}><h1 className="display mt-6 text-[clamp(40px,5.4vw,84px)]">{a.title}</h1></Enter>
+          <Enter delay={0.12}>
             <p className="lead mt-6 max-w-[60ch]">{a.description}</p>
             <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-muted">
-              <span className="font-semibold text-ink">{site.owner}</span><span>·</span>
-              <time dateTime={a.date}>{formatDate(a.date)}</time><span>·</span><span>{a.minutes} min lezen</span>
+              <Link href="/over#robert" className="font-semibold text-ink hover:underline">{site.owner}</Link><span>·</span>
+              {a.updated ? <>Bijgewerkt op <time dateTime={a.updated}>{formatDate(a.updated)}</time></> : <time dateTime={a.date}>{formatDate(a.date)}</time>}<span>·</span><span>{a.minutes} min lezen</span>
             </p>
-          </Reveal>
+          </Enter>
         </header>
 
         <div className="wrap relative grid max-w-[1100px] gap-12 pb-[clamp(80px,10vw,140px)] lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -118,7 +110,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={ld} />
     </>
   );
 }

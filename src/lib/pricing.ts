@@ -1,10 +1,12 @@
-// Prijzen en pakketten van Lorvex. Eén bron voor /prijzen, FAQ en structured data.
+// Prijzen en pakketten van Lorvex. Eén bron voor /prijzen, FAQ, llms.txt en structured data.
 // Alle bedragen excl. btw. Wijzig prijzen alleen hier.
 
 export type Plan = {
   slug: string;
   name: string;
   for: string;
+  /** Dienstpagina (slug in content.ts) waar dit pakket bij hoort. */
+  service: string;
   setup: number;          // eenmalig, bouw
   setupFrom?: boolean;    // "vanaf"-prijs (maatwerk)
   monthly: number;        // per maand: hosting, domein, mail, onderhoud
@@ -15,6 +17,9 @@ export type Plan = {
 };
 
 export const PRICE_FROM = 350;
+export const MONTHLY_FROM = 25;
+/** AI-assistent voor WhatsApp en afspraken (uitbreiding), per maand. */
+export const AI_ASSISTANT_FROM = 99;
 export const VAT_NOTE = 'Alle prijzen zijn exclusief btw.';
 
 export const plans: Plan[] = [
@@ -22,6 +27,7 @@ export const plans: Plan[] = [
     slug: 'start',
     name: 'Start',
     for: 'Zzp’ers en kleine zaken die professioneel online willen staan.',
+    service: 'websites-laten-maken',
     setup: 350,
     monthly: 25,
     build: ['Website van 4 pagina’s (bijv. home, diensten, over, contact)', 'Ontwerp in je eigen huisstijl', 'Mobielvriendelijk en snel', 'WhatsApp- en belknop', 'Basis-SEO en Google Bedrijfsprofiel gekoppeld'],
@@ -31,6 +37,7 @@ export const plans: Plan[] = [
     slug: 'groei',
     name: 'Groei',
     for: 'Ondernemers die meer aanvragen uit Google willen halen.',
+    service: 'websites-laten-maken',
     setup: 750,
     monthly: 49,
     highlight: true,
@@ -41,6 +48,7 @@ export const plans: Plan[] = [
     slug: 'webshop',
     name: 'Webshop',
     for: 'Winkels en merken die online willen verkopen.',
+    service: 'webshop-laten-maken',
     setup: 1495,
     monthly: 79,
     build: ['Webshop tot 100 producten', 'Betalen met iDEAL en creditcard (Mollie)', 'Verzend- en afhaalopties', 'Voorraad, bestellingen en omzet zelf beheren', 'Bevestigingsmails vanaf je eigen domein'],
@@ -50,6 +58,7 @@ export const plans: Plan[] = [
     slug: 'pro-webshop',
     name: 'Pro webshop of bestelplatform',
     for: 'Grotere webshops en restaurants met een eigen bestelsysteem.',
+    service: 'online-bestellen-zonder-commissie',
     setup: 2495,
     setupFrom: true,
     monthly: 129,
@@ -60,6 +69,7 @@ export const plans: Plan[] = [
     slug: 'crm',
     name: 'CRM op maat',
     for: 'Bedrijven die klanten, offertes en opvolging op één plek willen.',
+    service: 'crm-systeem-op-maat',
     setup: 2950,
     setupFrom: true,
     monthly: 149,
@@ -71,6 +81,7 @@ export const plans: Plan[] = [
     slug: 'erp',
     name: 'ERP en bedrijfssystemen',
     for: 'Bedrijven die processen van offerte tot factuur willen automatiseren.',
+    service: 'erp-systeem-op-maat',
     setup: 5950,
     setupFrom: true,
     monthly: 249,
@@ -84,7 +95,7 @@ export const addons: { name: string; price: string }[] = [
   { name: 'Extra pagina', price: '€ 75 eenmalig' },
   { name: 'Extra zakelijke mailbox', price: '€ 5 per maand' },
   { name: 'SEO-pakket: maandelijks content en optimalisatie', price: '€ 149 per maand' },
-  { name: 'AI-assistent voor WhatsApp en afspraken', price: 'vanaf € 99 per maand' },
+  { name: 'AI-assistent voor WhatsApp en afspraken', price: `vanaf € ${AI_ASSISTANT_FROM} per maand` },
   { name: 'Teksten schrijven per pagina', price: '€ 50 per pagina' }
 ];
 
@@ -97,3 +108,8 @@ export const pricingTerms: string[] = [
 ];
 
 export const euro = (n: number) => `€ ${n.toLocaleString('nl-NL')}`;
+
+export const getPlan = (slug: string) => plans.find((p) => p.slug === slug);
+/** Prijsregel in gewone taal, bijv. "vanaf € 2.950 eenmalig + vanaf € 149 per maand". */
+export const priceLine = (p: Plan) =>
+  `${p.setupFrom ? 'vanaf ' : ''}${euro(p.setup)} eenmalig + ${p.monthlyFrom ? 'vanaf ' : ''}${euro(p.monthly)} per maand`;

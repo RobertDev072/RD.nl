@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import WebsiteCheck from '@/components/WebsiteCheck';
+import { pageMetadata } from '@/lib/seo';
 
 // The lead form is on by default now that /privacy exists. Emergency switch: LEAD_FORM_ENABLED=0.
 const leadFormEnabled = process.env.LEAD_FORM_ENABLED !== '0';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Gratis website-check: hoe scoort jouw website?',
   description: 'Check gratis in 10 seconden of je website snel, veilig en mobielvriendelijk is en of klanten je makkelijk kunnen bereiken. Met concrete verbeterpunten.',
-  alternates: { canonical: '/website-check' }
-};
+  path: '/website-check',
+  ogTitle: 'Hoeveel klanten mist jouw website?',
+  kicker: 'Gratis website-check'
+});
 
 export default function WebsiteCheckPage() {
   return (
