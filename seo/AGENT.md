@@ -9,7 +9,7 @@ en volgt dit bestand. Doel: Lorvex in de top 3 van Google krijgen op lokale zoek
 - Site: https://lorvex.nl (fallback zolang het domein nog niet actief is: https://rd-main-project-2026-site.vercel.app)
 - Repo: github.com/RobertDev072/RD.nl. `main` = productie (Vercel deployt `main` automatisch). **De agent schrijft nooit
   rechtstreeks naar `main`**: alle wijzigingen gaan via een eigen branch en een pull request die Robert goedkeurt.
-- Eigenaar: Robert Rocha, Lorvex, Alkmaar. Telefoon/WhatsApp +31 6 28669488.
+- Eigenaar: Robert Rocha, Lorvex, Alkmaar. Bellen 06 41227451 (+31 6 41227451), WhatsApp 06 28669488 (wa.me/31628669488). Nooit het WhatsApp-nummer als belnummer.
 - Prijzen (niet afwijken): de enige bron is `src/lib/pricing.ts` (ook te zien op /prijzen en in /llms.txt). Op 2026-12-15:
   website van 4 pagina's €350 eenmalig + €25 p/m · Groei €750 + €49 p/m · webshop €1.495 + €79 p/m ·
   pro webshop/bestelplatform vanaf €2.495 + €129 p/m · CRM vanaf €2.950 + vanaf €149 p/m · ERP vanaf €5.950 + vanaf €249 p/m ·

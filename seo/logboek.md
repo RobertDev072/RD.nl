@@ -2,6 +2,14 @@
 
 Nieuwste bovenaan. De SEO-agent voegt hier elke week een entry toe.
 
+## 2026-12-16 · Telefoon en WhatsApp gesplitst, vermeldingen (branch `fix/telefoon-whatsapp-vermeldingen`)
+
+- Bellen: 06 41227451 (tel:+31641227451), ook in alle structured data. WhatsApp: 06 28669488 (wa.me/31628669488), alleen voor
+  WhatsApp-knoppen. Vaste labels "Bel 06 41227451" en "WhatsApp 06 28669488" (`CALL_LABEL`, `WA_LABEL` in `site.ts`).
+- Gecontroleerd op alle 38 sitemap-URL's + 404: 0 tel:-links naar 06 28669488, 0 wa.me-links naar 06 41227451.
+- areaServed in structured data: Alkmaar, Heiloo, Heerhugowaard, Langedijk, Bergen, Castricum + Noord-Holland (`coreAreas`).
+- `seo/vermeldingen-teksten.md`: teksten voor Trustoo, Werkspot, Sortlist, Bing Places, Apple Business Connect, LinkedIn en Facebook.
+
 ## 2026-12-16 · Interne concurrentie en Heerhugowaard (branch `seo/interne-links-alkmaar-heerhugowaard`)
 
 - Nulmeting Search Console (28 dagen): "website laten maken alkmaar" 422 vertoningen, positie ~90; Google koppelde de

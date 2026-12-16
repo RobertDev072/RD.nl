@@ -26,7 +26,7 @@ const facts: [string, ReactNode][] = [
   ['Oprichter', 'Robert Rocha, developer en systeembeheerder'],
   ['Ervaring', '5 jaar als developer en systeembeheerder'],
   ['Werkwijze', 'Gratis voorbeeldontwerp, daarna een vast pakket: website vanaf €350, hosting en onderhoud per maand'],
-  ['Contact', <><a href={site.phoneHref} className={a}>{site.phone}</a> (bellen en WhatsApp) · <a href={`mailto:${site.email}`} className={a}>{site.email}</a></>],
+  ['Contact', <>Bel <a href={site.phoneHref} className={a}>{site.phone}</a> · WhatsApp <a href={site.whatsapp} className={a}>{site.whatsappNumber}</a> · <a href={`mailto:${site.email}`} className={a}>{site.email}</a></>],
   ['Online', <><a href={site.googleProfile} target="_blank" rel="noopener" className={a}>Google Bedrijfsprofiel</a> · <a href={site.instagram} target="_blank" rel="noopener me" className={a}>Instagram {site.instagramHandle}</a></>],
   ['Let op', 'Lorvex (lorvex.nl) heeft geen band met andere merken of apps die ook Lorvex heten.']
 ];

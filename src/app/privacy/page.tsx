@@ -24,7 +24,8 @@ export default function Privacy() {
             {legal.kvk && <>KvK-nummer: {legal.kvk}<br /></>}
             {legal.btw && <>Btw-id: {legal.btw}<br /></>}
             E-mail: <a href={`mailto:${legal.email}`}>{legal.email}</a><br />
-            Telefoon: {legal.phone}
+            Telefoon: {legal.phone}<br />
+            WhatsApp: {legal.whatsapp}
           </p>
 
           <h2>Welke gegevens en waarvoor?</h2>
