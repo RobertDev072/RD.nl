@@ -42,7 +42,7 @@ const faq = [
   { q: 'Wat doet AI-automatisering voor mijn bedrijf?', a: 'Een AI-assistent volgt aanvragen via WhatsApp op, checkt je agenda en plant afspraken in. Jij krijgt alleen een seintje. Dat begint bij €99 per maand.' },
   { q: 'In welke plaatsen werkt Lorvex?', a: `In ${site.areas.slice(0, -1).join(', ')} en ${site.areas.at(-1)}, en de rest van ${site.region}. Online werken we voor ondernemers in heel Nederland.` },
   { q: 'Zorg je dat ik gevonden word in Google?', a: 'Ja. Elke site krijgt een SEO-basis, een snelle laadtijd en structured data, en ik help met je Google Bedrijfsprofiel. Voor maandelijks werk aan je vindbaarheid is er het SEO-pakket van €149 per maand.' },
-  { q: 'Hoe neem ik contact op?', a: `Bel of app ${site.phone}, of vraag via het contactformulier een gratis voorbeeldontwerp aan. Je spreekt mij direct.` }
+  { q: 'Hoe neem ik contact op?', a: `Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}. Je kunt ook via het contactformulier een gratis voorbeeldontwerp aanvragen. Je spreekt mij, de bouwer, direct.` }
 ];
 
 export default function Home() {

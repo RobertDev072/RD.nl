@@ -5,10 +5,10 @@ import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import JsonLd from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
-import { site, waLink, WA_VOORBEELD } from '@/lib/site';
+import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { abs, breadcrumbLd, BUSINESS_ID, graph, pageMetadata } from '@/lib/seo';
 
-const description = `Vraag een gratis voorbeeldontwerp aan of bel en app Robert van Lorvex, webbureau in Alkmaar: ${site.phone}. Website vanaf €350, hosting inbegrepen.`;
+const description = `Vraag een gratis voorbeeldontwerp aan bij Lorvex, webbureau in Alkmaar. Bel ${site.phone} of WhatsApp ${site.whatsappNumber}. Website vanaf €350.`;
 
 export const metadata: Metadata = pageMetadata({ title: 'Contact en gratis voorbeeldontwerp', description, path: '/contact', ogTitle: 'Vraag je gratis voorbeeldontwerp aan', kicker: 'Contact' });
 
@@ -31,13 +31,13 @@ export default function Contact() {
           <Reveal>
             <a href={waLink(WA_VOORBEELD)} className="card group flex items-center gap-5 p-6 transition-all hover:-translate-y-1 hover:border-[#16a34a]/40">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#16a34a] text-white"><MessageCircle size={24} /></span>
-              <span><b className="block text-[19px]">WhatsApp</b><span className="text-muted">Snelste manier, meestal binnen een uur antwoord</span></span>
+              <span><b className="block text-[19px] tabular-nums">{WA_LABEL}</b><span className="text-muted">Snelste manier, meestal binnen een uur antwoord</span></span>
             </a>
           </Reveal>
           <Reveal delay={0.08}>
             <a href={site.phoneHref} className="card group flex items-center gap-5 p-6 transition-all hover:-translate-y-1 hover:border-accent/40">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent text-white"><Phone size={22} /></span>
-              <span><b className="block text-[19px] tabular-nums">{site.phone}</b><span className="text-muted">Bel gerust, ook voor een korte vraag</span></span>
+              <span><b className="block text-[19px] tabular-nums">{CALL_LABEL}</b><span className="text-muted">Bel gerust, ook voor een korte vraag</span></span>
             </a>
           </Reveal>
           <Reveal delay={0.12}>

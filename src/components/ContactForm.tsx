@@ -2,7 +2,7 @@
 import { ArrowRight, Loader2, MessageCircle } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { formTopics } from '@/lib/content';
-import { site, waLink } from '@/lib/site';
+import { site, waLink, WA_LABEL } from '@/lib/site';
 import { CONTACT_NOTICE_TEXT, MARKETING_CONSENT_TEXT } from '@/lib/consent';
 
 type Topic = (typeof formTopics)[number];
@@ -79,7 +79,7 @@ export default function ContactForm() {
           <li><b className="text-ink">2. Je krijgt een gratis voorbeeldontwerp</b>, zodat je ziet wat je kunt verwachten.</li>
           <li><b className="text-ink">3. Pas daarna beslis je.</b> Geen verplichtingen.</li>
         </ol>
-        <a href={site.whatsapp} className="inline-flex items-center gap-2 text-[15px] font-medium underline decoration-ink/30 underline-offset-4"><MessageCircle size={16} /> Liever sneller? App me direct</a>
+        <a href={site.whatsapp} className="inline-flex items-center gap-2 text-[15px] font-medium underline decoration-ink/30 underline-offset-4"><MessageCircle size={16} /> Liever sneller? {WA_LABEL}</a>
       </div>
     );
   }
@@ -88,7 +88,7 @@ export default function ContactForm() {
     <form onSubmit={submit} className="card grid gap-5 p-[clamp(24px,3.5vw,44px)]" noValidate>
       <div>
         <h2 className="h3 text-[28px]">Vraag je gratis voorbeeldontwerp aan</h2>
-        <p className="mt-2 text-[15px] text-muted">Vier velden, één minuut. Ik reageer meestal binnen één werkdag. Liever direct? <a href={site.whatsapp} className="underline">App me</a>.</p>
+        <p className="mt-2 text-[15px] text-muted">Vier velden, één minuut. Ik reageer meestal binnen één werkdag. Liever direct? <a href={site.whatsapp} className="underline">{WA_LABEL}</a>.</p>
       </div>
       <fieldset>
         <legend className="mb-3 text-[14px] font-medium">Wat wil je laten maken?</legend>
@@ -132,7 +132,7 @@ export default function ContactForm() {
         <button type="submit" disabled={state === 'busy'} className="btn-accent w-full disabled:opacity-60 sm:w-auto">
           {state === 'busy' ? <>Versturen <Loader2 size={17} className="animate-spin" /></> : <>Vraag gratis voorbeeldontwerp aan <ArrowRight size={17} /></>}
         </button>
-        <a href={site.whatsapp} className="inline-flex items-center gap-2 text-[14px] text-muted hover:text-ink"><MessageCircle size={16} /> Of app direct</a>
+        <a href={site.whatsapp} className="inline-flex items-center gap-2 text-[14px] text-muted hover:text-ink"><MessageCircle size={16} /> Of via {WA_LABEL}</a>
       </div>
     </form>
   );

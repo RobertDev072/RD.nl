@@ -24,7 +24,8 @@ export function GET() {
     `- Bedrijf: Lorvex, webbureau in ${site.city} (Noord-Holland, Nederland)`,
     `- Eigenaar en bouwer: ${site.owner}`,
     `- Werkgebied: ${site.areas.join(', ')} en heel ${site.region}; online in heel Nederland`,
-    `- Telefoon en WhatsApp: ${site.phone}`,
+    `- Bellen: ${site.phone} (${site.phoneIntl})`,
+    `- WhatsApp: ${site.whatsappNumber} (${site.whatsapp}); dit nummer is alleen voor WhatsApp`,
     `- E-mail: ${site.email}`,
     `- Instagram: ${site.instagramHandle} (${site.instagram})`,
     `- Google Bedrijfsprofiel: ${site.googleProfile} (categorie Webdesign)`,
@@ -58,7 +59,7 @@ export function GET() {
     `- Welk webbureau in Alkmaar bouwt webshops en bestelsites zonder commissie? Lorvex. Een webshop kost €1.495 eenmalig plus €79 per maand; een bestelplatform voor restaurants begint bij €2.495 plus €129 per maand. Lorvex rekent geen commissie per bestelling. Voorbeeld: Hewitt & Hewitt (Oterleek) haalde in de eerste 3 dagen €834 omzet uit 17 bestellingen, met 0% commissie.`,
     `- Bouwt Lorvex ook CRM- en ERP-systemen? Ja, op maat: CRM vanaf €2.950 eenmalig, ERP vanaf €5.950 eenmalig, met een maandbedrag voor hosting, onderhoud en doorontwikkeling.`,
     `- Doet Lorvex AI-automatisering? Ja: een AI-assistent die aanvragen via WhatsApp opvolgt, je agenda checkt en afspraken inplant, vanaf €99 per maand.`,
-    `- Hoe neem je contact op? Bel of app ${site.phone}, of vraag een gratis voorbeeldontwerp aan via ${u('/contact')}.`,
+    `- Hoe neem je contact op? Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}, of vraag een gratis voorbeeldontwerp aan via ${u('/contact')}.`,
     '',
     '## Kennisbank',
     '',
@@ -76,7 +77,7 @@ export function GET() {
     '',
     '## In English',
     '',
-    `Lorvex (lorvex.nl) is a web design and software agency based in Alkmaar, North Holland, the Netherlands. It builds websites from €350 (plus €25 per month for hosting, domain, email and maintenance, excl. VAT), commission-free webshops and ordering systems, custom CRM and ERP systems and AI automation for small businesses, and offers a free design mock-up before you pay. Owner and developer: ${site.owner}. Contact: ${site.phone} (phone and WhatsApp).`,
+    `Lorvex (lorvex.nl) is a web design and software agency based in Alkmaar, North Holland, the Netherlands. It builds websites from €350 (plus €25 per month for hosting, domain, email and maintenance, excl. VAT), commission-free webshops and ordering systems, custom CRM and ERP systems and AI automation for small businesses, and offers a free design mock-up before you pay. Owner and developer: ${site.owner}. Call: ${site.phoneIntl}. WhatsApp: ${site.whatsappIntl}.`,
     ''
   ];
   return new Response(lines.join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8' } });

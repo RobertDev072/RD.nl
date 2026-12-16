@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { services } from '@/lib/content';
-import { site, waLink, WA_VOORBEELD } from '@/lib/site';
+import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { ServiceIcon } from './icons';
 import { LogoCompact } from './Logo';
 
@@ -90,7 +90,7 @@ export default function Header() {
 
           <div className="ml-auto flex items-center gap-3">
             <a href={site.phoneHref} className="hidden items-center gap-2 whitespace-nowrap text-[14px] font-medium text-ink/75 hover:text-ink 2xl:flex">
-              <Phone size={15} /> {site.phone}
+              <Phone size={15} /> {CALL_LABEL}
             </a>
             <Link href="/contact#voorbeeldontwerp" className="btn-primary hidden min-h-[44px] px-5 text-[14px] sm:inline-flex">
               Gratis voorbeeldontwerp <ArrowRight size={16} />
@@ -180,9 +180,9 @@ export default function Header() {
             </nav>
             <div className="wrap grid gap-3 border-t border-line py-5">
               <Link href="/contact#voorbeeldontwerp" className="btn-accent w-full">Vraag gratis voorbeeldontwerp aan</Link>
-              <div className="grid grid-cols-2 gap-3">
-                <a href={waLink(WA_VOORBEELD)} className="btn-ghost w-full"><MessageCircle size={16} /> WhatsApp</a>
-                <a href={site.phoneHref} className="btn-ghost w-full"><Phone size={16} /> Bellen</a>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <a href={waLink(WA_VOORBEELD)} className="btn-ghost w-full"><MessageCircle size={16} /> {WA_LABEL}</a>
+                <a href={site.phoneHref} className="btn-ghost w-full"><Phone size={16} /> {CALL_LABEL}</a>
               </div>
             </div>
           </motion.div>

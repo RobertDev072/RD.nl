@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { waLink, WA_VOORBEELD } from '@/lib/site';
+import { waLink, WA_VOORBEELD, WA_LABEL } from '@/lib/site';
 import { Reveal } from './Reveal';
 
 // Vaste afsluiter op elke pagina: het hoofddoel van de site is een aanvraag voor een gratis voorbeeldontwerp.
@@ -20,7 +20,7 @@ export default function CtaBand({
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact#voorbeeldontwerp" className="btn-light">Vraag gratis voorbeeldontwerp aan <ArrowRight size={16} /></Link>
-              <a href={waLink(WA_VOORBEELD)} className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10"><MessageCircle size={18} /> App direct</a>
+              <a href={waLink(WA_VOORBEELD)} className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10"><MessageCircle size={18} /> {WA_LABEL}</a>
             </div>
           </div>
         </div>

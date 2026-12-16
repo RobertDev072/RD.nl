@@ -87,7 +87,6 @@ export const webPageLd = (p: { path: string; name: string; description: string; 
 
 /** Plaatsen als schema.org-objecten, plus provincie en land. */
 export const areaServedLd = () => [
-  ...site.areas.map((a) => ({ '@type': 'City', name: a })),
-  { '@type': 'AdministrativeArea', name: 'Noord-Holland' },
-  { '@type': 'Country', name: 'Nederland' }
+  ...site.coreAreas.map((a) => ({ '@type': 'City', name: a })),
+  { '@type': 'AdministrativeArea', name: 'Noord-Holland' }
 ];

@@ -4,7 +4,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'fram
 import { ArrowRight, CalendarCheck, Check, MessageCircle } from 'lucide-react';
 import { useRef, type PointerEvent } from 'react';
 import { BrowserFrame, ScreenCard } from '../Frames';
-import { site, waLink, WA_VOORBEELD } from '@/lib/site';
+import { site, waLink, WA_VOORBEELD, WA_LABEL } from '@/lib/site';
 
 
 export default function Hero() {
@@ -64,7 +64,7 @@ export default function Hero() {
 
           <div className="anim-fade-up mt-9 flex flex-wrap gap-3" style={{ animationDelay: '0.3s' }}>
             <Link href="/contact#voorbeeldontwerp" className="btn-accent">Vraag gratis voorbeeldontwerp aan <ArrowRight size={17} /></Link>
-            <a href={waLink(WA_VOORBEELD)} className="btn-ghost"><MessageCircle size={17} /> App direct</a>
+            <a href={waLink(WA_VOORBEELD)} className="btn-ghost"><MessageCircle size={17} /> {WA_LABEL}</a>
           </div>
 
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[14px] text-muted">
