@@ -8,6 +8,7 @@ import { services } from '@/lib/content';
 import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { ServiceIcon } from './icons';
 import { LogoCompact } from './Logo';
+import OrdersNav from './home/OrdersNav';
 
 const links = [
   { href: '/projecten', label: 'Projecten' },
@@ -21,6 +22,11 @@ const links = [
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export default function Header() {
+  const pathname = usePathname();
+  return pathname === '/' ? <OrdersNav /> : <AgencyHeader />;
+}
+
+function AgencyHeader() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
