@@ -103,10 +103,10 @@ export default function Home() {
       <section id="voordeel" className={css.block+' bg-[#191916] text-white'}>
         <div className={css.wrap+' '+css.split}>
           <Reveal>
-            <p className={css.kicker}><CalculatorIcon/> Rekenvoorbeeld</p>
-            <h2 className={css.heading+' my-6'}>Wat houd je over per maand?</h2>
-            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Pak je laatste platformfactuur erbij. Vul in wat je aan commissie betaalde en hoeveel gasten naar verwachting direct gaan bestellen. De calculator laat zien wat je aan Lorvex betaalt en hoeveel je in totaal per maand kunt besparen.</p>
-            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Reken met hetzelfde aantal bestellingen en dezelfde btw-basis. Commissie aan je bestelplatform betaal je alleen voor bestellingen die daar binnenkomen. Voor directe bestellingen rekent Lorvex 0% commissie en betaal je transactiekosten rechtstreeks aan Mollie.</p>
+            <p className={css.kicker}><CalculatorIcon/> Pakketprijs</p>
+            <h2 className={css.heading+' my-6'}>Wat betaal je aan Lorvex?</h2>
+            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Je betaalt eerst de inrichting, in één keer of in termijnen. Na betaling van de inrichting betaal je alleen het maandbedrag van Basic of Pro aan Lorvex.</p>
+            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Lorvex regelt hosting, domein, zakelijke e-mail en onderhoud. Op directe bestellingen rekent Lorvex 0% commissie. De besparing blijft bij jou.</p>
           </Reveal>
           <Calculator />
         </div>
@@ -114,20 +114,20 @@ export default function Home() {
       <section id="prijs" className={css.wrap+' '+css.block}>
         <p className={css.kicker}><ReceiptText/> Prijzen inclusief btw</p>
         <h2 className={css.heading+' mt-5'}>Kies wat bij je zaak past.</h2>
-        <p className="mt-5 max-w-[67ch] text-muted">{bestelInbegrepen} Lorvex rekent 0% commissie. Mollie rekent transactiekosten volgens je eigen tarief.</p>
+        <p className="mt-5 max-w-[67ch] text-muted">{bestelInbegrepen} Voor standaardgebruik betaal je aan Lorvex alleen de inrichting en het gekozen maandpakket.</p>
         <div className="mt-9 grid gap-5 md:grid-cols-2">
           {bestelPakketten.map(p => <article id={p.name.toLowerCase()} key={p.name} className="card flex scroll-mt-28 flex-col p-7 sm:p-9">
             <h3 className="text-2xl font-semibold">{p.name}</h3>
             <p className="mt-2 text-muted">{p.audience}</p>
-            <p className="mt-6"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand, na betaling van de inrichting</p>
-            <p className="mt-2 text-base">Voor de inrichting betaal je {bestelInrichting(p)}.</p>
+            <p className="mt-6 text-base">Eerst de inrichting. {bestelInrichting(p)}.</p>
+            <p className="mt-2"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand na betaling van de inrichting</p>
             <ul className="my-7 grid gap-3 border-t border-line pt-6">
               {p.features.map(item => <li key={item} className="flex items-start gap-3"><Check size={18} className="mt-1 shrink-0"/>{item}</li>)}
             </ul>
             <a className="btn-primary mt-auto self-start" href="#contact">Bespreek {p.name} <ArrowUpRight size={17}/></a>
           </article>)}
         </div>
-        <p className="mt-5 text-sm text-muted">Een bonprinter, spaarprogramma of maatwerk bespreek je apart.</p>
+        <p className="mt-5 text-sm text-muted">Bij online betalen betaal je transactiekosten rechtstreeks aan Mollie. Een bonprinter, spaarprogramma of maatwerk bespreek je apart.</p>
       </section>
       <section id="vragen" className={css.wrap+' '+css.split+' !items-start pb-24'}>
         <h2 className={css.heading}>Veelgestelde vragen</h2>
