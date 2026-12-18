@@ -1,166 +1,137 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, MapPin, Star } from 'lucide-react';
-import Hero from '@/components/home/Hero';
-import ServicesGrid from '@/components/home/ServicesGrid';
-import FlowStory from '@/components/home/FlowStory';
-import ProjectsRail from '@/components/home/ProjectsRail';
-import CaseHighlight from '@/components/home/CaseHighlight';
-import Process from '@/components/home/Process';
-import Marquee from '@/components/Marquee';
-import Counter from '@/components/Counter';
+import Image from 'next/image';
+import { ArrowDown, ArrowRight, ArrowUpRight, Calculator as CalculatorIcon, Check, ChefHat, Gift, Globe, HandPlatter, Printer, ReceiptText, Smartphone, Store } from 'lucide-react';
 import Faq from '@/components/Faq';
-import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
-import { Reveal, SplitHeading } from '@/components/Reveal';
-import { projects, stack } from '@/lib/content';
-import { site } from '@/lib/site';
-import { getArticles } from '@/lib/kennisbank';
-import { areaSlug } from '@/lib/werkgebied';
+import { Reveal } from '@/components/Reveal';
+import { Showreel, Showcase } from '@/components/bestellen/Showcase';
+import Kitchen from '@/components/bestellen/Kitchen';
+import Calculator from '@/components/bestellen/Calculator';
+import css from '@/components/bestellen/bestellen.module.css';
+import { getProject } from '@/lib/content';
+import { bestelPrijs, bestellen, euro } from '@/lib/pricing';
 import { faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
-import ArticleCard from '@/components/ArticleCard';
-import { LogoMark } from '@/components/Logo';
 
-const title = 'Lorvex, webbureau in Alkmaar | Websites vanaf €350';
+const title = 'Lorvex Bestellen | Bestelsysteem voor de horeca';
+const description = 'Laat gasten bestellen via je eigen website. Beheer je menukaart, betalingen en afhaaltijden. Lorvex rekent 0% commissie per bestelling.';
+export const metadata = pageMetadata({title, description, path: '/', absoluteTitle: true, ogTitle: 'Bestellen via je eigen site', kicker: 'Lorvex Bestellen · 0% commissie'});
 
-export const metadata: Metadata = pageMetadata({
-  title,
-  absoluteTitle: true,
-  description: site.description,
-  path: '/',
-  ogTitle: 'Webbureau in Alkmaar',
-  kicker: 'Websites vanaf €350 · gratis voorbeeldontwerp'
-});
-
-// Vragen met concrete, citeerbare antwoorden (prijzen, werkgebied, resultaten). Prijzen: src/lib/pricing.ts.
 const faq = [
-  { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Bij Lorvex kost een website van 4 pagina’s €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud (excl. btw). Je ziet eerst gratis een voorbeeldontwerp. Alle pakketten, van webshop tot CRM en ERP, staan op de prijzenpagina.' },
-  { q: 'Wat is Lorvex?', a: `${site.oneLiner} Eigenaar en bouwer is ${site.owner}. Je hebt direct contact met hem, zonder accountmanager of ticketsysteem.` },
-  { q: 'Welk webbureau in Alkmaar bouwt webshops zonder commissie?', a: 'Lorvex bouwt webshops en bestelsites waarbij je geen commissie per bestelling betaalt. Een webshop kost €1.495 eenmalig plus €79 per maand; een bestelplatform voor restaurants begint bij €2.495 plus €129 per maand. Hewitt & Hewitt haalde zo in de eerste 3 dagen €834 omzet uit 17 bestellingen.' },
-  { q: 'Krijg ik eerst een voorbeeld te zien?', a: 'Ja. Je krijgt gratis een voorbeeldontwerp voordat je iets betaalt. Pas als je verder wilt, betaal je de helft van de bouw; de rest bij de livegang.' },
-  { q: 'Bouwt Lorvex ook CRM, ERP en apps?', a: 'Ja. Een CRM op maat begint bij €2.950 en een ERP bij €5.950. Daarnaast bouwen we web apps, SaaS-platformen en apps voor iPhone en Android.' },
-  { q: 'Wat doet AI-automatisering voor mijn bedrijf?', a: 'Een AI-assistent volgt aanvragen via WhatsApp op, checkt je agenda en plant afspraken in. Jij krijgt alleen een seintje. Dat begint bij €99 per maand.' },
-  { q: 'In welke plaatsen werkt Lorvex?', a: `In ${site.areas.slice(0, -1).join(', ')} en ${site.areas.at(-1)}, en de rest van ${site.region}. Online werken we voor ondernemers in heel Nederland.` },
-  { q: 'Zorg je dat ik gevonden word in Google?', a: 'Ja. Elke site krijgt een SEO-basis, een snelle laadtijd en structured data, en ik help met je Google Bedrijfsprofiel. Voor maandelijks werk aan je vindbaarheid is er het SEO-pakket van €149 per maand.' },
-  { q: 'Hoe neem ik contact op?', a: `Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}. Je kunt ook via het contactformulier een gratis voorbeeldontwerp aanvragen. Je spreekt mij, de bouwer, direct.` }
+  {q:'Ik heb al een website. Wat verandert er?', a:'Je houdt je website en je webbouwer. We maken een bestelpagina in je huisstijl, bijvoorbeeld op bestel.jouwzaak.nl. Jij of je webbouwer zet een knop ‘Bestel online’ bij je menukaart. De rest van je site blijft staan.'},
+  {q:'Kan ik Thuisbezorgd blijven gebruiken?', a:'Ja. Je kunt beide kanalen naast elkaar gebruiken. Je vaste gasten kunnen direct bij je bestellen via je site of een QR-code op je eigen menukaart. Voor rechtstreekse bestellingen regel je zelf het afhalen of bezorgen.'},
+  {q:'Hoe komt het geld op mijn rekening?', a:'Je koppelt je eigen Mollie-account. Gasten betalen online via iDEAL en Mollie betaalt uit volgens je eigen afspraken. Lorvex houdt geen percentage in. Je betaalt wel transactiekosten aan je betaalprovider.'},
+  {q:'Wat kost Lorvex Bestellen?', a:bestelPrijs},
+  {q:'Werkt mijn bonprinter ook?', a:'Stuur het merk, het model en het type aansluiting mee. We controleren eerst of de printer samenwerkt met je apparaat en bespreken vooraf de kosten van een koppeling.'},
+  {q:'Kan ik mijn vaste gasten laten sparen?', a:'Ja, als uitbreiding. Je kiest zelf de beloning en het aantal bestellingen. Denk aan een gratis drankje bij de vijfde bestelling. De kosten van het spaarprogramma spreken we vooraf af.'}
 ];
 
 export default function Home() {
-  const ld = graph(webPageLd({ path: '/', name: title, description: site.description }), faqLd(faq, '/'));
-  const reviews = site.googleReviews;
+  const hewitt = getProject('hewitt-hewitt')!;
   return (
-    <>
-      <Hero />
+    <div className={css.page}>
+      <div className={css.wrap}>
+        <section className={css.hero} aria-label="Lorvex Bestellen">
+          <div>
+            <p className={css.kicker + ' anim-fade-up'}><HandPlatter /> Bestelsysteem voor de horeca</p>
+            <h1 className={css.title}>
+              <span className="anim-fade-up">Bestellen via</span>{' '}
+              <span className="anim-fade-up" style={{animationDelay:'.1s'}}>je eigen site<i>.</i></span>
+            </h1>
+            <p className={css.lead + ' anim-fade-up'}>Je gasten bestellen en betalen op je eigen website. De bestelling komt direct binnen in de keuken. Lorvex rekent 0% commissie.</p>
+            <div className={css.actions + ' anim-fade-up'}>
+              <Showreel />
+              <a className="btn-ghost" href="#voordeel">Bereken je voordeel <ArrowDown size={17} /></a>
+            </div>
+            <a href="#prijs" className="mt-5 inline-block text-[clamp(12px,1vw,15px)] font-medium text-muted hover:underline">
+              {bestellen.terms} × {euro(bestellen.setup / bestellen.terms)} of {euro(bestellen.setup)} eenmalig plus {euro(bestellen.monthly)} p/m incl. btw.
+            </a>
+          </div>
+          <Showcase />
+        </section>
 
-      <CaseHighlight />
-
-      <section className="border-y border-line bg-white/60 py-7 backdrop-blur">
-        <Marquee
-          items={[...projects.map((p) => p.name), ...stack.slice(0, 6)].map((t, i) => (
-            <span key={i} className="flex items-center gap-16 text-[clamp(22px,2.2vw,32px)] font-semibold tracking-tight text-ink/35" style={{ fontStretch: '115%' }}>
-              {t}<span className="h-2 w-2 rounded-full bg-accent/40" />
-            </span>
-          ))}
-        />
-      </section>
-
-      <ServicesGrid />
-
-      <section className="relative border-y border-line bg-white">
-        <FlowStory />
-      </section>
-
-      <ProjectsRail />
-
-      <section className="relative overflow-hidden bg-white py-[clamp(96px,12vw,180px)]">
-        <div aria-hidden className="absolute -left-40 top-1/3 h-[60vh] w-[60vh] rounded-full bg-haze/40 blur-[120px]" />
-        <div className="wrap relative grid items-center gap-14 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+        <Kitchen>
           <Reveal>
-            <div className="relative aspect-[4/5] max-w-[520px] overflow-hidden rounded-[36px] bg-night shadow-glow">
-              <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/[.12] blur-3xl" />
-              <div className="absolute inset-0 grid place-items-center"><LogoMark className="w-[38%] text-white" title="Lorvex" /></div>
-              <div className="absolute inset-x-6 bottom-6 flex items-center justify-between rounded-2xl bg-white/10 px-5 py-4 text-white backdrop-blur">
-                <span><b className="block">{site.owner}</b><span className="text-[13px] text-white/70">Developer · {site.city}</span></span>
-                <span className="font-script text-[34px] text-white/80">Lorvex</span>
-              </div>
+            <p className={css.kicker}><ChefHat/> In de keuken</p>
+            <h2 className={css.heading+' mb-6 mt-5'}>Twee keer roti.<br/>Om half zeven.</h2>
+            <p className={css.lead}>Op één bon zie je wat de gast heeft gekozen, of er al betaald is en wanneer de bestelling klaar moet staan.</p>
+            <p className={css.lead+' mt-4'}>Probeer het zelf. Accepteer de demobon, bekijk de betaling of geef een stempel op de spaarkaart.</p>
+            <p className="mt-7 flex max-w-md items-start gap-3 text-sm text-muted"><Printer size={19} className="shrink-0"/>Een bonprinter en een digitaal spaarprogramma zijn optionele uitbreidingen.</p>
+          </Reveal>
+        </Kitchen>
+      </div>
+      <section id="praktijk" className={'bg-[#ecebe6] '+css.block}>
+        <div className={css.wrap+' '+css.split}>
+          <Reveal className="relative overflow-hidden rounded-[24px] shadow-xl">
+            <Image src={hewitt.desktop} alt="De menukaart van Hewitt & Hewitt op een groot scherm" unoptimized width={1440} height={900} className="h-auto w-full"/>
+          </Reveal>
+          <Reveal>
+            <p className={css.kicker}><Store /> Oterleek</p>
+            <h2 className={css.heading+' mb-5 mt-5'}>Hewitt &amp; Hewitt</h2>
+            <p className={css.lead}>Bij Hewitt &amp; Hewitt kiezen gasten zelf hun roti, bami of bara. De keuken kan een uitverkocht gerecht meteen van de kaart halen.</p>
+            <div className="my-7 flex gap-10">
+              {hewitt.results?.slice(0,2).reverse().map(({label,value}) =>
+                <p className="text-sm text-muted" key={label}><b className="mb-1 block text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{value}</b>{label}</p>)}
+            </div>
+            <p className="max-w-md text-sm text-muted">{hewitt.resultsNote}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-6">
+              <Link className="btn-primary" href={'/projecten/'+hewitt.slug}>Bekijk het project <ArrowRight size={17}/></Link>
+              <a className="inline-flex items-center gap-1 font-semibold" href={hewitt.url} target="_blank" rel="noopener">Naar de bestelsite <ArrowUpRight size={17}/></a>
             </div>
           </Reveal>
-          <div>
-            <p className="eyebrow">Achter Lorvex</p>
-            <SplitHeading text="Hoi, ik ben Robert. Van *schets* tot productie." className="h2 mt-4" />
-            <Reveal delay={0.2}>
-              <p className="lead mt-8 max-w-[56ch]">Ik ben 24, kom uit Alkmaar en heb een opleiding als developer, met kennis van technische systemen vanuit mijn werk als systeembeheerder. De afgelopen vijf jaar bouwde ik websites, web apps en SaaS voor ondernemers.</p>
-              <p className="lead mt-5 max-w-[56ch]">Ik ontwerp en bouw zelf: UI/UX, front-end en back-end. Je hebt dus direct contact met de bouwer, zonder accountmanager of ticketsysteem. Ik moderniseer bestaande systemen, koppel API&apos;s en zet AI-agents in waar dat je tijd bespaart.</p>
-            </Reveal>
-            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
-              {[{ n: 5, s: '', l: 'uitgelichte projecten' }, { n: 5, s: ' jaar', l: 'ervaring' }, { n: 350, s: '', l: 'startprijs website', p: '€' }, { n: 1, s: '', l: 'directe lijn' }].map((x) => (
-                <Reveal key={x.l}>
-                  <p className="text-[clamp(40px,4vw,64px)] font-semibold leading-none tracking-[-0.04em]" style={{ fontStretch: '110%' }}>{x.p}<Counter to={x.n} suffix={x.s} /></p>
-                  <p className="mt-2 text-[14px] text-muted">{x.l}</p>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal delay={0.2} className="mt-12"><Link href="/over" className="btn-primary">Meer over Lorvex <ArrowRight size={17} /></Link></Reveal>
-          </div>
         </div>
       </section>
 
-      <Process />
-
-      <section className="wrap grid gap-4 pb-[clamp(96px,12vw,180px)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)]">
-        <Reveal>
-          <div className="card h-full p-[clamp(28px,4vw,48px)]">
-            <p className="eyebrow">Werkgebied</p>
-            <h2 className="h3 mt-4 text-[clamp(28px,3vw,44px)]">Webbureau in Alkmaar, voor heel Noord-Holland.</h2>
-            <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-muted">Kennismaken kan op de zaak, telefonisch of via video. Online werken we voor ondernemers in heel Nederland.</p>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {site.areas.map((a) => (
-                <li key={a}><Link href={`/werkgebied#${areaSlug(a)}`} className="chip hover:border-ink"><MapPin size={14} />{a}</Link></li>
-              ))}
-            </ul>
-            <Link href="/werkgebied" className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Bekijk het werkgebied <ArrowRight size={15} /></Link>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="card flex h-full flex-col bg-night p-[clamp(28px,4vw,48px)] text-white">
-            <p className="eyebrow text-white/60">Reviews</p>
-            <h2 className="h3 mt-4 text-[clamp(26px,2.6vw,38px)]">Lorvex op Google</h2>
-            {reviews.count >= 5 ? (
-              <p className="mt-4 flex items-center gap-2 text-[18px] font-semibold"><Star size={18} className="fill-white" /> {reviews.rating.toLocaleString('nl-NL', { minimumFractionDigits: 1 })} uit {reviews.count} reviews</p>
-            ) : (
-              <p className="mt-4 text-[15.5px] leading-relaxed text-white/70">Werkte je met Lorvex? Een eerlijke review helpt andere ondernemers kiezen en helpt ons gevonden te worden.</p>
-            )}
-            <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <a href={site.googleReview} target="_blank" rel="noopener" className="btn-light"><Star size={16} /> Schrijf een review</a>
-              <a href={site.googleProfile} target="_blank" rel="noopener" className="btn border border-white/15 bg-white/5 text-white hover:bg-white/10">Bekijk profiel <ArrowUpRight size={15} /></a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="wrap pb-[clamp(96px,12vw,180px)]">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Kennisbank</p>
-            <SplitHeading text="Eerlijke uitleg, *zonder* jargon." className="h2 mt-4 max-w-[16ch] text-[clamp(38px,4.4vw,72px)]" />
-          </div>
-          <Reveal><Link href="/kennisbank" className="btn-ghost">Alle artikelen <ArrowRight size={16} /></Link></Reveal>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {getArticles().slice(0, 3).map((a, i) => <Reveal key={a.slug} delay={i * 0.08}><ArticleCard a={a} big={i === 0} /></Reveal>)}
+      <section className={css.block+' '+css.wrap}>
+        <p className={css.kicker}><Globe/> Waarom Lorvex?</p>
+        <h2 className={css.heading+' mt-5 max-w-[19ch]'}>Je website blijft. Er komt een bestelknop bij.</h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {([
+            [Smartphone,'Je eigen menukaart','De knop ‘Bestel online’ opent je kaart in jouw huisstijl. Je webbouwer hoeft alleen de link te plaatsen.'],
+            [ReceiptText,'Rust tijdens de spits','Bepaal je afhaaltijden en bezorggebied. Is de laatste portie verkocht? Zet het gerecht zelf uit, ook tijdens de service.'],
+            [Gift,'Een reden om terug te komen','Zet je bestellink op de kaart of op een flyer in de tas. Met de optionele spaarkaart beloon je gasten die vaker rechtstreeks bestellen.']
+          ] as const).map(([Icon,name,text],i) =>
+            <Reveal delay={i*.08} key={name}>
+              <Icon size={34} strokeWidth={1.6}/>
+              <h3 className="mb-3 mt-4 text-2xl font-semibold tracking-tight">{name}</h3>
+              <p className="max-w-[40ch] text-[17px] leading-relaxed text-muted">{text}</p>
+            </Reveal>)}
         </div>
       </section>
-
-      <section className="wrap grid gap-12 pb-[clamp(96px,12vw,180px)] lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+      <section id="voordeel" className={css.block+' bg-[#191916] text-white'}>
+        <div className={css.wrap+' '+css.split}>
+          <Reveal>
+            <p className={css.kicker}><CalculatorIcon/> Rekenvoorbeeld</p>
+            <h2 className={css.heading+' my-6'}>Wat houd je over per maand?</h2>
+            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Tel alleen bestellingen mee die van een platform naar je eigen site gaan. Vul je eigen tarieven inclusief btw in. Denk ook aan extra bezorgkosten als je zelf gaat bezorgen.</p>
+            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">De voorbeeldtarieven zijn aannames. We vergelijken maandkosten bij dezelfde omzet. De eenmalige inrichting van {euro(bestellen.setup)} telt mee bij de terugverdientijd. Het bereik van een platform en eventuele omzetveranderingen zijn buiten beschouwing gelaten.</p>
+          </Reveal>
+          <Calculator />
+        </div>
+      </section>
+      <section id="prijs" className={css.wrap+' '+css.block+' '+css.split}>
         <div>
-          <p className="eyebrow">Veelgestelde vragen</p>
-          <SplitHeading text="Website laten maken in *Alkmaar*." className="h2 mt-4 text-[clamp(38px,4.4vw,72px)]" />
-          <Reveal delay={0.2}><p className="lead mt-6 max-w-[40ch]">{site.oneLiner} Ook actief in {site.areas.slice(1, 6).join(', ')} en de rest van {site.region}.</p></Reveal>
+          <p className={css.kicker}><ReceiptText/> Prijzen inclusief btw</p>
+          <h2 className={css.heading+' mt-5'}>Lorvex Bestellen</h2>
+          <ul className="mt-8 grid gap-4 text-lg">
+            {['Bestelpagina met je eigen logo en menukaart','Zelf gerechten, prijzen en tijden aanpassen','Afhalen en bezorgen in je eigen bezorggebied','Online betalen via je eigen Mollie-account','Bestellingen en omzet bekijken'].map(item =>
+              <li key={item} className="flex items-start gap-3"><Check size={19} className="mt-1 shrink-0"/>{item}</li>)}
+          </ul>
         </div>
-        <Reveal><Faq items={faq} /></Reveal>
+        <div className="card p-7 sm:p-10">
+          <p className="text-sm font-medium text-muted">Eenmalige inrichting</p>
+          <p className="mb-2 mt-1 text-[clamp(48px,5vw,76px)] font-semibold leading-tight tracking-tighter">{euro(bestellen.setup)}</p>
+          <p className="text-lg">Of {bestellen.terms} termijnen van {euro(bestellen.setup / bestellen.terms)}</p>
+          <p className="mt-6 border-t border-line pt-6 text-2xl font-semibold tracking-tight">{euro(bestellen.monthly)} per maand</p>
+          <p className="mt-1">Voor onderhoud en ondersteuning</p>
+          <p className="mt-5 text-sm leading-relaxed text-muted">Alle bedragen zijn inclusief btw. {bestellen.extras} Voor een bonprinter, spaarprogramma of maatwerk krijg je vooraf een aparte prijs.</p>
+          <a className="btn-primary mt-7" href="#contact">Plan een demo <ArrowUpRight size={17}/></a>
+        </div>
       </section>
-      <CtaBand />
-      <JsonLd data={ld} />
-    </>
+      <section id="vragen" className={css.wrap+' '+css.split+' !items-start pb-24'}>
+        <h2 className={css.heading}>Veelgestelde vragen</h2>
+        <Faq items={faq}/>
+      </section>
+      <JsonLd data={graph(webPageLd({path:'/', name:title, description}), faqLd(faq,'/'))}/>
+    </div>
   );
 }

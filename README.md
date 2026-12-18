@@ -8,7 +8,8 @@ Gebouwd met **Next.js 15 (App Router)**, **React 19**, **Tailwind CSS**, **Frame
 
 | Route | Inhoud |
 |---|---|
-| `/` | Homepage: hero, diensten, scroll-animatie (zoeken → website → WhatsApp → AI-agent → agenda), projecten, over, werkwijze, FAQ |
+| `/` | Lorvex Bestellen voor de horeca, productfilm, interactieve keukendemo en kostenvergelijking |
+| `/webbureau` | Webbureausite: hero, diensten, scroll-animatie (zoeken → website → WhatsApp → AI-agent → agenda), projecten, over, werkwijze, FAQ |
 | `/diensten` en `/diensten/[slug]` | 13 dienstpagina's (o.a. website, webshop, online bestellen zonder commissie, CRM, ERP, AI-automatisering), elk met eigen SEO-titel, prijs, FAQ en Service-schema |
 | `/projecten` en `/projecten/[slug]` | Hewitt & Hewitt (met cijfers), SG Onderneming, BN Elektra, VeriPasso, Goaltje |
 | `/prijzen` | Alle pakketten uit `src/lib/pricing.ts` |

@@ -1,5 +1,5 @@
 // Prijzen en pakketten van Lorvex. Eén bron voor /prijzen, FAQ, llms.txt en structured data.
-// Alle bedragen excl. btw. Wijzig prijzen alleen hier.
+// Bureaupakketten excl. btw, Lorvex Bestellen incl. btw. Wijzig prijzen alleen hier.
 
 export type Plan = {
   slug: string;
@@ -56,9 +56,9 @@ export const plans: Plan[] = [
   },
   {
     slug: 'pro-webshop',
-    name: 'Pro webshop of bestelplatform',
-    for: 'Grotere webshops en restaurants met een eigen bestelsysteem.',
-    service: 'online-bestellen-zonder-commissie',
+    name: 'Pro webshop op maat',
+    for: 'Voor grotere webshops en bestelplatforms met maatwerkkoppelingen.',
+    service: 'webshop-laten-maken',
     setup: 2495,
     setupFrom: true,
     monthly: 129,
@@ -113,3 +113,13 @@ export const getPlan = (slug: string) => plans.find((p) => p.slug === slug);
 /** Prijsregel in gewone taal, bijv. "vanaf € 2.950 eenmalig + vanaf € 149 per maand". */
 export const priceLine = (p: Plan) =>
   `${p.setupFrom ? 'vanaf ' : ''}${euro(p.setup)} eenmalig + ${p.monthlyFrom ? 'vanaf ' : ''}${euro(p.monthly)} per maand`;
+
+// Alleen Lorvex Bestellen werkt met prijzen inclusief btw en eigen hosting van de zaak.
+export const bestellen = {
+  setup: 1000,
+  terms: 4,
+  monthly: 49,
+  extras: 'Hosting, domein, mail en transactiekosten betaal je apart aan je eigen aanbieders.'
+};
+
+export const bestelPrijs = `Lorvex Bestellen kost ${euro(bestellen.setup)} eenmalig. Je kunt ook in ${bestellen.terms} termijnen van ${euro(bestellen.setup / bestellen.terms)} betalen. Onderhoud en ondersteuning kosten ${euro(bestellen.monthly)} per maand. Beide bedragen zijn inclusief btw. ${bestellen.extras}`;

@@ -46,3 +46,5 @@ export const waLink = (text: string) => `${site.whatsapp}?text=${encodeURICompon
 
 /** Standaardbericht voor de WhatsApp-knoppen: het doel van de site is het gratis voorbeeldontwerp. */
 export const WA_VOORBEELD = 'Hoi Robert, ik wil graag een gratis voorbeeldontwerp voor mijn bedrijf.';
+
+export const WA_BESTELLEN = 'Hoi Robert, ik wil zien hoe Lorvex Bestellen werkt voor mijn zaak. Kunnen we een demo plannen?';

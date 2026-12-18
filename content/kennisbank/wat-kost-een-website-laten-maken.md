@@ -23,7 +23,7 @@ Dit zijn de vaste pakketten van Lorvex. Ze geven ook een goed beeld van hoe de p
 | Website van 4 pagina's (Start) | € 350 | € 25 |
 | Website tot 8 pagina's met afspraken en lokale SEO (Groei) | € 750 | € 49 |
 | Webshop tot 100 producten met iDEAL | € 1.495 | € 79 |
-| Grote webshop of bestelplatform voor je restaurant | vanaf € 2.495 | € 129 |
+| Grote webshop of bestelplatform op maat | vanaf € 2.495 | € 129 |
 | CRM op maat | vanaf € 2.950 | vanaf € 149 |
 | ERP en bedrijfssystemen | vanaf € 5.950 | vanaf € 249 |
 

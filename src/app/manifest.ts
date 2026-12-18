@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Lorvex | AI Tech Company',
+    name: 'Lorvex Bestellen',
     short_name: 'Lorvex',
-    description: 'Websites, web apps, SaaS, apps en AI-automatisering uit Alkmaar.',
+    description: 'Je eigen bestelsysteem voor afhalen en bezorgen.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F5F5F4',

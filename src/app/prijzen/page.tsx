@@ -6,9 +6,9 @@ import CtaBand from '@/components/CtaBand';
 import Faq from '@/components/Faq';
 import { Reveal } from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
-import { addons, euro, plans, pricingTerms, PRICE_FROM, MONTHLY_FROM, VAT_NOTE } from '@/lib/pricing';
+import { bestelPrijs, addons, euro, plans, pricingTerms, PRICE_FROM, MONTHLY_FROM, VAT_NOTE } from '@/lib/pricing';
 import { abs, breadcrumbLd, faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
-import { planOffer } from '@/lib/schema';
+import { bestelOffer, planOffer } from '@/lib/schema';
 
 const title = 'Prijzen: website laten maken vanaf €350';
 const description = `Prijzen van Lorvex, webbureau in Alkmaar: website vanaf ${euro(PRICE_FROM)} + ${euro(MONTHLY_FROM)} p/m, webshop vanaf € 1.495, CRM en ERP op maat. Hosting en onderhoud inbegrepen.`;
@@ -17,10 +17,10 @@ export const metadata: Metadata = pageMetadata({ title, description, path: '/pri
 
 const faq = [
   { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Bij Lorvex kost een website van 4 pagina’s €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud. Een site tot 8 pagina’s met lokale SEO kost €750 en €49 per maand. Alle prijzen zijn exclusief btw.' },
-  { q: 'Wat kost een webshop of bestelsysteem?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand. Een grotere webshop of een bestelplatform voor restaurants begint bij €2.495 eenmalig en €129 per maand. Lorvex rekent geen commissie per bestelling.' },
+  { q: 'Wat kost een webshop of bestelsysteem?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand exclusief btw. ' + bestelPrijs },
   { q: 'Wat kosten CRM en ERP op maat?', a: 'Een CRM op maat begint bij €2.950 eenmalig en vanaf €149 per maand. ERP en bedrijfssystemen beginnen bij €5.950 eenmalig en vanaf €249 per maand. Na een kort gesprek krijg je een vaste prijs.' },
-  { q: 'Wat zit er in het maandbedrag?', a: 'Hosting, SSL, je .nl-domein, zakelijke mailboxen, dagelijkse back-ups, updates en een aantal uur wijzigingen per maand. Je hebt één aanspreekpunt en één factuur.' },
-  { q: 'Hoe betaal ik?', a: 'De bouw betaal je eenmalig: de helft bij akkoord, de rest bij livegang. Het maandbedrag betaal je maandelijks per factuur of automatische incasso.' },
+  { q: 'Wat zit er in het maandbedrag van een websitepakket?', a: 'Hosting, SSL, je .nl-domein, zakelijke mailboxen, dagelijkse back-ups, updates en een aantal uur wijzigingen per maand. Je hebt één aanspreekpunt en één factuur.' },
+  { q: 'Hoe betaal ik een websitepakket?', a: 'De bouw betaal je eenmalig: de helft bij akkoord, de rest bij livegang. Het maandbedrag betaal je maandelijks per factuur of automatische incasso.' },
   { q: 'Kan ik opzeggen?', a: 'Na de eerste 12 maanden is het pakket maandelijks opzegbaar. Je domein en website zetten we dan kosteloos naar jou over.' },
   { q: 'Is de website van mij?', a: 'Ja. Na betaling van de bouw zijn de teksten, foto’s en het ontwerp van jou. Bij opzeggen krijg je alles mee.' },
   { q: 'Wat als ik iets wil dat niet in een pakket staat?', a: 'Dan krijg je vooraf een vaste prijs. Voor CRM, ERP en grotere platformen maken we altijd een offerte op maat na een kort gesprek.' }
@@ -29,15 +29,21 @@ const faq = [
 export default function Prijzen() {
   const ld = graph(
     webPageLd({ path: '/prijzen', name: title, description, dateModified: '2026-12-15' }),
-    { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: plans.map(planOffer) },
+    { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: [bestelOffer, ...plans.map(planOffer)] },
     faqLd(faq, '/prijzen'),
     breadcrumbLd([{ name: 'Prijzen', path: '/prijzen' }])
   );
   return (
     <>
-      <PageHero eyebrow="Prijzen" title="Heldere *prijzen*, alles geregeld." intro={`Eén keer betalen voor de bouw, daarna één vast maandbedrag voor hosting, mail en onderhoud. Een website van 4 pagina’s begint bij ${euro(PRICE_FROM)}. ${VAT_NOTE}`} />
+      <PageHero eyebrow="Prijzen" title="Heldere *prijzen*, alles geregeld." intro={`Bekijk het bestelsysteem voor de horeca of kies een pakket van ons webbureau.`} />
 
       <section className="wrap -mt-10 pb-24">
+        <article className="mb-14 rounded-3xl bg-night p-8 text-white">
+          <h2 className="text-3xl font-semibold">Lorvex Bestellen</h2>
+          <p className="my-5 max-w-[66ch] leading-relaxed">{bestelPrijs}</p>
+          <Link className="btn-light" href="/#prijs">Bekijk het horecapakket</Link>
+        </article>
+        <h2 className="mb-5 text-3xl font-semibold">Webbureaupakketten exclusief btw</h2>
         <p className="mb-10 max-w-[70ch] rounded-[24px] border border-line bg-white px-6 py-5 text-[16px] leading-relaxed text-muted">
           <b className="font-semibold text-ink">Kort antwoord:</b> bij Lorvex, webbureau in Alkmaar, kost een website van 4 pagina’s {euro(PRICE_FROM)} eenmalig en {euro(MONTHLY_FROM)} per maand voor hosting, domein, mail en onderhoud. Je ziet eerst gratis een voorbeeldontwerp. {VAT_NOTE}
         </p>
@@ -81,7 +87,7 @@ export default function Prijzen() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="text-[28px] font-semibold tracking-tight">Zo werkt betalen</h2>
+            <h2 className="text-[28px] font-semibold tracking-tight">Betaling van webbureaupakketten</h2>
             <ul className="mt-5 space-y-3 text-[15px]">
               {pricingTerms.map((t) => <li key={t} className="flex gap-2"><Check size={18} className="mt-0.5 shrink-0 text-accent" />{t}</li>)}
             </ul>

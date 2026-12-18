@@ -8,6 +8,7 @@ import { services } from '@/lib/content';
 import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { ServiceIcon } from './icons';
 import { LogoCompact } from './Logo';
+import { ProductHeader } from './bestellen/Navigation';
 
 const links = [
   { href: '/projecten', label: 'Projecten' },
@@ -46,6 +47,7 @@ export default function Header() {
 
   const openMega = () => { clearTimeout(closeTimer.current); setMega(true); };
   const closeMega = () => { closeTimer.current = setTimeout(() => setMega(false), 120); };
+  if (pathname === "/") return <ProductHeader />;
 
   return (
     <>

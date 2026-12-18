@@ -53,6 +53,6 @@ Verkoop je producten die je verstuurt of in de winkel laat ophalen, dan past een
 
 ## Zo bouwt Lorvex het
 
-Lorvex, webbureau in Alkmaar, bouwt webshops en bestelsites zonder commissie per bestelling. Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand; een bestelplatform begint bij €2.495 eenmalig en €129 per maand. Alle prijzen zijn exclusief btw. Je ziet eerst gratis een voorbeeldontwerp, zodat je weet wat je krijgt.
+Lorvex, webbureau in Alkmaar, bouwt webshops en bestelsites zonder commissie per bestelling. Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand; een bestelplatform op maat begint bij €2.495 eenmalig en €129 per maand. Deze prijzen zijn exclusief btw. Voor horeca is er ook [Lorvex Bestellen](/#prijs) met een eigen tarief inclusief btw. Je ziet eerst gratis een voorbeeldontwerp, zodat je weet wat je krijgt.
 
 Benieuwd hoe jouw webshop of bestelsite eruit kan zien? [Vraag een gratis voorbeeldontwerp aan](/contact#voorbeeldontwerp) of app Robert direct.

@@ -13,7 +13,7 @@ import { ServiceIcon } from '@/components/icons';
 import { Reveal, SplitHeading } from '@/components/Reveal';
 import { getProject, getService, services, type Service } from '@/lib/content';
 import { getArticles } from '@/lib/kennisbank';
-import { getPlan, priceLine, VAT_NOTE } from '@/lib/pricing';
+import { bestelPrijs, getPlan, priceLine, VAT_NOTE } from '@/lib/pricing';
 import { site, waLink } from '@/lib/site';
 import { breadcrumbLd, faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
 import { serviceLd } from '@/lib/schema';
@@ -46,6 +46,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const path = `/diensten/${s.slug}`;
   const related = s.projects.map(getProject).filter(Boolean);
   const others = services.filter((o) => o.slug !== s.slug);
+  const horeca = s.slug === 'online-bestellen-zonder-commissie';
   const plan = s.plan ? getPlan(s.plan) : undefined;
   const articles = getArticles().filter((a) => a.service === s.slug).slice(0, 3);
   const contactHref = `/contact?onderwerp=${encodeURIComponent(topicFor(s))}#voorbeeldontwerp`;
@@ -90,12 +91,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="eyebrow">Wat je krijgt</p>
             <SplitHeading text="Alles erin, *niets* vergeten." className="h2 mt-4 text-[clamp(38px,4.4vw,72px)]" />
             <Reveal delay={0.2}>
-              {plan ? (
+              {horeca ? (
+                <p className="lead mt-6 max-w-[46ch]">{bestelPrijs}</p>
+              ) : plan ? (
                 <p className="lead mt-6 max-w-[46ch]">Pakket {plan.name}: <b className="font-semibold text-ink">{priceLine(plan)}</b>. Hosting, onderhoud en support zitten in één vast maandbedrag. {VAT_NOTE}</p>
               ) : (
                 <p className="lead mt-6 max-w-[46ch]">Je krijgt vooraf een vaste prijs. Hosting, onderhoud en support regelen we in één vast maandbedrag, zodat je nergens zelf naar om hoeft te kijken.</p>
               )}
-              <Link href={plan ? `/prijzen#${plan.slug}` : '/prijzen'} className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Bekijk alle prijzen <ArrowRight size={15} /></Link>
+              <Link href={horeca ? '/#prijs' : plan ? `/prijzen#${plan.slug}` : '/prijzen'} className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{horeca ? 'Bekijk Lorvex Bestellen' : 'Bekijk alle prijzen'} <ArrowRight size={15} /></Link>
             </Reveal>
           </div>
           <ul className="grid content-start gap-3 sm:grid-cols-2">

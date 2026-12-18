@@ -1,3 +1,5 @@
+import { bestelPrijs } from './pricing';
+
 export type IconName = 'monitor' | 'app' | 'layers' | 'phone' | 'sparkles' | 'search' | 'server' | 'bot' | 'bulb' | 'bag' | 'utensils' | 'users' | 'workflow';
 
 export type Service = {
@@ -94,7 +96,7 @@ export const services: Service[] = [
     ],
     includes: ['Ontwerp op maat', 'Tot 100 producten', 'iDEAL en creditcard (Mollie)', 'Voorraad en bestellingen', 'Bevestigingsmails', 'Hosting en onderhoud'],
     faq: [
-      { q: 'Wat kost een webshop laten maken bij Lorvex?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig, plus €79 per maand voor hosting, domein, mail en onderhoud (excl. btw). Grotere webshops en bestelplatforms beginnen bij €2.495 eenmalig en €129 per maand.' },
+      { q: 'Wat kost een webshop laten maken bij Lorvex?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig, plus €79 per maand voor hosting, domein, mail en onderhoud (excl. btw). Grotere webshops en bestelplatforms op maat beginnen bij €2.495 eenmalig en €129 per maand.' },
       { q: 'Betaal ik commissie per bestelling?', a: 'Nee. Lorvex rekent geen commissie per bestelling. Je betaalt alleen de gewone transactiekosten van je betaalprovider, zoals Mollie, en die betaal je aan die provider zelf.' },
       { q: 'Kan ik mijn producten zelf toevoegen?', a: 'Ja. In de beheeromgeving voeg je producten, foto’s en prijzen toe, houd je de voorraad bij en zie je je bestellingen en omzet.' },
       { q: 'Werkt het ook voor een restaurant of afhaalzaak?', a: 'Ja. Daarvoor bouwen we een eigen bestelplatform met bezorgen, afhalen en een melding in de keuken, zoals bij Hewitt & Hewitt. Zie online bestellen zonder commissie.' },
@@ -116,7 +118,7 @@ export const services: Service[] = [
         'Een ontwerp op maat, tot 100 producten met foto’s en opties, betalen met iDEAL en creditcard via Mollie, verzend- en afhaalopties, bevestigingsmails vanaf je eigen domein en een beheeromgeving voor producten, voorraad, bestellingen en omzet. Hosting, back-ups, updates en 2 uur wijzigingen per maand zitten in het maandbedrag.'
       ] },
       { h: 'Wat kost een webshop laten maken?', p: [
-        'Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand. Heb je meer producten, koppelingen met je boekhouding of kassa, of een bestelsysteem voor je restaurant, dan begint het pakket Pro webshop of bestelplatform bij €2.495 eenmalig en €129 per maand. Alle prijzen zijn exclusief btw.'
+        'Een webshop tot 100 producten kost €1.495 eenmalig en €79 per maand. Heb je meer producten, koppelingen met je boekhouding of kassa, of een platform op maat, dan begint het pakket Pro webshop bij €2.495 eenmalig en €129 per maand. Alle prijzen zijn exclusief btw.'
       ] },
       { h: 'Zo werken we', p: [
         'Je vertelt kort wat je verkoopt en aan wie. Daarna krijg je gratis een voorbeeldontwerp van je webshop. Ga je verder, dan richten we de shop in, zetten we de betalingen klaar en gaat hij live op je eigen domein. Na de livegang blijf je één aanspreekpunt houden: Robert, die de shop ook gebouwd heeft.'
@@ -137,23 +139,22 @@ export const services: Service[] = [
     features: [
       { title: 'Menu met opties', text: 'Je hele kaart online, met keuzes per gerecht, specials en gerechten die je tijdelijk uitzet.' },
       { title: 'Bezorgen of afhalen', text: 'Bezorgdagen, tijden, minimumbedrag en bezorgkosten stel je zelf in.' },
-      { title: 'Bon in de keuken', text: 'Nieuwe bestelling? Je krijgt direct een melding en een bon om mee te werken.' },
+      { title: 'Bon in de keuken', text: 'Je ziet de bestelling op je scherm. Een bonprinter koppelen kan als uitbreiding.' },
       { title: 'Betalen met iDEAL', text: 'Online betalen via Mollie, of contant bij ontvangst als je dat wilt aanbieden.' }
     ],
     includes: ['Bestelsite op je eigen domein', 'iDEAL via Mollie', 'Bezorgen en afhalen', 'Melding en bon in de keuken', 'Beheer met Excel-export', 'Bevestigingsmails'],
     faq: [
       { q: 'Wat levert een eigen bestelsite op?', a: 'Bij Hewitt & Hewitt kwamen in de eerste 3 dagen 17 bestellingen binnen, samen €834 omzet (incl. btw), met 0% commissie per bestelling. De cijfers komen uit hun eigen dashboard (december 2026).' },
       { q: 'Moet ik stoppen met Thuisbezorgd?', a: 'Nee. Je kunt een eigen bestelsite gewoon naast een platform gebruiken. Vaste klanten bestellen dan direct bij jou, zonder commissie, terwijl nieuwe klanten je via het platform blijven vinden.' },
-      { q: 'Wat kost een eigen bestelplatform?', a: 'Een bestelplatform valt onder het pakket Pro webshop of bestelplatform: vanaf €2.495 eenmalig en €129 per maand voor hosting, onderhoud en 4 uur doorontwikkeling (excl. btw). Je krijgt vooraf een vaste prijs.' },
+      { q: 'Wat kost een eigen bestelplatform?', a: bestelPrijs },
       { q: 'Hoe betalen klanten?', a: 'Met iDEAL en andere methodes via Mollie. Contant bij ontvangst kan ook, als je dat wilt aanbieden.' },
       { q: 'Kan ik het menu zelf aanpassen?', a: 'Ja. Gerechten, prijzen, foto’s en beschikbaarheid pas je zelf aan in de beheeromgeving. Is iets op, dan zet je het met één klik tijdelijk uit.' }
     ],
     projects: ['hewitt-hewitt'],
-    plan: 'pro-webshop',
-    updated: '2026-12-15',
+    updated: '2026-12-17',
     body: [
       { h: 'Waarom een eigen bestelsite?', p: [
-        'Bestelplatforms brengen klanten, maar rekenen een percentage van elke bestelling en houden de klantgegevens bij zich. Een eigen bestelsite werkt andersom: je betaalt een vast bedrag per maand, elke bestelling levert de volle omzet op en je bouwt een eigen klantenkring op.',
+        'Bestelplatforms brengen klanten, maar rekenen een percentage van elke bestelling en houden de klantgegevens bij zich. Een eigen bestelsite werkt andersom: je betaalt een vast bedrag per maand, je bouwt een eigen klantenkring op en Lorvex rekent geen commissie. Je betaalt wel transactiekosten aan je betaalprovider.',
         'Een eigen bestelsite vervangt een platform niet per se. Veel ondernemers gebruiken beide: het platform voor nieuwe klanten, de eigen site voor vaste klanten die liever direct bij de zaak bestellen.'
       ] },
       { h: 'Praktijkvoorbeeld: Hewitt & Hewitt', p: [
@@ -167,7 +168,7 @@ export const services: Service[] = [
         'Voor restaurants, afhaalzaken, foodtrucks, cateraars en bakkerijen in Alkmaar en de rest van Noord-Holland die bestellingen nu via de telefoon, WhatsApp of een platform met commissie binnenkrijgen.'
       ] },
       { h: 'Wat kost het?', p: [
-        'Een bestelplatform begint bij €2.495 eenmalig en €129 per maand, exclusief btw. Daarin zitten hosting, back-ups, onderhoud, 10 zakelijke mailboxen en 4 uur doorontwikkeling per maand. Je ziet eerst gratis een voorbeeldontwerp en krijgt daarna een vaste prijs.'
+        bestelPrijs
       ] }
     ]
   },

@@ -5,6 +5,8 @@ import '@fontsource/pinyon-script/index.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { SiteFooter } from '@/components/bestellen/Navigation';
+import ProductFooter from '@/components/bestellen/ProductFooter';
 import SmoothScroll from '@/components/SmoothScroll';
 import FloatingContact from '@/components/FloatingContact';
 import JsonLd from '@/components/JsonLd';
@@ -56,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Header />
         <main id="main">{children}</main>
-        <Footer />
+        <SiteFooter product={<ProductFooter />}><Footer /></SiteFooter>
         <FloatingContact />
         <JsonLd data={jsonLd} />
       </body>

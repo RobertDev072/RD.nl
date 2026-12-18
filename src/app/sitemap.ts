@@ -7,9 +7,10 @@ import { site } from '@/lib/site';
 // lastmod = de datum waarop de inhoud echt veranderde (niet de builddatum), anders negeert Google hem.
 // Pas de datum hier aan als je een vaste pagina inhoudelijk wijzigt.
 const PAGES: [path: string, updated: string, priority: number, freq: MetadataRoute.Sitemap[number]['changeFrequency']][] = [
-  ['/', '2026-12-15', 1, 'weekly'],
+  ['/', '2026-12-17', 1, 'weekly'],
+  ['/webbureau', '2026-12-17', 0.9, 'monthly'],
   ['/diensten', '2026-12-15', 0.9, 'monthly'],
-  ['/prijzen', '2026-12-15', 0.9, 'monthly'],
+  ['/prijzen', '2026-12-17', 0.9, 'monthly'],
   ['/projecten', '2026-12-15', 0.8, 'monthly'],
   ['/werkgebied', '2026-12-15', 0.8, 'monthly'],
   ['/automatisering', '2026-12-15', 0.7, 'monthly'],

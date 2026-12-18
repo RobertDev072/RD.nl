@@ -66,7 +66,7 @@ export default function Footer() {
               <a href={`mailto:${legal.email}`} className="hover:text-white">{legal.email}</a> ·{' '}
               <Link href="/privacy" className="hover:text-white">Privacyverklaring</Link>
             </span>
-            <span>Website vanaf €350 · Hosting en onderhoud inbegrepen · Prijzen excl. btw</span>
+            <span>Websites vanaf €350 excl. btw · Lorvex Bestellen incl. btw</span>
           </div>
         </div>
       </div>

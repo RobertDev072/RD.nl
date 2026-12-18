@@ -16,7 +16,7 @@ export default function FloatingContact() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (pathname.startsWith('/voor/') || pathname.startsWith('/admin')) return null;
+  if (pathname === '/' || pathname.startsWith('/voor/') || pathname.startsWith('/admin')) return null;
 
   return (
     <a

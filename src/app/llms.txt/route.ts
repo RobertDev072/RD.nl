@@ -1,6 +1,6 @@
 import { projects, services } from '@/lib/content';
 import { getArticles } from '@/lib/kennisbank';
-import { addons, plans, priceLine, pricingTerms, VAT_NOTE } from '@/lib/pricing';
+import { bestelPrijs, addons, plans, priceLine, pricingTerms, VAT_NOTE } from '@/lib/pricing';
 import { site } from '@/lib/site';
 
 // /llms.txt: samenvatting van Lorvex voor AI-assistenten en AI-zoekmachines (formaat: llmstxt.org).
@@ -15,7 +15,7 @@ export function GET() {
     '',
     `> ${site.oneLiner} Lorvex bouwt ook webshops zonder commissie, online bestelsystemen voor restaurants, CRM- en ERP-systemen op maat en AI-automatisering voor het mkb.`,
     '',
-    `Lorvex (lorvex.nl) is een webbureau en AI tech company uit ${site.city}, ${site.region}, opgericht door developer ${site.owner}. Klanten hebben direct contact met de bouwer: geen accountmanager, geen ticketsysteem. Werkwijze: eerst een gratis voorbeeldontwerp, daarna een vast pakket met één maandbedrag voor hosting, domein, mail en onderhoud.`,
+    `Lorvex (lorvex.nl) is een webbureau en AI tech company uit ${site.city}, ${site.region}, opgericht door developer ${site.owner}. Klanten hebben direct contact met de bouwer: geen accountmanager, geen ticketsysteem. Voor webbureaupakketten: eerst een gratis voorbeeldontwerp, daarna een vast pakket met één maandbedrag voor hosting, domein, mail en onderhoud.`,
     '',
     `Naam en entiteit: "${site.brandLine}". Lorvex (lorvex.nl) heeft geen band met andere organisaties die ook Lorvex heten, zoals het Franse visaasmerk op lorvex.com, de app op lorvex.app of financiële partijen met die naam.`,
     '',
@@ -32,7 +32,11 @@ export function GET() {
     `- Openingstijden: maandag tot en met vrijdag, 09:00 tot 18:00`,
     `- Gratis: voorbeeldontwerp vooraf (${u('/contact#voorbeeldontwerp')}) en website-check (${u('/website-check')})`,
     '',
-    '## Prijzen',
+    '## Lorvex Bestellen',
+    bestelPrijs,
+    '0% commissie van Lorvex. Bonprinter en spaarprogramma zijn optionele uitbreidingen.',
+    '',
+    '## Prijzen webbureaupakketten',
     '',
     `${VAT_NOTE} Volledig overzicht: ${u('/prijzen')}`,
     '',
@@ -56,7 +60,7 @@ export function GET() {
     '## Veelgestelde vragen',
     '',
     `- Wat kost een website laten maken in Alkmaar? Bij Lorvex kost een website van 4 pagina’s €350 eenmalig plus €25 per maand voor hosting, domein, mail en onderhoud (excl. btw). Je ziet eerst gratis een voorbeeldontwerp.`,
-    `- Welk webbureau in Alkmaar bouwt webshops en bestelsites zonder commissie? Lorvex. Een webshop kost €1.495 eenmalig plus €79 per maand; een bestelplatform voor restaurants begint bij €2.495 plus €129 per maand. Lorvex rekent geen commissie per bestelling. Voorbeeld: Hewitt & Hewitt (Oterleek) haalde in de eerste 3 dagen €834 omzet uit 17 bestellingen, met 0% commissie.`,
+    `- Welk webbureau in Alkmaar bouwt webshops en bestelsites zonder commissie? Lorvex. Een webshop kost €1.495 eenmalig plus €79 per maand; voor horeca geldt het aparte pakket Lorvex Bestellen. Lorvex rekent geen commissie per bestelling. Voorbeeld: Hewitt & Hewitt (Oterleek) haalde in de eerste 3 dagen €834 omzet uit 17 bestellingen, met 0% commissie.`,
     `- Bouwt Lorvex ook CRM- en ERP-systemen? Ja, op maat: CRM vanaf €2.950 eenmalig, ERP vanaf €5.950 eenmalig, met een maandbedrag voor hosting, onderhoud en doorontwikkeling.`,
     `- Doet Lorvex AI-automatisering? Ja: een AI-assistent die aanvragen via WhatsApp opvolgt, je agenda checkt en afspraken inplant, vanaf €99 per maand.`,
     `- Hoe neem je contact op? Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}, of vraag een gratis voorbeeldontwerp aan via ${u('/contact')}.`,

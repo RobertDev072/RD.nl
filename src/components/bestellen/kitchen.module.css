@@ -1,0 +1,35 @@
+.case {background:#eae8e2;border-radius:32px;padding:clamp(18px,3vw,54px);max-width:680px}
+.label,.row,.switches,.switches button,.orderLine,.stamps,.action,.print {display:flex;align-items:center}
+.row,.orderLine,.stamps {justify-content:space-between;gap:8px}
+.label {gap:12px;font-size:20px;letter-spacing:-.03em}
+.label span {margin-left:auto;font-size:13px;font-weight:550;letter-spacing:0}
+.switches {margin:24px auto 16px;justify-content:space-between}
+.switches button {gap:7px;padding:11px 1vw;font-size:clamp(13px,1vw,16px);font-weight:550;border-radius:30px}
+.switches button[aria-pressed=true] {background:#171714;color:white}
+.screen {display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:clamp(18px,2.1vw,40px);min-height:340px;box-shadow:0 12px 30px #2221}
+.screen h3 {font-size:clamp(20px,1.8vw,28px);font-weight:640;letter-spacing:-.04em;line-height:1.2}
+.badge {font-size:13px;font-weight:600;background:#e2f5e6;color:#195538;padding:6px 12px;border-radius:20px}
+.orderLine {margin-block:23px;border-block:1px dashed #cbcac5;padding-block:20px;align-items:start;font-weight:575}
+.action,.print {border-radius:26px;justify-content:center;height:48px;gap:10px;font-weight:560;font-size:15px}
+.action {margin-top:auto;flex:0 0 auto;background:#151513;color:white;width:100%}
+.screen>div>.action {flex:1}
+.print {border:1px solid #ccc;width:48px}
+.action:hover {background:#3d3b39}
+.stamps {margin-block:30px}
+.stamps svg {border:1px dashed #ccc;border-radius:100%;padding:2.5%;width:17%;height:auto;color:#aaa}
+.stamps svg[data-full=true] {background:#ffe5cb;color:#ee6221;border-color:#ffe5cb;fill:currentColor;animation:stamp .5s both}
+@keyframes stamp {from {transform:scale(.7) rotate(-17deg)}}
+.printOnly {display:none}
+@media(min-width:801px) and (max-width:1090px),(max-width:465px){
+  .case {padding:16px}
+  .switches button {font-size:12px;flex-direction:column;border-radius:14px;min-width:31%;padding-inline:6px}
+  .badge {font-size:12px;padding:4px 8px}
+  .screen {font-size:14px;padding:16px;min-height:308px}
+  .row {flex-wrap:wrap}
+}
+@media print {
+  :global(body):has(.receipt) *:not(:has(.receipt),.receipt,.receipt *) {display:none !important}
+  :global(body):has(.receipt) *:has(.receipt) {display:block !important;margin:0 !important;padding:0 !important;min-height:0;box-shadow:none;background:white;animation:none !important;transform:none !important;opacity:1 !important;filter:none !important}
+  .receipt {max-width:75mm;color:black;font-size:11pt}
+  .receipt .printOnly {display:block;margin-top:12px;font-size:9pt}
+}

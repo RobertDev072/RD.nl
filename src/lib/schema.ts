@@ -1,5 +1,5 @@
 import { services, getService } from './content';
-import { plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
+import { bestellen, bestelPrijs, plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
 import { sameAs, site } from './site';
 import { abs, areaServedLd, BUSINESS_ID, ORG_ID, PERSON_ID, WEBSITE_ID } from './seo';
 
@@ -26,6 +26,18 @@ export function planOffer(p: Plan) {
     seller: { '@id': BUSINESS_ID }
   };
 }
+
+export const bestelOffer = {
+  '@type': 'Offer',
+  name: 'Lorvex Bestellen',
+  url: abs('/#prijs'),
+  description: bestelPrijs,
+  priceSpecification: [
+    { '@type': 'PriceSpecification', price: bestellen.setup, priceCurrency: 'EUR', valueAddedTaxIncluded: true, description: 'Eenmalige inrichting' },
+    { '@type': 'UnitPriceSpecification', price: bestellen.monthly, priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true, description: 'Onderhoud en ondersteuning per maand' }
+  ],
+  seller: { '@id': BUSINESS_ID }
+};
 
 const aiOffer = {
   '@type': 'Offer',
@@ -81,7 +93,7 @@ export function businessLd() {
     areaServed: areaServedLd(),
     sameAs,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
-    makesOffer: [...plans.map(planOffer), aiOffer],
+    makesOffer: [bestelOffer, ...plans.map(planOffer), aiOffer],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Diensten van Lorvex',
@@ -129,6 +141,6 @@ export function serviceLd(slug: string) {
     url: abs(`/diensten/${s.slug}`),
     provider: { '@id': BUSINESS_ID },
     areaServed: areaServedLd(),
-    ...(plan ? { offers: planOffer(plan) } : s.slug === 'ai-automatisering' ? { offers: aiOffer } : {})
+    ...(s.slug === 'online-bestellen-zonder-commissie' ? { offers: bestelOffer } : plan ? { offers: planOffer(plan) } : s.slug === 'ai-automatisering' ? { offers: aiOffer } : {})
   };
 }
