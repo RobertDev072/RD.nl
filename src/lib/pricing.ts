@@ -135,4 +135,8 @@ export const bestelPakketten = [
 ] as const;
 
 export const bestelInbegrepen = 'Hosting, domein, zakelijke e-mail en onderhoud zijn inbegrepen.';
-export const bestelPrijs = `Basic kost ${euro(bestelPakketten[0].monthly)} per maand en ${euro(bestelPakketten[0].setup)} voor de inrichting. Pro kost ${euro(bestelPakketten[1].monthly)} per maand en ${euro(bestelPakketten[1].setup)} voor de inrichting. De inrichting kun je in termijnen betalen. Prijzen inclusief btw. ${bestelInbegrepen} Mollie rekent transactiekosten volgens je eigen tarief.`;
+export const bestelInrichting = (p: (typeof bestelPakketten)[number]) =>
+  `${euro(p.setup)} in één keer of ${p.terms} × ${euro(p.setup / p.terms)}`;
+export const bestelPrijs = bestelPakketten
+  .map(p => `Voor ${p.name} betaal je ${bestelInrichting(p)} voor de inrichting. Na betaling van de inrichting betaal je ${euro(p.monthly)} per maand.`)
+  .join(' ') + ` Prijzen inclusief btw. ${bestelInbegrepen} Lorvex rekent 0% commissie. Je betaalt eventuele transactiekosten rechtstreeks aan Mollie.`;

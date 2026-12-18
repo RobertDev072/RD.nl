@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { bestelPakketten, euro } from '@/lib/pricing';
+import { bestelInrichting, bestelPakketten, euro } from '@/lib/pricing';
 
 const format = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
 
@@ -19,9 +19,11 @@ export default function Calculator() {
     value !== '' && Number.isFinite(+value) && +value >= 0 && +value <= 10000000
   ) && Number.isInteger(+orders);
   const remaining = +commission * (1 - share / 100);
-  const directFees = +orders * (+payment + +extra);
+  const mollieFees = +orders * +payment;
+  const extraCosts = +orders * +extra;
+  const continuingWebsite = keepWebsite ? +website : 0;
   const current = +commission + +website;
-  const future = remaining + selected.monthly + directFees + (keepWebsite ? +website : 0);
+  const future = remaining + selected.monthly + mollieFees + extraCosts + continuingWebsite;
   const difference = Math.round((current - future) * 100) / 100;
 
   return (
@@ -58,28 +60,51 @@ export default function Calculator() {
       </details>
       <div aria-live="polite">
         {valid ? <>
+          <section aria-labelledby="lorvex-kosten" className="mb-3 rounded-xl border border-line p-4 text-sm">
+            <h4 id="lorvex-kosten" className="font-semibold">Wat je aan Lorvex betaalt</h4>
+            <p className="mt-2">Inrichting {bestelInrichting(selected)}.</p>
+            <p className="mt-1">Na betaling van de inrichting <strong>{euro(selected.monthly)} per maand</strong> voor {selected.name}.</p>
+            <p className="mt-1 text-muted">0% commissie op directe bestellingen.</p>
+          </section>
           <div className="grid gap-3 sm:grid-cols-2">
-            <section aria-label="Kosten nu" className="rounded-xl bg-canvas p-4 text-sm">
-              <h4 className="font-semibold">Nu</h4>
-              <p>Commissie {format.format(+commission)}</p>
-              <p>Websitekosten {format.format(+website)}</p>
-              <p className="mt-2 text-lg font-semibold">{format.format(current)} p/m</p>
+            <section aria-labelledby="kosten-nu" className="rounded-xl bg-canvas p-4 text-sm">
+              <h4 id="kosten-nu" className="font-semibold">Totale maandkosten nu</h4>
+              <dl className="mt-2 space-y-1">
+                <CostLine label="Commissie aan je bestelplatform" amount={+commission} />
+                <CostLine label="Websitekosten" amount={+website} />
+              </dl>
+              <p className="mt-3 border-t border-line pt-2 text-lg font-semibold">{format.format(current)} p/m in totaal</p>
             </section>
-            <section aria-label="Kosten met Lorvex" className="rounded-xl bg-canvas p-4 text-sm">
-              <h4 className="font-semibold">Met Lorvex</h4>
-              <p>Overige commissie {format.format(remaining)}</p>
-              <p>Abonnement {format.format(selected.monthly)}</p>
-              <p>Betalen en extra kosten {format.format(directFees)}</p>
-              <p>Websitekosten die blijven {format.format(keepWebsite ? +website : 0)}</p>
-              <p className="mt-2 text-lg font-semibold">{format.format(future)} p/m</p>
+            <section aria-labelledby="kosten-straks" className="rounded-xl bg-canvas p-4 text-sm">
+              <h4 id="kosten-straks" className="font-semibold">Totale maandkosten met directe orders</h4>
+              <dl className="mt-2 space-y-1">
+                <CostLine label="Aan je bestelplatform voor orders via dat platform" amount={remaining} />
+                <CostLine label="Abonnement aan Lorvex" amount={selected.monthly} />
+                <CostLine label="Transactiekosten aan Mollie" amount={mollieFees} />
+                {extraCosts > 0 && <CostLine label="Extra kosten voor directe orders" amount={extraCosts} />}
+                {continuingWebsite > 0 && <CostLine label="Websitekosten die je blijft betalen" amount={continuingWebsite} />}
+              </dl>
+              <p className="mt-3 border-t border-line pt-2 text-lg font-semibold">{format.format(future)} p/m in totaal</p>
             </section>
           </div>
-          <p className="mt-4 text-lg font-semibold">{difference === 0 ? 'Je maandkosten blijven gelijk.' : `${format.format(Math.abs(difference))} per maand ${difference > 0 ? 'minder' : 'meer'}`}</p>
-          <p className="mt-1 text-sm text-muted">Inrichting {euro(selected.setup)} eenmalig. {difference > 0 && `Bij dit verschil verdien je die terug in circa ${Math.ceil(selected.setup / difference)} betaalde maanden.`}</p>
+          <p className="mt-4 text-lg font-semibold">{difference > 0
+            ? `Je bespaart naar schatting ${format.format(difference)} per maand.`
+            : difference < 0
+              ? `Je maandkosten stijgen naar schatting met ${format.format(-difference)}.`
+              : 'Je maandkosten blijven gelijk.'}</p>
+          <p className="mt-1 text-sm text-muted">De eenmalige inrichting staat buiten deze maandvergelijking. {difference > 0 && 'Je houdt de besparing zelf.'}</p>
+          {difference > 0 && <p className="mt-1 text-sm text-muted">Bij deze besparing verdien je de inrichting terug in circa {Math.ceil(selected.setup / difference)} abonnementsmaanden.</p>}
         </> : <p className="text-sm">Vul geldige bedragen en een heel aantal bestellingen in.</p>}
       </div>
     </div>
   );
+}
+
+function CostLine({ label, amount }: { label: string; amount: number }) {
+  return <div className="flex items-start justify-between gap-2">
+    <dt>{label}</dt>
+    <dd className="whitespace-nowrap tabular-nums">{format.format(amount)}</dd>
+  </div>;
 }
 
 const inputClass = 'mt-2 block w-full rounded-xl border border-line bg-canvas p-3 text-base';

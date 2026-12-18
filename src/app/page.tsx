@@ -10,7 +10,7 @@ import Kitchen from '@/components/bestellen/Kitchen';
 import Calculator from '@/components/bestellen/Calculator';
 import css from '@/components/bestellen/bestellen.module.css';
 import { getProject, projects } from '@/lib/content';
-import { bestelPrijs, bestelPakketten, bestelInbegrepen, euro } from '@/lib/pricing';
+import { bestelPrijs, bestelPakketten, bestelInbegrepen, bestelInrichting, euro } from '@/lib/pricing';
 import { faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
 
 const title = 'Lorvex Bestellen | Bestelsysteem voor de horeca';
@@ -45,7 +45,7 @@ export default function Home() {
               <a className="btn-ghost" href="#proefmaand">Probeer 30 dagen <ArrowDown size={17} /></a>
             </div>
             <a href="#prijs" className="mt-5 inline-block text-[clamp(12px,1vw,15px)] font-medium text-muted hover:underline">
-              Basic {euro(bestelPakketten[0].monthly)} per maand plus {euro(bestelPakketten[0].setup)} voor inrichting. Inclusief btw.
+              Basic {euro(bestelPakketten[0].setup)} voor inrichting, daarna {euro(bestelPakketten[0].monthly)} per maand. Inclusief btw.
             </a>
           </div>
           <Showcase />
@@ -65,7 +65,7 @@ export default function Home() {
             {([
               [Smartphone,'Een bestelpagina voor je zaak','Robert zet je kaart en logo online. Heb je al een site? Voeg een bestelknop toe. Heb je er nog geen? Gebruik de bestelpagina als je online menukaart.'],
               [QrCode,'Deel je eigen bestellink','Zet je link op je Google-profiel en Instagram. Gebruik een QR op je toonbank of bij afhaalorders. Voor flyers bij platformorders gelden de afspraken met dat platform.'],
-              [ReceiptText,'Bekijk samen de cijfers','Na 30 dagen bekijken we hoeveel bestellingen direct binnenkwamen en wat je aan betalen kwijt was. Als je doorgaat, start je abonnement en betaal je de inrichting in één keer of in termijnen.']
+              [ReceiptText,'Bekijk samen de cijfers','Na 30 dagen bekijken we hoeveel bestellingen direct binnenkwamen en wat je aan betalen kwijt was. Als je doorgaat, betaal je eerst de inrichting in één keer of in termijnen. Daarna start je abonnement.']
             ] as const).map(([Icon, name, copy]) =>
               <div key={name}>
                 <Icon size={28} strokeWidth={1.6}/>
@@ -105,8 +105,8 @@ export default function Home() {
           <Reveal>
             <p className={css.kicker}><CalculatorIcon/> Rekenvoorbeeld</p>
             <h2 className={css.heading+' my-6'}>Wat houd je over per maand?</h2>
-            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Pak je laatste platformfactuur erbij. Vul in wat je aan commissie betaalde en hoeveel gasten naar verwachting direct gaan bestellen. Je ziet naast elkaar wat je nu betaalt en wat je straks betaalt.</p>
-            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Reken met hetzelfde aantal bestellingen en dezelfde btw-basis. Alleen het directe deel van je commissie valt weg. De calculator telt het Lorvex-pakket en de betaalkosten erbij.</p>
+            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Pak je laatste platformfactuur erbij. Vul in wat je aan commissie betaalde en hoeveel gasten naar verwachting direct gaan bestellen. De calculator laat zien wat je aan Lorvex betaalt en hoeveel je in totaal per maand kunt besparen.</p>
+            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Reken met hetzelfde aantal bestellingen en dezelfde btw-basis. Commissie aan je bestelplatform betaal je alleen voor bestellingen die daar binnenkomen. Voor directe bestellingen rekent Lorvex 0% commissie en betaal je transactiekosten rechtstreeks aan Mollie.</p>
           </Reveal>
           <Calculator />
         </div>
@@ -119,9 +119,8 @@ export default function Home() {
           {bestelPakketten.map(p => <article id={p.name.toLowerCase()} key={p.name} className="card flex scroll-mt-28 flex-col p-7 sm:p-9">
             <h3 className="text-2xl font-semibold">{p.name}</h3>
             <p className="mt-2 text-muted">{p.audience}</p>
-            <p className="mt-6"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand</p>
-            <p className="mt-2 text-base">{euro(p.setup)} inrichting of {p.terms} × {euro(p.setup / p.terms)}</p>
-            <p className="mt-2 text-sm text-muted">Bij betaling in termijnen betaal je de eerste {p.terms} betaalde maanden {euro(p.monthly + p.setup / p.terms)} per maand. Daarna {euro(p.monthly)}.</p>
+            <p className="mt-6"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand, na betaling van de inrichting</p>
+            <p className="mt-2 text-base">Voor de inrichting betaal je {bestelInrichting(p)}.</p>
             <ul className="my-7 grid gap-3 border-t border-line pt-6">
               {p.features.map(item => <li key={item} className="flex items-start gap-3"><Check size={18} className="mt-1 shrink-0"/>{item}</li>)}
             </ul>
