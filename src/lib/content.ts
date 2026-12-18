@@ -99,7 +99,7 @@ export const services: Service[] = [
       { q: 'Wat kost een webshop laten maken bij Lorvex?', a: 'Een webshop tot 100 producten kost €1.495 eenmalig, plus €79 per maand voor hosting, domein, mail en onderhoud (excl. btw). Grotere webshops en bestelplatforms op maat beginnen bij €2.495 eenmalig en €129 per maand.' },
       { q: 'Betaal ik commissie per bestelling?', a: 'Nee. Lorvex rekent geen commissie per bestelling. Je betaalt alleen de gewone transactiekosten van je betaalprovider, zoals Mollie, en die betaal je aan die provider zelf.' },
       { q: 'Kan ik mijn producten zelf toevoegen?', a: 'Ja. In de beheeromgeving voeg je producten, foto’s en prijzen toe, houd je de voorraad bij en zie je je bestellingen en omzet.' },
-      { q: 'Werkt het ook voor een restaurant of afhaalzaak?', a: 'Ja. Daarvoor bouwen we een eigen bestelplatform met bezorgen, afhalen en een melding in de keuken, zoals bij Hewitt & Hewitt. Zie online bestellen zonder commissie.' },
+      { q: 'Werkt het ook voor een restaurant of afhaalzaak?', a: 'Ja. Daarvoor bouwen we een eigen bestelplatform met bezorgen, afhalen en een melding in de keuken, via Lorvex Bestellen.' },
       { q: 'Krijg ik eerst een voorbeeld?', a: 'Ja. Je ziet gratis een voorbeeldontwerp van je webshop voordat je iets betaalt.' }
     ],
     projects: ['hewitt-hewitt'],
@@ -573,7 +573,7 @@ export const projects: Project[] = [
       { value: '0%', label: 'commissie per bestelling' }
     ],
     resultsNote: 'Cijfers uit het eigen dashboard van Hewitt & Hewitt, eerste 3 dagen live (december 2026). Gedeeld met toestemming.',
-    services: ['online-bestellen-zonder-commissie', 'webshop-laten-maken'],
+    services: ['online-bestellen-zonder-commissie'],
     updated: '2026-12-15'
   },
   {
@@ -673,3 +673,5 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const stack = ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Node.js', 'Docker', 'AI-agents', 'API-koppelingen', 'Systeembeheer', 'UI/UX-design', 'SEO'];
+
+export const webbureauServices = services.filter(service => service.slug !== 'online-bestellen-zonder-commissie');

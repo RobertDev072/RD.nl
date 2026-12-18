@@ -8,7 +8,7 @@ import { Reveal } from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { bestelPrijs, addons, euro, plans, pricingTerms, PRICE_FROM, MONTHLY_FROM, VAT_NOTE } from '@/lib/pricing';
 import { abs, breadcrumbLd, faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
-import { bestelOffer, planOffer } from '@/lib/schema';
+import { bestelOffers, planOffer } from '@/lib/schema';
 
 const title = 'Prijzen: website laten maken vanaf €350';
 const description = `Prijzen van Lorvex, webbureau in Alkmaar: website vanaf ${euro(PRICE_FROM)} + ${euro(MONTHLY_FROM)} p/m, webshop vanaf € 1.495, CRM en ERP op maat. Hosting en onderhoud inbegrepen.`;
@@ -29,7 +29,7 @@ const faq = [
 export default function Prijzen() {
   const ld = graph(
     webPageLd({ path: '/prijzen', name: title, description, dateModified: '2026-12-15' }),
-    { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: [bestelOffer, ...plans.map(planOffer)] },
+    { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: [...bestelOffers, ...plans.map(planOffer)] },
     faqLd(faq, '/prijzen'),
     breadcrumbLd([{ name: 'Prijzen', path: '/prijzen' }])
   );
@@ -41,7 +41,7 @@ export default function Prijzen() {
         <article className="mb-14 rounded-3xl bg-night p-8 text-white">
           <h2 className="text-3xl font-semibold">Lorvex Bestellen</h2>
           <p className="my-5 max-w-[66ch] leading-relaxed">{bestelPrijs}</p>
-          <Link className="btn-light" href="/#prijs">Bekijk het horecapakket</Link>
+          <Link className="btn-light" href="/#prijs">Vergelijk Basic en Pro</Link>
         </article>
         <h2 className="mb-5 text-3xl font-semibold">Webbureaupakketten exclusief btw</h2>
         <p className="mb-10 max-w-[70ch] rounded-[24px] border border-line bg-white px-6 py-5 text-[16px] leading-relaxed text-muted">

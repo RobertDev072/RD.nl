@@ -19,12 +19,11 @@ export const areas: Area[] = [
     kernen: ['Alkmaar', 'Oudorp', 'Koedijk', 'De Rijp', 'Graft', 'Stompetoren', 'Oterleek', 'Schermerhorn', 'Grootschermer'],
     text: [
       'Lorvex zit in Alkmaar. Voor ondernemers in de stad en in de dorpen van de gemeente, zoals De Rijp, Stompetoren en Oterleek, is kennismaken op de zaak meestal zo geregeld.',
-      'In Oterleek bouwden we het bestelplatform van Hewitt & Hewitt, dat in de eerste 3 dagen 17 bestellingen opleverde zonder commissie. BN Elektra, een elektricien die in Alkmaar en Heerhugowaard werkt, kreeg een site waarop een offerte aanvragen een paar tikken kost.'
+      'BN Elektra werkt in Alkmaar en Heerhugowaard. Voor deze elektricien bouwden we een website waarop klanten eenvoudig een offerte kunnen aanvragen.'
     ],
     links: [
       { href: '/diensten/websites-laten-maken', label: 'Website laten maken in Alkmaar' },
       { href: '/diensten/webshop-laten-maken', label: 'Webshop laten maken in Alkmaar' },
-      { href: '/projecten/hewitt-hewitt', label: 'Case: Hewitt & Hewitt' }
     ]
   },
   {
@@ -62,7 +61,7 @@ export const areas: Area[] = [
       'De gemeente Bergen in Noord-Holland trekt veel toeristen naar het dorp, de duinen en de kust. Voor horeca, verhuur en winkels levert online reserveren, bestellen of beschikbaarheid tonen daar direct iets op.',
       'Let op bij je teksten: er ligt ook een Bergen in Limburg. Noem daarom “Bergen NH” of de kern waar je zit.'
     ],
-    links: [{ href: '/diensten/online-bestellen-zonder-commissie', label: 'Online bestellen zonder commissie' }]
+    links: [{ href: '/#prijs', label: 'Online bestellen zonder commissie' }]
   },
   {
     name: 'Castricum',

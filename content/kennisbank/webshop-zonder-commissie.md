@@ -1,6 +1,6 @@
 ---
 title: "Webshop zonder commissie: zo werkt het"
-description: Een webshop of bestelsite zonder commissie per bestelling? Zo werkt het, wat het kost en wanneer het loont. Met de echte cijfers van Hewitt & Hewitt.
+description: Een webshop of bestelsite zonder commissie per bestelling? Zo werkt het, wat het kost en wanneer het loont.
 date: 2026-12-15
 keyword: webshop zonder commissie
 category: Webshops
@@ -25,13 +25,8 @@ Een voorbeeld met ronde getallen. Stel, je verkoopt via een platform voor €3.0
 | 15% | € 450 |
 | 20% | € 600 |
 
-Een eigen webshop bij Lorvex kost €79 per maand (tot 100 producten), een bestelplatform voor restaurants €129 per maand, plus de bouw en de transactiekosten. Hoe hoger je omzet via eigen kanalen, hoe sneller dat verschil oploopt. Reken het voor je eigen omzet en commissie na voordat je beslist.
+Een eigen webshop bij Lorvex kost €79 per maand (tot 100 producten), Lorvex Bestellen voor horeca heeft [eigen pakketten](/#prijs). In beide gevallen betaal je ook de inrichting en transactiekosten. Hoe hoger je omzet via eigen kanalen, hoe sneller dat verschil oploopt. Reken het voor je eigen omzet en commissie na voordat je beslist.
 
-## Praktijkvoorbeeld: Hewitt & Hewitt
-
-Hewitt & Hewitt maakt Surinaams eten en bezorgt in Oterleek en omgeving. Lorvex bouwde hun eigen bestelplatform: de hele kaart online met keuzes per gerecht, bezorgen of afhalen, betalen met iDEAL of contant, en een melding met bon in de keuken.
-
-In de eerste 3 dagen kwamen er **17 bestellingen** binnen, samen **€834 omzet** inclusief btw. Dat is gemiddeld €49 per bestelling, met **0% commissie**. De cijfers komen uit het eigen dashboard van Hewitt & Hewitt (december 2026) en zijn gedeeld met toestemming. Lees de hele [case van Hewitt & Hewitt](/projecten/hewitt-hewitt).
 
 ## Wat heb je nodig voor een eigen webshop?
 
@@ -49,7 +44,7 @@ Daarom kiezen veel ondernemers voor beide: het platform voor nieuwe klanten, de 
 
 ## Webshop of bestelplatform?
 
-Verkoop je producten die je verstuurt of in de winkel laat ophalen, dan past een [webshop](/diensten/webshop-laten-maken). Heb je een restaurant, afhaalzaak of foodtruck, dan past een [bestelsysteem zonder commissie](/diensten/online-bestellen-zonder-commissie): met je menu, bezorgtijden en een bon in de keuken.
+Verkoop je producten die je verstuurt of in de winkel laat ophalen, dan past een [webshop](/diensten/webshop-laten-maken). Heb je een restaurant, afhaalzaak of foodtruck, dan past een [bestelsysteem zonder commissie](/): met je menu, bezorgtijden en een bon in de keuken.
 
 ## Zo bouwt Lorvex het
 

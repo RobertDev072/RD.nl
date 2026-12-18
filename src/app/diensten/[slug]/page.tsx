@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const path = `/diensten/${s.slug}`;
   const related = s.projects.map(getProject).filter(Boolean);
-  const others = services.filter((o) => o.slug !== s.slug);
+  const others = services.filter(o => o.slug !== s.slug && o.slug !== 'online-bestellen-zonder-commissie');
   const horeca = s.slug === 'online-bestellen-zonder-commissie';
   const plan = s.plan ? getPlan(s.plan) : undefined;
   const articles = getArticles().filter((a) => a.service === s.slug).slice(0, 3);

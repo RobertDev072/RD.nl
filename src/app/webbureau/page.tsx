@@ -5,7 +5,6 @@ import Hero from '@/components/home/Hero';
 import ServicesGrid from '@/components/home/ServicesGrid';
 import FlowStory from '@/components/home/FlowStory';
 import ProjectsRail from '@/components/home/ProjectsRail';
-import CaseHighlight from '@/components/home/CaseHighlight';
 import Process from '@/components/home/Process';
 import Marquee from '@/components/Marquee';
 import Counter from '@/components/Counter';
@@ -36,7 +35,7 @@ export const metadata: Metadata = pageMetadata({
 const faq = [
   { q: 'Wat kost een website laten maken in Alkmaar?', a: 'Bij Lorvex kost een website van 4 pagina’s €350 eenmalig, plus €25 per maand voor hosting, domein, mail en onderhoud (excl. btw). Je ziet eerst gratis een voorbeeldontwerp. Alle pakketten, van webshop tot CRM en ERP, staan op de prijzenpagina.' },
   { q: 'Wat is Lorvex?', a: `${site.oneLiner} Eigenaar en bouwer is ${site.owner}. Je hebt direct contact met hem, zonder accountmanager of ticketsysteem.` },
-  { q: 'Welk webbureau in Alkmaar bouwt webshops zonder commissie?', a: 'Lorvex bouwt webshops en bestelsites waarbij je geen commissie per bestelling betaalt. Een webshop kost €1.495 eenmalig plus €79 per maand; voor grotere webshops met maatwerk zijn de kosten vanaf €2.495 plus €129 per maand (excl. btw). Hewitt & Hewitt haalde zo in de eerste 3 dagen €834 omzet uit 17 bestellingen.' },
+  { q: 'Wat kost een webshop?', a: 'Een webshop kost €1.495 voor de bouw plus €79 per maand. Voor webshops met maatwerk zijn de kosten vanaf €2.495 plus €129 per maand. Deze prijzen zijn exclusief btw.' },
   { q: 'Krijg ik eerst een voorbeeld te zien?', a: 'Ja. Je krijgt gratis een voorbeeldontwerp voordat je iets betaalt. Pas als je verder wilt, betaal je de helft van de bouw; de rest bij de livegang.' },
   { q: 'Bouwt Lorvex ook CRM, ERP en apps?', a: 'Ja. Een CRM op maat begint bij €2.950 en een ERP bij €5.950. Daarnaast bouwen we web apps, SaaS-platformen en apps voor iPhone en Android.' },
   { q: 'Wat doet AI-automatisering voor mijn bedrijf?', a: 'Een AI-assistent volgt aanvragen via WhatsApp op, checkt je agenda en plant afspraken in. Jij krijgt alleen een seintje. Dat begint bij €99 per maand.' },
@@ -52,11 +51,9 @@ export default function Home() {
     <>
       <Hero />
 
-      <CaseHighlight />
-
       <section className="border-y border-line bg-white/60 py-7 backdrop-blur">
         <Marquee
-          items={[...projects.map((p) => p.name), ...stack.slice(0, 6)].map((t, i) => (
+          items={[...projects.filter(p => p.slug !== 'hewitt-hewitt').map(p => p.name), ...stack.slice(0, 6)].map((t, i) => (
             <span key={i} className="flex items-center gap-16 text-[clamp(22px,2.2vw,32px)] font-semibold tracking-tight text-ink/35" style={{ fontStretch: '115%' }}>
               {t}<span className="h-2 w-2 rounded-full bg-accent/40" />
             </span>

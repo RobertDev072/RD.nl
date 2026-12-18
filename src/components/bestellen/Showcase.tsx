@@ -13,7 +13,7 @@ export function Showreel() {
       <button className="btn-primary" onClick={() => {
         dialog.current?.showModal();
         movie.current?.play().catch(() => { /* Native controls blijven beschikbaar. */ });
-      }}><Play size={16} fill="currentColor" /> Bekijk de demo</button>
+      }}><Play size={16} fill="currentColor" /> Bekijk de productfilm</button>
       <dialog ref={dialog} className={css.modal} aria-label="Lorvex Bestellen in 16 seconden" data-lenis-prevent=""
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
         onClose={() => {

@@ -7,7 +7,7 @@ import { LogoCompact } from '../Logo';
 import css from './bestellen.module.css';
 
 const links = [
-  ['systeem', 'Bestelsysteem'], ['praktijk', 'Klantverhaal'], ['voordeel', 'Je voordeel'],
+  ['systeem', 'Eigenaarsdemo'], ['proefmaand', 'Proefmaand'], ['voordeel', 'Je voordeel'],
   ['prijs', 'Prijzen'], ['vragen', 'Veelgestelde vragen']
 ];
 
@@ -28,7 +28,7 @@ export function ProductHeader() {
         <a href="#main" aria-label="Lorvex, naar boven" onClick={() => setOpen(false)}>
           <LogoCompact className={css.logo} />
         </a>
-        <a href="#contact" className={css.contactBtn} onClick={() => setOpen(false)}>Plan een demo <ArrowUpRight size={17} /></a>
+        <a href="#contact" className={css.contactBtn} onClick={() => setOpen(false)}>Probeer 30 dagen <ArrowUpRight size={17} /></a>
         <button ref={menu} className={css.hamburger} aria-expanded={open} aria-controls="hoofdmenu"
           aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}

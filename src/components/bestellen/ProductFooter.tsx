@@ -12,10 +12,10 @@ export default function ProductFooter() {
         <div className="flex flex-wrap items-end justify-between gap-8 py-20">
           <div>
             <h2 className={css.heading}>Hoe werkt dit<br />voor jouw zaak?</h2>
-            <p className="mt-5 max-w-md text-lg text-white/75">Stuur Robert je website of een foto van je kaart. Dan bekijken jullie samen waar de bestelknop past.</p>
+            <p className="mt-5 max-w-md text-lg text-white/75">Stuur Robert je website of een foto van je kaart. Robert bespreekt met je welk pakket past en of er een proefplek beschikbaar is.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a className="btn-light" href={waLink(WA_BESTELLEN)}><MessageCircle size={18} /> Plan een demo via WhatsApp</a>
+            <a className="btn-light" href={waLink(WA_BESTELLEN)}><MessageCircle size={18} /> Vraag je proefmaand aan</a>
             <a href={site.phoneHref} className="btn border border-white/40 hover:bg-white/10"><Phone size={17} />{site.phone}</a>
           </div>
         </div>

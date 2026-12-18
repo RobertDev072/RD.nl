@@ -4,7 +4,9 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { projects } from '@/lib/content';
+import { projects as portfolio } from '@/lib/content';
+
+const projects = portfolio.filter(p => p.slug !== 'hewitt-hewitt');
 import { BrowserFrame, ScreenCard } from '../Frames';
 
 export default function ProjectsRail() {

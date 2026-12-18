@@ -107,19 +107,32 @@ export const pricingTerms: string[] = [
   'Eerst zien, dan beslissen: je krijgt een gratis voorbeeldontwerp voordat je iets betaalt.'
 ];
 
-export const euro = (n: number) => `€ ${n.toLocaleString('nl-NL')}`;
+export const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export const getPlan = (slug: string) => plans.find((p) => p.slug === slug);
 /** Prijsregel in gewone taal, bijv. "vanaf € 2.950 eenmalig + vanaf € 149 per maand". */
 export const priceLine = (p: Plan) =>
   `${p.setupFrom ? 'vanaf ' : ''}${euro(p.setup)} eenmalig + ${p.monthlyFrom ? 'vanaf ' : ''}${euro(p.monthly)} per maand`;
 
-// Alleen Lorvex Bestellen werkt met prijzen inclusief btw en eigen hosting van de zaak.
-export const bestellen = {
-  setup: 1000,
-  terms: 4,
-  monthly: 49,
-  extras: 'Hosting, domein, mail en transactiekosten betaal je apart aan je eigen aanbieders.'
-};
+// De horeca heeft eigen pakketten en prijzen inclusief btw.
+export const bestelPakketten = [
+  {
+    name: 'Basic',
+    setup: 295,
+    terms: 2,
+    monthly: 20,
+    audience: 'Voor kleine zaken die hun eerste directe bestellingen willen ontvangen.',
+    features: ['Tot 50 gerechten', 'Afhalen en bezorgen', 'iDEAL via je eigen Mollie-account', 'Bestelpagina in je huisstijl', 'Gerechten, categorieën en beschikbaarheid zelf beheren']
+  },
+  {
+    name: 'Pro',
+    setup: 595,
+    terms: 4,
+    monthly: 39,
+    audience: 'Voor zaken die al vaste gasten hebben en vaker rechtstreeks willen verkopen.',
+    features: ['Alles uit Basic', 'Onbeperkt gerechten', 'Kortingscodes en acties', 'Omzetstatistieken en klantenoverzicht', 'QR bestellen in de zaak', 'Voorrang bij ondersteuning']
+  }
+] as const;
 
-export const bestelPrijs = `Lorvex Bestellen kost ${euro(bestellen.setup)} eenmalig. Je kunt ook in ${bestellen.terms} termijnen van ${euro(bestellen.setup / bestellen.terms)} betalen. Onderhoud en ondersteuning kosten ${euro(bestellen.monthly)} per maand. Beide bedragen zijn inclusief btw. ${bestellen.extras}`;
+export const bestelInbegrepen = 'Hosting, domein, zakelijke e-mail en onderhoud zijn inbegrepen.';
+export const bestelPrijs = `Basic kost ${euro(bestelPakketten[0].monthly)} per maand en ${euro(bestelPakketten[0].setup)} voor de inrichting. Pro kost ${euro(bestelPakketten[1].monthly)} per maand en ${euro(bestelPakketten[1].setup)} voor de inrichting. De inrichting kun je in termijnen betalen. Prijzen inclusief btw. ${bestelInbegrepen} Mollie rekent transactiekosten volgens je eigen tarief.`;

@@ -1,5 +1,5 @@
 import { services, getService } from './content';
-import { bestellen, bestelPrijs, plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
+import { bestelPakketten, bestelInbegrepen, plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
 import { sameAs, site } from './site';
 import { abs, areaServedLd, BUSINESS_ID, ORG_ID, PERSON_ID, WEBSITE_ID } from './seo';
 
@@ -27,17 +27,17 @@ export function planOffer(p: Plan) {
   };
 }
 
-export const bestelOffer = {
+export const bestelOffers = bestelPakketten.map(p => ({
   '@type': 'Offer',
-  name: 'Lorvex Bestellen',
-  url: abs('/#prijs'),
-  description: bestelPrijs,
+  name: `Lorvex Bestellen ${p.name}`,
+  url: abs(`/#${p.name.toLowerCase()}`),
+  description: `${p.audience} ${bestelInbegrepen}`,
   priceSpecification: [
-    { '@type': 'PriceSpecification', price: bestellen.setup, priceCurrency: 'EUR', valueAddedTaxIncluded: true, description: 'Eenmalige inrichting' },
-    { '@type': 'UnitPriceSpecification', price: bestellen.monthly, priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true, description: 'Onderhoud en ondersteuning per maand' }
+    { '@type': 'PriceSpecification', price: p.setup, priceCurrency: 'EUR', valueAddedTaxIncluded: true, description: 'Eenmalige inrichting' },
+    { '@type': 'UnitPriceSpecification', price: p.monthly, priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true, description: 'Abonnement per maand' }
   ],
   seller: { '@id': BUSINESS_ID }
-};
+}));
 
 const aiOffer = {
   '@type': 'Offer',
@@ -93,7 +93,7 @@ export function businessLd() {
     areaServed: areaServedLd(),
     sameAs,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
-    makesOffer: [bestelOffer, ...plans.map(planOffer), aiOffer],
+    makesOffer: [...bestelOffers, ...plans.map(planOffer), aiOffer],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Diensten van Lorvex',
@@ -141,6 +141,6 @@ export function serviceLd(slug: string) {
     url: abs(`/diensten/${s.slug}`),
     provider: { '@id': BUSINESS_ID },
     areaServed: areaServedLd(),
-    ...(s.slug === 'online-bestellen-zonder-commissie' ? { offers: bestelOffer } : plan ? { offers: planOffer(plan) } : s.slug === 'ai-automatisering' ? { offers: aiOffer } : {})
+    ...(s.slug === 'online-bestellen-zonder-commissie' ? { offers: bestelOffers } : plan ? { offers: planOffer(plan) } : s.slug === 'ai-automatisering' ? { offers: aiOffer } : {})
   };
 }

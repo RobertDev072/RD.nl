@@ -33,3 +33,7 @@
   .receipt {max-width:75mm;color:black;font-size:11pt}
   .receipt .printOnly {display:block;margin-top:12px;font-size:9pt}
 }
+.switches button {flex:1;justify-content:center;min-width:0}
+@media(min-width:801px) and (max-width:1090px),(max-width:465px){
+  .switches button {min-width:0;padding-inline:3px}
+}

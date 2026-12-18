@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { services } from '@/lib/content';
+import { webbureauServices as services } from '@/lib/content';
 import { ServiceIcon } from '../icons';
 import TiltCard from '../TiltCard';
 import { Reveal, SplitHeading } from '../Reveal';

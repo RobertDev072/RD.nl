@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { services } from '@/lib/content';
+import { webbureauServices as services } from '@/lib/content';
 import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { ServiceIcon } from './icons';
 import { LogoCompact } from './Logo';

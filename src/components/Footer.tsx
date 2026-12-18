@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, Instagram, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
-import { projects, services } from '@/lib/content';
+import { projects, webbureauServices as services } from '@/lib/content';
 import { site, waLink, WA_VOORBEELD, CALL_LABEL, WA_LABEL } from '@/lib/site';
 import { legal } from '@/lib/legal';
 import { areaSlug } from '@/lib/werkgebied';
@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
           <FooterCol title="Diensten" items={services.map((s) => ({ href: `/diensten/${s.slug}`, label: s.menu }))} />
           <div className="grid content-start gap-12">
-            <FooterCol title="Projecten" items={projects.map((p) => ({ href: `/projecten/${p.slug}`, label: p.name }))} />
+            <FooterCol title="Projecten" items={projects.filter(p => p.slug !== 'hewitt-hewitt').map((p) => ({ href: `/projecten/${p.slug}`, label: p.name }))} />
             <FooterCol title="Werkgebied" items={[{ href: '/werkgebied', label: 'Alle plaatsen' }, ...site.areas.slice(0, 6).map((a) => ({ href: `/werkgebied#${areaSlug(a)}`, label: `Website laten maken ${a}` }))]} />
           </div>
           <FooterCol

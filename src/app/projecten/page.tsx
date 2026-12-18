@@ -8,7 +8,7 @@ import { projects } from '@/lib/content';
 import { abs, breadcrumbLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
 
 const title = 'Projecten: websites, webshops en software';
-const description = 'Werk van Lorvex, webbureau in Alkmaar: bestelplatform Hewitt & Hewitt (€834 omzet in 3 dagen, 0% commissie), websites voor SG Onderneming en BN Elektra.';
+const description = 'Websites, webshops en software van Lorvex. Bekijk werk voor onder meer SG Onderneming, BN Elektra en VeriPasso.';
 
 export const metadata: Metadata = pageMetadata({ title, description, path: '/projecten', ogTitle: 'Gebouwd en live', kicker: 'Projecten' });
 

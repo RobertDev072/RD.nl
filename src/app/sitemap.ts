@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...PAGES.map(([path, updated, priority, changeFrequency]) => ({ url: `${site.url}${path}`, lastModified: at(updated), changeFrequency, priority })),
     { url: `${site.url}/kennisbank`, lastModified: at(latestArticle), changeFrequency: 'weekly' as const, priority: 0.8 },
-    ...services.map((s) => ({ url: `${site.url}/diensten/${s.slug}`, lastModified: at(s.updated), changeFrequency: 'monthly' as const, priority: 0.9 })),
+    ...services.filter(s => s.slug !== 'online-bestellen-zonder-commissie').map((s) => ({ url: `${site.url}/diensten/${s.slug}`, lastModified: at(s.updated), changeFrequency: 'monthly' as const, priority: 0.9 })),
     ...articles.map((a) => ({ url: `${site.url}/kennisbank/${a.slug}`, lastModified: at(a.updated || a.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...projects.map((p) => ({ url: `${site.url}/projecten/${p.slug}`, lastModified: at(p.updated), changeFrequency: 'yearly' as const, priority: 0.6 }))
   ];

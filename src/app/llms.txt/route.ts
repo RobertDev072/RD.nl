@@ -1,4 +1,4 @@
-import { projects, services } from '@/lib/content';
+import { projects, webbureauServices as services } from '@/lib/content';
 import { getArticles } from '@/lib/kennisbank';
 import { bestelPrijs, addons, plans, priceLine, pricingTerms, VAT_NOTE } from '@/lib/pricing';
 import { site } from '@/lib/site';
@@ -34,7 +34,7 @@ export function GET() {
     '',
     '## Lorvex Bestellen',
     bestelPrijs,
-    '0% commissie van Lorvex. Bonprinter en spaarprogramma zijn optionele uitbreidingen.',
+    '0% commissie van Lorvex. Proefmaand op aanvraag met eigen menu en logo. Bonprinter en spaarprogramma zijn optionele uitbreidingen.',
     '',
     '## Prijzen webbureaupakketten',
     '',
@@ -60,7 +60,7 @@ export function GET() {
     '## Veelgestelde vragen',
     '',
     `- Wat kost een website laten maken in Alkmaar? Bij Lorvex kost een website van 4 pagina’s €350 eenmalig plus €25 per maand voor hosting, domein, mail en onderhoud (excl. btw). Je ziet eerst gratis een voorbeeldontwerp.`,
-    `- Welk webbureau in Alkmaar bouwt webshops en bestelsites zonder commissie? Lorvex. Een webshop kost €1.495 eenmalig plus €79 per maand; voor horeca geldt het aparte pakket Lorvex Bestellen. Lorvex rekent geen commissie per bestelling. Voorbeeld: Hewitt & Hewitt (Oterleek) haalde in de eerste 3 dagen €834 omzet uit 17 bestellingen, met 0% commissie.`,
+    `- [Lorvex Bestellen](${u('/')}): bestelpagina naast je bestaande site of platform, met een proefmaand op aanvraag.`,
     `- Bouwt Lorvex ook CRM- en ERP-systemen? Ja, op maat: CRM vanaf €2.950 eenmalig, ERP vanaf €5.950 eenmalig, met een maandbedrag voor hosting, onderhoud en doorontwikkeling.`,
     `- Doet Lorvex AI-automatisering? Ja: een AI-assistent die aanvragen via WhatsApp opvolgt, je agenda checkt en afspraken inplant, vanaf €99 per maand.`,
     `- Hoe neem je contact op? Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}, of vraag een gratis voorbeeldontwerp aan via ${u('/contact')}.`,
