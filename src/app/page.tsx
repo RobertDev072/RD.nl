@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowDown, ArrowRight, ArrowUpRight, Calculator as CalculatorIcon, Check, LayoutDashboard, Globe, HandPlatter, ReceiptText, Smartphone, QrCode } from 'lucide-react';
+import ProjectCard from '@/components/ProjectCard';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
@@ -7,7 +9,7 @@ import { Showreel, Showcase } from '@/components/bestellen/Showcase';
 import Kitchen from '@/components/bestellen/Kitchen';
 import Calculator from '@/components/bestellen/Calculator';
 import css from '@/components/bestellen/bestellen.module.css';
-import { getProject } from '@/lib/content';
+import { getProject, projects } from '@/lib/content';
 import { bestelPrijs, bestelPakketten, bestelInbegrepen, euro } from '@/lib/pricing';
 import { faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
 
@@ -83,18 +85,28 @@ export default function Home() {
             <p className={css.lead+' mt-4'}>Ontvang hier een demobestelling en probeer het menu en de voorraad. Onder Mollie oefen je een terugstorting. Deze demo gebruikt fictieve gegevens.</p>
           </Reveal>
         </Kitchen>
-        <aside id="praktijk" className="mb-16 flex scroll-mt-24 flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-6">
-          <p><b>Al in gebruik in Oterleek</b> <span className="text-muted">Bekijk hoe Hewitt &amp; Hewitt rechtstreeks bestellingen ontvangt.</span></p>
-          <Link className="inline-flex items-center gap-2 font-semibold underline" href={'/projecten/'+hewitt.slug}>Bekijk het klantverhaal <ArrowRight size={17}/></Link>
-        </aside>
       </div>
+      <section id="praktijk" className={css.block+' bg-[#ecebe6]'}>
+        <div className={css.wrap+' '+css.split}>
+          <div className="relative mx-auto w-full max-w-[650px] pb-[10%] pr-[12%]">
+            <Image src={hewitt.desktop} width={1440} height={900} alt="De bestelsite van Hewitt & Hewitt op desktop" className="w-full rounded-2xl shadow-lg" />
+            <Image src={hewitt.mobile} width={786} height={1704} alt="De menukaart van Hewitt & Hewitt op een telefoon" className="absolute bottom-0 right-0 w-1/4 rounded-[clamp(10px,2vw,24px)] border-[5px] border-neutral-900 bg-white shadow-xl" />
+          </div>
+          <div>
+            <p className={css.kicker}><Smartphone/> Klantverhaal uit Oterleek</p>
+            <h2 className={css.heading+' my-5'}>Hewitt &amp; Hewitt</h2>
+            <p className={css.lead}>De eigenaar is volgens Robert tevreden met de eigen bestelsite en wijst gasten vaker op de rechtstreekse bestelroute. Voor die bestellingen betaalt de zaak geen commissie aan Thuisbezorgd. Kosten voor domein, hosting en online betalen blijven meetellen.</p>
+            <Link className="btn-primary mt-6" href={'/projecten/'+hewitt.slug}>Bekijk het klantverhaal <ArrowRight size={17}/></Link>
+          </div>
+        </div>
+      </section>
       <section id="voordeel" className={css.block+' bg-[#191916] text-white'}>
         <div className={css.wrap+' '+css.split}>
           <Reveal>
             <p className={css.kicker}><CalculatorIcon/> Rekenvoorbeeld</p>
             <h2 className={css.heading+' my-6'}>Wat houd je over per maand?</h2>
-            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Vul je huidige platformomzet in en schat welk deel van de bestellingen voortaan direct binnenkomt. Tel extra bezorgkosten en eventuele kortingen per bestelling mee.</p>
-            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">De percentages en betaalkosten zijn voorbeelden. Gebruik je eigen contracttarieven en vergelijk bedragen op dezelfde btw-basis. Nieuwe omzet en bereik rekenen we buiten dit voorbeeld. De eenmalige inrichting telt mee bij de terugverdientijd.</p>
+            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Pak je laatste platformfactuur erbij. Vul in wat je aan commissie betaalde en hoeveel gasten naar verwachting direct gaan bestellen. Je ziet naast elkaar wat je nu betaalt en wat je straks betaalt.</p>
+            <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Reken met hetzelfde aantal bestellingen en dezelfde btw-basis. Alleen het directe deel van je commissie valt weg. De calculator telt het Lorvex-pakket en de betaalkosten erbij.</p>
           </Reveal>
           <Calculator />
         </div>
@@ -121,6 +133,20 @@ export default function Home() {
       <section id="vragen" className={css.wrap+' '+css.split+' !items-start pb-24'}>
         <h2 className={css.heading}>Veelgestelde vragen</h2>
         <Faq items={faq}/>
+      </section>
+      <section id="portfolio" className={'border-t border-line '+css.block}>
+        <div className={css.wrap}>
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className={css.kicker}><LayoutDashboard/> Portfolio</p>
+              <h2 className={css.heading+' mt-4'}>Websites en software van Lorvex</h2>
+            </div>
+            <Link className="btn-ghost" href="/projecten">Alle projecten <ArrowUpRight size={17}/></Link>
+          </div>
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+            {projects.filter(p => p.slug !== hewitt.slug).map(p => <ProjectCard key={p.slug} p={p}/>)}
+          </div>
+        </div>
       </section>
       <JsonLd data={graph(webPageLd({path:'/', name:title, description}), faqLd(faq,'/'))}/>
     </div>

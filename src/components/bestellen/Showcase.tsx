@@ -23,9 +23,9 @@ export function Showreel() {
           <LogoCompact className="w-36" />
           <button aria-label="Film sluiten" className="grid size-10 place-items-center rounded-full bg-white/15" onClick={() => dialog.current?.close()}><X size={20} /></button>
         </div>
-        <video ref={movie} controls playsInline muted preload="none" aria-describedby="filmtekst">
-          <source media="(max-width: 600px) and (orientation: portrait)" src="/bestellen/lorvex-mobiel.mp4" type="video/mp4" />
-          <source src="/bestellen/lorvex.mp4" type="video/mp4" />
+        <video ref={movie} controls playsInline preload="none" aria-describedby="filmtekst">
+          <source media="(max-width: 600px) and (orientation: portrait)" src="/bestellen/lorvex-mobiel.mp4?v=geluid" type="video/mp4" />
+          <source src="/bestellen/lorvex.mp4?v=geluid" type="video/mp4" />
         </video>
         <p id="filmtekst" className="p-5 text-sm text-white/80">Een gast kiest twee porties vegetarische roti en rekent af. De keuken accepteert de bestelling en zet die klaar voor afhalen. Voorbeeld met een fictieve bon.</p>
       </dialog>

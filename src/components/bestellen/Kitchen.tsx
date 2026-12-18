@@ -60,6 +60,7 @@ function Dashboard({ view, setView }: { view: number; setView: (index: number) =
     setStep(0);
     setRefund('idle');
     setNotice('Nieuwe demobestelling binnen. Twee porties zijn gereserveerd.');
+    void new Audio('/bestellen/bestelling.wav').play().catch(() => undefined);
   }
 
   return (

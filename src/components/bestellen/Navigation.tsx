@@ -8,7 +8,7 @@ import css from './bestellen.module.css';
 
 const links = [
   ['systeem', 'Eigenaarsdemo'], ['proefmaand', 'Proefmaand'], ['voordeel', 'Je voordeel'],
-  ['prijs', 'Prijzen'], ['vragen', 'Veelgestelde vragen']
+  ['prijs', 'Prijzen'], ['portfolio', 'Portfolio']
 ];
 
 export function ProductHeader() {
