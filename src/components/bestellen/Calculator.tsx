@@ -44,26 +44,27 @@ export default function Calculator() {
       </div>
       <details className="mt-5 rounded-xl border border-line p-4">
         <summary className="cursor-pointer text-sm font-semibold">Vergelijk met je huidige bestelkosten</summary>
-        <p className="mt-3 text-sm text-muted">Vergelijk dezelfde bestellingen via Thuisbezorgd en rechtstreeks via Lorvex. Gebruik je eigen omzet en het commissiepercentage uit je contract. De 14% is een voorbeeld.</p>
+        <p className="mt-3 text-sm text-muted">Gebruik Thuisbezorgd om nieuwe gasten te bereiken en geef vaste gasten je eigen bestellink. Schat hieronder hoeveel omzet en bestellingen per maand van Thuisbezorgd naar jouw bestelpagina kunnen overstappen.</p>
         <div className="my-5 grid gap-4 sm:grid-cols-2">
-          <Amount label="Omzet via Thuisbezorgd per maand (€)" value={turnover} change={setTurnover} />
+          <Amount label="Omzet die overstapt per maand (€)" value={turnover} change={setTurnover} />
           <Amount label="Commissie Thuisbezorgd (%)" value={commissionRate} change={setCommissionRate} max={100} />
-          <Amount label="Online betaalde bestellingen per maand" value={orders} change={setOrders} whole />
-          <Amount label="Huidig websitepakket per maand (€)" value={website} change={setWebsite} />
+          <Amount label="Bestellingen die rechtstreeks online betaald worden per maand" value={orders} change={setOrders} whole />
+          <Amount label="Websitekosten die wegvallen per maand (€)" value={website} change={setWebsite} />
         </div>
+        <p className="mb-5 text-xs text-muted">Vul de commissie uit je Thuisbezorgd-contract in. De 14% is een voorbeeld. Vul alleen websitekosten in voor een pakket dat je opzegt.</p>
         <div aria-live="polite">
           {valid ? <>
             <div className="grid gap-3 sm:grid-cols-2">
               <section aria-labelledby="kosten-nu" className="rounded-xl bg-canvas p-4 text-sm">
-                <h4 id="kosten-nu" className="font-semibold">Nu via Thuisbezorgd</h4>
+                <h4 id="kosten-nu" className="font-semibold">Voor deze orders via Thuisbezorgd</h4>
                 <dl className="mt-2 space-y-1">
                   <CostLine label={`Commissie Thuisbezorgd (${Number(commissionRate).toLocaleString('nl-NL')}%)`} cents={commission} />
-                  <CostLine label="Huidig websitepakket" cents={websiteCost} />
+                  <CostLine label="Websitepakket dat je opzegt" cents={websiteCost} />
                 </dl>
                 <p className="mt-3 border-t border-line pt-2 text-lg font-semibold">{format.format(current / 100)} p/m in totaal</p>
               </section>
               <section aria-labelledby="kosten-straks" className="rounded-xl bg-canvas p-4 text-sm">
-                <h4 id="kosten-straks" className="font-semibold">Rechtstreeks via Lorvex</h4>
+                <h4 id="kosten-straks" className="font-semibold">Voor deze orders via Lorvex</h4>
                 <dl className="mt-2 space-y-1">
                   <CostLine label={`Lorvex ${selected.name}`} cents={subscription} />
                   <CostLine label={`Mollie (${format.format(mollieFee)} per betaling)`} cents={mollieFees} />
@@ -77,7 +78,7 @@ export default function Calculator() {
                 ? `Je maandkosten stijgen naar schatting met ${format.format(-difference / 100)}.`
                 : 'Je maandkosten blijven gelijk.'}</p>
             <p className="mt-1 text-sm text-muted">De eenmalige inrichting staat buiten deze maandvergelijking. We rekenen met € 0,32 per Mollie-betaling. Controleer je eigen tarief. {difference > 0 && 'Je houdt de besparing zelf.'}</p>
-            <p className="mt-1 text-sm text-muted">Voor bestellingen die via Thuisbezorgd blijven lopen en een websitecontract dat je aanhoudt, betaal je die kosten apart.</p>
+            <p className="mt-1 text-sm text-muted">Voor bestellingen die via Thuisbezorgd blijven binnenkomen, betaal je de commissie gewoon aan Thuisbezorgd.</p>
             {difference > 0 && <p className="mt-1 text-sm text-muted">Bij deze besparing verdien je de inrichting terug in circa {Math.ceil(toCents(selected.setup) / difference)} abonnementsmaanden.</p>}
           </> : <p className="text-sm">Vul geldige bedragen en een heel aantal bestellingen in.</p>}
         </div>
