@@ -125,3 +125,10 @@
   .contactBtn svg,.actions a svg {display:none}
   .actions>* {padding-inline:8px;font-size:11.5px}
 }
+
+.login {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+}

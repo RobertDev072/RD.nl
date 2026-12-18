@@ -1,7 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, LogIn, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LogoCompact } from '../Logo';
 import css from './bestellen.module.css';
@@ -35,6 +35,7 @@ export function ProductHeader() {
         </button>
         <nav id="hoofdmenu" aria-label="Hoofdmenu" data-open={open} onClick={() => setOpen(false)}>
           {links.map(([href, label]) => <a key={href} href={'#'+href}>{label}</a>)}
+          <Link className={css.login} href="/inloggen"><LogIn size={16} aria-hidden="true" /> Inloggen</Link>
           <Link className="lg:hidden" href="/webbureau">Andere diensten</Link>
         </nav>
       </div>
