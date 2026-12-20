@@ -1,70 +1,67 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, BatteryFull, Check, Pause, Play, ShoppingBag, Signal, Wifi, X } from 'lucide-react';
+import { useId, useRef } from 'react';
+import { ArrowDownRight, Play, X } from 'lucide-react';
 import Image from 'next/image';
 import { LogoCompact } from '../Logo';
 import css from './bestellen.module.css';
 
-export function Showreel() {
+export function Showreel({ campaign = false }: { campaign?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const movie = useRef<HTMLVideoElement>(null);
+  const descriptionId = useId();
+  const close = () => dialog.current?.close();
+
+  function play() {
+    dialog.current?.showModal();
+    // Mobiel kan draaien tussen twee keer afspelen. Kies de bron pas bij de klik.
+    const vertical = window.matchMedia('(orientation: portrait)').matches;
+    const player = movie.current;
+    if (!player) return;
+    player.src = campaign
+      ? (vertical ? '/bestellen/lorvex-verticaal.mp4' : '/bestellen/lorvex-breed.mp4')
+      : (vertical ? '/bestellen/lorvex-mobiel.mp4?v=geluid' : '/bestellen/lorvex.mp4?v=geluid');
+    player.play().catch(() => { /* De bediening van de browser blijft beschikbaar. */ });
+  }
+
   return (
     <>
-      <button className="btn-primary" onClick={() => {
-        dialog.current?.showModal();
-        movie.current?.play().catch(() => { /* Native controls blijven beschikbaar. */ });
-      }}><Play size={16} fill="currentColor" /> Bekijk de productfilm</button>
-      <dialog ref={dialog} className={css.modal} aria-label="Lorvex Bestellen in 16 seconden" data-lenis-prevent=""
-        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
+      {campaign ? (
+        <button id="film" type="button" className={css.scene} onClick={play} aria-haspopup="dialog"
+          aria-label="Bekijk de film over Lorvex Bestellen, 20 seconden">
+          <span className={css.stamp}>0%<small>commissie</small></span>
+          <svg aria-hidden="true" viewBox="0 0 600 560" className={css.sparkles} fill="currentColor">
+            <path d="M491 43Q494 85 526 87Q494 89 491 131Q488 89 456 87Q488 85 491 43Z"/>
+            <path d="M534 110Q536 131 552 132Q536 133 534 154Q532 133 516 132Q532 131 534 110Z"/>
+            <path d="M85 210Q87 238 109 240Q87 242 85 270Q83 242 61 240Q83 238 85 210Z"/>
+            <path d="M504 343Q507 375 532 376Q507 377 504 409Q501 377 476 376Q501 375 504 343Z"/>
+          </svg>
+          <Image unoptimized priority src="/bestellen/lorvex-tas.webp" alt="" width={1600} height={1600} className={css.mascot} />
+          <span className={css.watch}><Play size={17} fill="currentColor" /> Bekijk de film <span>0:20</span></span>
+        </button>
+      ) : (
+        <button type="button" className="btn-ghost mt-6" onClick={play} aria-haspopup="dialog">
+          <Play size={16} fill="currentColor" /> Bekijk de productfilm <span className="text-muted">0:16</span>
+        </button>
+      )}
+      <dialog ref={dialog} className={css.modal} aria-label={campaign ? 'Lorvex Bestellen in 20 seconden' : 'Productfilm van 16 seconden'}
+        data-lenis-prevent="" onClick={e => { if (e.target === e.currentTarget) close(); }}
         onClose={() => {
-          if (movie.current) { movie.current.pause(); movie.current.currentTime = 0; }
+          movie.current?.pause();
+          movie.current?.removeAttribute('src');
+          movie.current?.load();
         }}>
         <div className="flex items-center justify-between p-3 pl-5 text-white">
           <LogoCompact className="w-36" />
-          <button aria-label="Film sluiten" className="grid size-10 place-items-center rounded-full bg-white/15" onClick={() => dialog.current?.close()}><X size={20} /></button>
+          <button type="button" aria-label="Film sluiten" className="grid size-10 place-items-center rounded-full bg-white/15" onClick={close}><X size={20} /></button>
         </div>
-        <video ref={movie} controls playsInline preload="none" aria-describedby="filmtekst">
-          <source media="(max-width: 600px) and (orientation: portrait)" src="/bestellen/lorvex-mobiel.mp4?v=geluid" type="video/mp4" />
-          <source src="/bestellen/lorvex.mp4?v=geluid" type="video/mp4" />
-        </video>
-        <p id="filmtekst" className="p-5 text-sm text-white/80">Een gast kiest twee porties vegetarische roti en rekent af. De keuken accepteert de bestelling en zet die klaar voor afhalen. Voorbeeld met een fictieve bon.</p>
+        <video ref={movie} controls playsInline preload="none" aria-describedby={descriptionId} />
+        <div className={css.caption}>
+          <p id={descriptionId} className={campaign ? css.transcript : undefined}>{campaign
+            ? 'Vaste gasten bestellen via je eigen menukaart. De bestelling komt direct binnen in de keuken. Lorvex rekent 0% commissie. Je betaalt de inrichting, je abonnement en de transactiekosten van Mollie.'
+            : 'Een gast kiest twee porties vegetarische roti en rekent af. De keuken accepteert de bestelling en zet die klaar voor afhalen. Voorbeeld met een fictieve bon.'}</p>
+          {campaign && <a className="btn-light" href="#proefmaand" onClick={close}>Probeer 30 dagen <ArrowDownRight size={17} /></a>}
+        </div>
       </dialog>
     </>
-  );
-}
-
-export function Showcase() {
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setPaused(media.matches);
-    sync();
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, []);
-  return (
-    <figure className={css.scene} data-paused={paused} aria-label="Mobiele bestelsite van Hewitt & Hewitt met een voorbeeldbestelling">
-      <Image priority unoptimized fill src="/bestellen/keuken.webp" alt="" className="rounded-[inherit] object-cover" />
-      <div className={css.device}>
-        <div className={css.glass}>
-          <div className={css.status} aria-hidden="true">9:41 <span /><Signal fill="currentColor"/><Wifi/><BatteryFull/></div>
-          <Image unoptimized priority src="/img/hh-mobile.webp" alt="De mobiele menukaart van Hewitt & Hewitt met roti, bami en bara" width={786} height={1704}/>
-          <i />
-        </div>
-      </div>
-      <div className={css.order}>
-        <div className={css.bag}><ShoppingBag /></div>
-        <div><b>Nieuwe bestelling</b><span>2× Roti Vega <em>€ 33,00</em></span></div>
-      </div>
-      <div className={css.payment}>
-        <Image src="/bestellen/ideal-wero.svg" width={48} height={36} alt="iDEAL | Wero" />
-        <div><b>Betaling gelukt</b><span>Afhalen om 18.30</span></div>
-        <Check />
-      </div>
-      <a href="#praktijk" className={css.credit}>Hewitt &amp; Hewitt <ArrowDownRight /></a>
-      <button aria-label={paused ? 'Animatie afspelen' : 'Animatie pauzeren'} className={css.pause} onClick={() => setPaused(!paused)}>
-        {paused ? <Play fill="currentColor" size={14} /> : <Pause fill="currentColor" size={14} />}
-      </button>
-    </figure>
   );
 }
