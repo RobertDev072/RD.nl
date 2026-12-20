@@ -6,3 +6,9 @@ Dit is de verkoopsite van Lorvex op [lorvex.nl](https://lorvex.nl). Website en i
 - `src/lib/pricing.ts` bevat de pakketprijzen en inbegrepen diensten. `src/components/bestellen/Calculator.tsx` vergelijkt alleen de orders die naar direct bestellen overstappen. Thuisbezorgd blijft een kanaal voor bereik.
 - `src/components/bestellen/Kitchen.tsx` is de interactieve oefening met fictieve orders en betalingen. De echte bestel- en beheersoftware zit in de [SaaS-repository](https://github.com/RobertDev072/lorvex-bestellen).
 - `src/app/inloggen/page.tsx` gebruikt `LORVEX_BESTELLEN_URL` om na acceptatie van de live SaaS naar het klantenportaal te verwijzen. Gebruik daarvoor `https://bestellen.lorvex.nl`. Bij ontbrekende configuratie toont de route de contactoptie op deze site.
+
+## Campagne voor vaste gasten
+
+De homepage opent met de getekende afhaaltas en een reclame van 20 seconden. De productfilm van 16 seconden staat bij de eigenaarsdemo. Beide spelers staan in `src/components/bestellen/Showcase.tsx` en laden de gekozen video pas na een klik. Het beeldmerk in de navigatie volgt dezelfde beweging als de reclame. Houd rekening met de voorkeur voor minder beweging.
+
+De [animatiebron en instructies](design/spot/README.md) staan in deze repository. De menukaart in de reclame is een illustratie. De echte klantbeelden staan bij Hewitt & Hewitt. De pagina over [een eigen bestelsite naast Thuisbezorgd](content/kennisbank/eigen-bestelsite-naast-thuisbezorgd.md) bevat een rekenvoorbeeld. Controleer het bij prijswijzigingen samen met de calculator. De pakketgegevens in de HTML en JSON-LD komen uit `src/lib/pricing.ts`.

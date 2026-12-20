@@ -5,19 +5,28 @@ import ProjectCard from '@/components/ProjectCard';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { Reveal } from '@/components/Reveal';
-import { Showreel, Showcase } from '@/components/bestellen/Showcase';
+import { Showreel } from '@/components/bestellen/Showcase';
 import Kitchen from '@/components/bestellen/Kitchen';
 import Calculator from '@/components/bestellen/Calculator';
 import css from '@/components/bestellen/bestellen.module.css';
 import { getProject, projects } from '@/lib/content';
 import { bestelPrijs, bestelPakketten, bestelInbegrepen, bestelInrichting, euro } from '@/lib/pricing';
-import { faqLd, graph, pageMetadata, webPageLd } from '@/lib/seo';
+import { abs, faqLd, graph, ORG_ID, pageMetadata, webPageLd } from '@/lib/seo';
 
-const title = 'Lorvex Bestellen | Bestelsysteem voor de horeca';
-const description = 'Laat gasten bestellen via je eigen website. Beheer je menukaart, betalingen en afhaaltijden. Lorvex rekent 0% commissie per bestelling.';
-export const metadata = pageMetadata({title, description, path: '/', absoluteTitle: true, ogTitle: 'Bestellen via je eigen site', kicker: 'Lorvex Bestellen · 0% commissie'});
+const title = 'Bestelsysteem voor horeca met 0% commissie | Lorvex Bestellen';
+const description = 'Laat vaste gasten direct bestellen bij je restaurant, snackbar of afhaalzaak. Een eigen menukaart naast Thuisbezorgd, met 0% commissie aan Lorvex.';
+const home = pageMetadata({title, description, path: '/', absoluteTitle: true, ogTitle: 'Bestellen via je eigen site', kicker: 'Lorvex Bestellen · 0% commissie'});
+
+const poster = { url: '/bestellen/vaste-gasten.jpg', width:1280, height:720, alt:'Vaste gasten? Lorvex Bestellen met 0% commissie op directe orders.' };
+export const metadata = {
+  ...home,
+  openGraph:{ ...home.openGraph, images:[poster] },
+  twitter:{ ...home.twitter, images:[poster] }
+};
 
 const faq = [
+  {q:'Kan ik bestellingen ontvangen zonder eigen website?', a:'Ja. Je bestelpagina is ook je online menukaart, met je eigen naam, logo en gerechten. Deel de link via je Google-bedrijfsprofiel, Instagram of een QR-code op de toonbank.'},
+  {q:'Wat betekent 0% commissie bij Lorvex?', a:'Lorvex ontvangt geen percentage van je directe bestellingen. Je betaalt eerst de inrichting en daarna het maandpakket. Je betaalt je eigen Mollie-tarief per online betaling. Voor bestellingen via Thuisbezorgd blijven de kosten uit je platformcontract gelden.'},
   {q:'Ik heb al een website. Wat verandert er?', a:'Je houdt je website en je webbouwer. We maken een bestelpagina in je huisstijl, bijvoorbeeld op bestel.jouwzaak.nl. Jij of je webbouwer zet een knop ‘Bestel online’ bij je menukaart. De rest van je site blijft staan.'},
   {q:'Kan ik Thuisbezorgd blijven gebruiken?', a:'Ja. Je kunt beide kanalen naast elkaar gebruiken. Je vaste gasten kunnen direct bij je bestellen via je site of een QR-code op je eigen menukaart. Voor rechtstreekse bestellingen regel je zelf het afhalen of bezorgen.'},
   {q:'Hoe komt het geld op mijn rekening?', a:'Je koppelt je eigen Mollie-account. Gasten betalen online via iDEAL en Mollie betaalt uit volgens je eigen afspraken. Lorvex houdt geen percentage in. Je betaalt wel transactiekosten aan je betaalprovider.'},
@@ -36,19 +45,22 @@ export default function Home() {
           <div>
             <p className={css.kicker + ' anim-fade-up'}><HandPlatter /> Bestelsysteem voor de horeca</p>
             <h1 className={css.title}>
-              <span className="anim-fade-up">Bestellen via</span>{' '}
-              <span className="anim-fade-up" style={{animationDelay:'.1s'}}>je eigen site<i>.</i></span>
+              <span className="anim-fade-up">Vaste gasten?</span>{' '}
+              <span className="anim-fade-up" style={{animationDelay:'.1s'}}>Laat ze direct</span>{' '}
+              <span className="anim-fade-up" style={{animationDelay:'.2s'}}><i>bestellen.</i></span>
             </h1>
-            <p className={css.lead + ' anim-fade-up'}>Laat vaste gasten rechtstreeks bij je bestellen. Gebruik Thuisbezorgd voor je bereik en geef vaste gasten een bestelpagina in je eigen huisstijl.</p>
+          </div>
+          <Showreel campaign />
+          <div>
+            <p className={css.lead + ' anim-fade-up'}>Bereik nieuwe gasten via Thuisbezorgd. Geef vaste gasten je eigen online menukaart. Lorvex rekent 0% commissie op directe bestellingen.</p>
             <div className={css.actions + ' anim-fade-up'}>
-              <Showreel />
-              <a className="btn-ghost" href="#proefmaand">Probeer 30 dagen <ArrowDown size={17} /></a>
+              <a className="btn-primary" href="#proefmaand">Probeer 30 dagen <ArrowUpRight size={17} /></a>
+              <a className="btn-ghost" href="#systeem">Bekijk de demo <ArrowDown size={17} /></a>
             </div>
             <a href="#prijs" className="mt-5 inline-block text-[clamp(12px,1vw,15px)] font-medium text-muted hover:underline">
-              Basic {euro(bestelPakketten[0].setup)} voor inrichting, daarna {euro(bestelPakketten[0].monthly)} per maand. Inclusief btw.
+              Basic {euro(bestelPakketten[0].setup)} inrichting, daarna {euro(bestelPakketten[0].monthly)} per maand incl. btw.
             </a>
           </div>
-          <Showcase />
         </section>
 
       </div>
@@ -56,7 +68,7 @@ export default function Home() {
         <div className={css.wrap}>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className={css.kicker}><Globe/> Voor kleine horecazaken</p>
+              <p className={css.kicker}><Globe/> Voor restaurants, snackbars en afhaalzaken</p>
               <h2 className={css.heading+' mt-5 max-w-[20ch]'}>Probeer het met je eigen menu.</h2>
             </div>
             <a className="btn-primary" href="#contact">Vraag een proefmaand aan <ArrowUpRight size={17}/></a>
@@ -83,6 +95,7 @@ export default function Home() {
             <h2 className={css.heading+' mb-6 mt-5'}>Van nieuwe bestelling tot afhalen.</h2>
             <p className={css.lead}>Zie wat er betaald is en wanneer de bestelling klaar moet staan. Zet een uitverkocht gerecht op pauze of voeg zelf een nieuwe categorie toe.</p>
             <p className={css.lead+' mt-4'}>Ontvang hier een demobestelling en probeer het menu en de voorraad. Onder Mollie oefen je een terugstorting. Deze demo gebruikt fictieve gegevens.</p>
+            <Showreel />
           </Reveal>
         </Kitchen>
       </div>
@@ -107,6 +120,7 @@ export default function Home() {
             <h2 className={css.heading+' my-6'}>Wat betaal je aan Lorvex?</h2>
             <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Je betaalt eerst de inrichting, in één keer of in termijnen. Na betaling van de inrichting betaal je alleen het maandbedrag van Basic of Pro aan Lorvex.</p>
             <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Lorvex regelt hosting, domein, zakelijke e-mail en onderhoud. Op directe bestellingen rekent Lorvex 0% commissie. De besparing blijft bij jou.</p>
+            <Link href="/kennisbank/eigen-bestelsite-naast-thuisbezorgd" className="mt-6 inline-flex items-center gap-2 underline underline-offset-4">Wanneer loont een eigen bestelsite? <ArrowRight size={17}/></Link>
           </Reveal>
           <Calculator />
         </div>
@@ -147,7 +161,30 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <JsonLd data={graph(webPageLd({path:'/', name:title, description}), faqLd(faq,'/'))}/>
+      <JsonLd data={graph(
+        { ...webPageLd({path:'/', name:title, description}), mainEntity: {'@id':abs('/#bestellen')}, video: {'@id':abs('/#film')} },
+        {
+          '@type':'Service', '@id':abs('/#bestellen'), name:'Lorvex Bestellen', description,
+          serviceType:'Online bestelsysteem voor restaurants, snackbars en afhaalzaken',
+          areaServed:'Nederland', provider:{'@id':ORG_ID},
+          offers:bestelPakketten.map(p => ({
+            '@type':'Offer', name:'Lorvex Bestellen '+p.name, url:abs('/#'+p.name.toLowerCase()),
+            description: 'Inrichting '+bestelInrichting(p)+'. Na volledige betaling start het maandpakket. '+bestelInbegrepen+' Je betaalt de transactiekosten aan Mollie.',
+            priceSpecification:[
+              {'@type':'UnitPriceSpecification',name:'Eenmalige inrichting',price:p.setup,priceCurrency:'EUR',valueAddedTaxIncluded:true},
+              {'@type':'UnitPriceSpecification',name:'Maandpakket na inrichting',price:p.monthly,priceCurrency:'EUR',unitCode:'MON',valueAddedTaxIncluded:true}
+            ]
+          }))
+        },
+        {
+          '@type':'VideoObject', '@id':abs('/#film'), name:'Vaste gasten? Laat ze direct bestellen.',
+          description:'In 20 seconden zie je hoe een gast op de eigen menukaart van een restaurant bestelt en hoe de keuken de bestelling ontvangt.',
+          inLanguage:'nl-NL', duration:'PT20S', uploadDate:'2026-12-20T00:58:00+01:00',
+          thumbnailUrl:abs('/bestellen/vaste-gasten.jpg'), contentUrl:abs('/bestellen/lorvex-breed.mp4'),
+          publisher:{'@id':ORG_ID}, about:{'@id':abs('/#bestellen')}
+        },
+        faqLd(faq,'/')
+      )}/>
     </div>
   );
 }
