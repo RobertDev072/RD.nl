@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     '# Lorvex',
     '',
-    `> ${site.oneLiner} Lorvex bouwt ook webshops zonder commissie, online bestelsystemen voor restaurants, CRM- en ERP-systemen op maat en AI-automatisering voor het mkb.`,
+    `> ${site.oneLiner} Lorvex Bestellen is het eigen bestelsysteem voor afhalen en bezorgen. Lorvex bouwt ook webshops zonder commissie, CRM- en ERP-systemen op maat en AI-automatisering voor het mkb.`,
     '',
     `Lorvex (lorvex.nl) is een webbureau en AI tech company uit ${site.city}, ${site.region}, opgericht door developer ${site.owner}. Klanten hebben direct contact met de bouwer: geen accountmanager, geen ticketsysteem. Voor webbureaupakketten: eerst een gratis voorbeeldontwerp, daarna een vast pakket met één maandbedrag voor hosting, domein, mail en onderhoud.`,
     '',
