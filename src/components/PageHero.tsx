@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Enter, HeroTitle } from './Enter';
 
-export default function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
+export default function PageHero({ eyebrow, title, intro, children }: { eyebrow: ReactNode; title: string; intro?: string; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden pt-[76px]">
       <div aria-hidden className="absolute inset-0 bg-grid" />

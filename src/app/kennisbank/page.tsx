@@ -9,8 +9,8 @@ import { site } from '@/lib/site';
 import { breadcrumbLd, graph, ORG_ID, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Kennisbank: websites, SEO en AI voor ondernemers',
-  description: 'Praktische artikelen van Lorvex, webbureau in Alkmaar: wat een website kost, webshops zonder commissie, CRM vs ERP, lokaal gevonden worden en AI.',
+  title: 'Kennisbank: horeca, websites, SEO en AI',
+  description: 'Praktische uitleg van Lorvex uit Alkmaar: online bestellen in de horeca, kosten van een website of webshop, lokaal gevonden worden en AI.',
   path: '/kennisbank',
   ogTitle: 'Eerlijke uitleg, zonder jargon',
   kicker: 'Kennisbank'
@@ -32,7 +32,7 @@ export default function Kennisbank() {
   );
   return (
     <>
-      <PageHero eyebrow="Kennisbank" title="Slimmer online *ondernemen*." intro="Eerlijke uitleg over websites, vindbaarheid in Google en AI-automatisering. Geschreven voor ondernemers, zonder vakjargon." />
+      <PageHero eyebrow="Kennisbank" title="Slimmer online *ondernemen*." intro="Eerlijke uitleg over online bestellen in de horeca, websites, vindbaarheid in Google en AI-automatisering. Geschreven voor ondernemers, zonder vakjargon." />
       <section className="wrap -mt-6 grid gap-4 pb-[clamp(80px,10vw,150px)] md:grid-cols-2 lg:grid-cols-3">
         {articles.map((a, i) => (
           <Reveal key={a.slug} delay={(i % 3) * 0.08} className={i === 0 ? 'md:col-span-2' : ''}>

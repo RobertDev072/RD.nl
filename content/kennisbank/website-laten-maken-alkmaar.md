@@ -3,7 +3,7 @@ title: "Webbouwer kiezen in Alkmaar: 7 tips voordat je een website laat maken"
 seoTitle: "Webbouwer kiezen in Alkmaar: 7 tips"
 description: Welke webbouwer kies je in Alkmaar? Zeven tips om de juiste partij te vinden en een website te krijgen die klanten oplevert, van doel tot contract.
 date: 2026-11-09
-updated: 2026-12-16
+updated: 2026-12-21
 keyword: webbouwer kiezen alkmaar
 category: Websites
 service: websites-laten-maken
@@ -47,7 +47,7 @@ Sommige aanbieders werken met abonnementen waarbij de site nooit echt van jou wo
 
 Een goede partij laat zien wat je kunt verwachten voordat je iets tekent. Een eerste ontwerp maakt meteen duidelijk of de stijl en aanpak bij je passen. Bekijk ook eerder werk: een partij met echte projecten in de regio weet hoe mensen hier zoeken.
 
-## Website laten maken bij Lorvex
+## Wat Lorvex voor je kan doen
 
 Lorvex is een webbureau in Alkmaar dat websites vanaf €350 bouwt met een gratis voorbeeldontwerp vooraf. Hosting, domein, mail en onderhoud zitten in één maandbedrag, en je spreekt altijd direct met de bouwer. We werken voor ondernemers in Alkmaar, Heiloo, Heerhugowaard, Castricum, Bergen en de rest van [Noord-Holland](/werkgebied).
 

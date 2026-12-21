@@ -69,7 +69,7 @@ export function organizationLd() {
     founder: { '@id': PERSON_ID },
     sameAs,
     contactPoint: { '@type': 'ContactPoint', telephone: site.phoneIntl, email: site.email, contactType: 'customer service', availableLanguage: ['Dutch', 'English'], areaServed: 'NL' },
-    knowsAbout: ['Webdesign', 'Website laten maken', 'Webshops', 'Online bestelsystemen', 'CRM op maat', 'ERP op maat', 'Web apps', 'SaaS', 'AI-automatisering', 'AI-agents', 'SEO', 'Systeembeheer']
+    knowsAbout: ['Webdesign', 'Website laten maken', 'Webshops', 'Online bestelsystemen voor restaurants', 'Lorvex Bestellen', 'CRM op maat', 'ERP op maat', 'Web apps', 'SaaS', 'AI-automatisering', 'AI-agents', 'SEO', 'Systeembeheer']
   };
 }
 

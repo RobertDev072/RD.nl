@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </ul>
           <div className="mt-10 flex flex-wrap gap-2">
             {p.services.map(getService).filter(Boolean).map((s) => (
-              <Link key={s!.slug} href={`/diensten/${s!.slug}`} className="chip hover:border-ink"><ServiceIcon name={s!.icon} size={15} className="text-accent" />{s!.menu}</Link>
+              <Link key={s!.slug} href={s!.slug === 'online-bestellen-zonder-commissie' ? '/' : `/diensten/${s!.slug}`} className="chip hover:border-ink"><ServiceIcon name={s!.icon} size={15} className="text-accent" />{s!.menu}</Link>
             ))}
           </div>
         </div>

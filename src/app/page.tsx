@@ -11,11 +11,15 @@ import Calculator from '@/components/bestellen/Calculator';
 import css from '@/components/bestellen/bestellen.module.css';
 import { getProject, projects } from '@/lib/content';
 import { bestelPrijs, bestelPakketten, bestelInbegrepen, bestelInrichting, euro } from '@/lib/pricing';
+import { getArticles } from '@/lib/kennisbank';
 import { abs, faqLd, graph, ORG_ID, pageMetadata, webPageLd } from '@/lib/seo';
 
-const title = 'Bestelsysteem voor horeca met 0% commissie | Lorvex Bestellen';
-const description = 'Laat vaste gasten direct bestellen bij je restaurant, snackbar of afhaalzaak. Een eigen menukaart naast Thuisbezorgd, met 0% commissie aan Lorvex.';
+const title = 'Bestelsysteem voor je restaurant, 0% commissie | Lorvex';
+const description = `Eigen bestelsysteem voor restaurants, snackbars en afhaalzaken. Vanaf ${euro(bestelPakketten[0].monthly)} per maand na de inrichting, 0% commissie aan Lorvex. Bekijk de demo.`;
 const home = pageMetadata({title, description, path: '/', absoluteTitle: true, ogTitle: 'Bestellen via je eigen site', kicker: 'Lorvex Bestellen · 0% commissie'});
+
+// Vaste volgorde: eerst de vragen waarmee een ondernemer begint, daarna per soort zaak.
+const guides = ['wat-kost-een-eigen-bestelsysteem', 'alternatief-voor-thuisbezorgd', 'bestelapp-voor-je-restaurant', 'bestelsysteem-voor-snackbars', 'bestelsysteem-voor-pizzerias', 'bestelsysteem-voor-sushirestaurants'];
 
 const poster = { url: '/bestellen/vaste-gasten.jpg', width:1280, height:720, alt:'Vaste gasten? Lorvex Bestellen met 0% commissie op directe orders.' };
 export const metadata = {
@@ -25,6 +29,7 @@ export const metadata = {
 };
 
 const faq = [
+  {q:'Wat is Lorvex Bestellen?', a:'Lorvex Bestellen is een online bestelsysteem voor restaurants, snackbars en afhaalzaken in Nederland. Je krijgt een eigen bestelpagina in je huisstijl voor afhalen en bezorgen. Lorvex komt uit Alkmaar en Robert Rocha bouwt het systeem.'},
   {q:'Kan ik bestellingen ontvangen zonder eigen website?', a:'Ja. Je bestelpagina is ook je online menukaart, met je eigen naam, logo en gerechten. Deel de link via je Google-bedrijfsprofiel, Instagram of een QR-code op de toonbank.'},
   {q:'Wat betekent 0% commissie bij Lorvex?', a:'Lorvex ontvangt geen percentage van je directe bestellingen. Je betaalt eerst de inrichting en daarna het maandpakket. Je betaalt je eigen Mollie-tarief per online betaling. Voor bestellingen via Thuisbezorgd blijven de kosten uit je platformcontract gelden.'},
   {q:'Ik heb al een website. Wat verandert er?', a:'Je houdt je website en je webbouwer. We maken een bestelpagina in je huisstijl, bijvoorbeeld op bestel.jouwzaak.nl. Jij of je webbouwer zet een knop ‘Bestel online’ bij je menukaart. De rest van je site blijft staan.'},
@@ -38,12 +43,14 @@ const faq = [
 
 export default function Home() {
   const hewitt = getProject('hewitt-hewitt')!;
+  const articles = getArticles();
+  const reading = guides.map(slug => articles.find(a => a.slug === slug)!);
   return (
     <div className={css.page}>
       <div className={css.wrap}>
         <section className={css.hero} aria-label="Lorvex Bestellen">
           <div>
-            <p className={css.kicker + ' anim-fade-up'}><HandPlatter /> Bestelsysteem voor de horeca</p>
+            <p className={css.kicker + ' anim-fade-up'}><HandPlatter /> Bestelsysteem voor restaurants en afhaalzaken</p>
             <h1 className={css.title}>
               <span className="anim-fade-up">Vaste gasten?</span>{' '}
               <span className="anim-fade-up" style={{animationDelay:'.1s'}}>Laat ze direct</span>{' '}
@@ -146,6 +153,21 @@ export default function Home() {
       <section id="vragen" className={css.wrap+' '+css.split+' !items-start pb-24'}>
         <h2 className={css.heading}>Veelgestelde vragen</h2>
         <Faq items={faq}/>
+      </section>
+      <section id="uitleg" className={css.block+' bg-[#ecebe6]'}>
+        <div className={css.wrap}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className={css.heading+' max-w-[18ch]'}>Eerst uitzoeken of het bij je zaak past?</h2>
+            <Link className="btn-ghost" href="/kennisbank">Naar de kennisbank <ArrowUpRight size={17}/></Link>
+          </div>
+          <ul className="mt-10 grid gap-x-10 md:grid-cols-2">
+            {reading.map(a => <li key={a.slug} className="border-t border-ink/15">
+              <Link href={'/kennisbank/'+a.slug} className="group flex items-center justify-between gap-5 py-5 text-lg font-semibold tracking-tight">
+                {a.title}<ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-1"/>
+              </Link>
+            </li>)}
+          </ul>
+        </div>
       </section>
       <section id="portfolio" className={'border-t border-line '+css.block}>
         <div className={css.wrap}>

@@ -5,7 +5,8 @@ Dit is de verkoopsite van Lorvex op [lorvex.nl](https://lorvex.nl). Website en i
 - `src/app/page.tsx` bevat de horeca-homepage, proefmaand, klantverhaal en pakketpresentatie. Hergebruik het bestaande Lorvex-logo, de film en iconen.
 - `src/lib/pricing.ts` bevat de pakketprijzen en inbegrepen diensten. `src/components/bestellen/Calculator.tsx` vergelijkt alleen de orders die naar direct bestellen overstappen. Thuisbezorgd blijft een kanaal voor bereik.
 - `src/components/bestellen/Kitchen.tsx` is de interactieve oefening met fictieve orders en betalingen. De echte bestel- en beheersoftware zit in de [SaaS-repository](https://github.com/RobertDev072/lorvex-bestellen).
-- `src/app/inloggen/page.tsx` gebruikt `LORVEX_BESTELLEN_URL` om na acceptatie van de live SaaS naar het klantenportaal te verwijzen. Gebruik daarvoor `https://bestellen.lorvex.nl`. Bij ontbrekende configuratie toont de route de contactoptie op deze site.
+- De knop **Inloggen** gaat rechtstreeks naar het portaal. `next.config.mjs` leest `LORVEX_BESTELLEN_URL` tijdens de build en stuurt ook `/inloggen` door. Een wijziging vraagt dus een nieuwe uitrol. Zonder geldige waarde toont `src/app/inloggen/page.tsx` de contactoptie.
+- Horeca-artikelen (`category: Horeca`) krijgen automatisch de oproep uit `src/components/bestellen/ArticleCta.tsx`. Een kop `## Veelgestelde vragen` met `###`-vragen wordt ook FAQ-data. Draai `npm run check:seo` en `npm run check:links` op een lokale build.
 
 ## Campagne voor vaste gasten
 

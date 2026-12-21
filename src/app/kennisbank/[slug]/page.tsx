@@ -4,14 +4,15 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import ArticleCard from '@/components/ArticleCard';
 import CtaBand from '@/components/CtaBand';
+import { BestellenCard, BestellenCta } from '@/components/bestellen/ArticleCta';
 import JsonLd from '@/components/JsonLd';
 import { Enter } from '@/components/Enter';
 import { ServiceIcon } from '@/components/icons';
 import { Reveal } from '@/components/Reveal';
 import { getService } from '@/lib/content';
-import { formatDate, getArticle, getArticles } from '@/lib/kennisbank';
+import { formatDate, getArticle, getArticles, relatedArticles } from '@/lib/kennisbank';
 import { site, waLink } from '@/lib/site';
-import { abs, breadcrumbLd, graph, ogImage, ORG_ID, pageMetadata, PERSON_ID } from '@/lib/seo';
+import { abs, breadcrumbLd, faqLd, graph, ogImage, ORG_ID, pageMetadata, PERSON_ID } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }));
@@ -29,7 +30,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = getArticle((await params).slug);
   if (!a) notFound();
   const service = a.service ? getService(a.service) : undefined;
-  const more = getArticles().filter((x) => x.slug !== a.slug).slice(0, 3);
+  const more = relatedArticles(a);
+  const horeca = a.category === 'Horeca';
   const url = abs(`/kennisbank/${a.slug}`);
   const ld = graph(
     {
@@ -47,9 +49,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       image: abs(ogImage(a.title, `Kennisbank · ${a.category}`)),
       author: { '@type': 'Person', '@id': PERSON_ID, name: site.owner, url: abs('/over') },
       publisher: { '@id': ORG_ID },
-      ...(service ? { about: { '@type': 'Service', name: service.menu, url: abs(`/diensten/${service.slug}`) } } : {})
+      ...(service ? { about: { '@type': 'Service', name: service.menu, url: abs(`/diensten/${service.slug}`) } } : horeca ? { about: { '@id': abs('/#bestellen') } } : {})
     },
-    breadcrumbLd([{ name: 'Kennisbank', path: '/kennisbank' }, { name: a.title, path: `/kennisbank/${a.slug}` }])
+    breadcrumbLd([{ name: 'Kennisbank', path: '/kennisbank' }, { name: a.title, path: `/kennisbank/${a.slug}` }]),
+    ...(a.faq.length ? [faqLd(a.faq, `/kennisbank/${a.slug}`)] : [])
   );
 
   return (
@@ -73,7 +76,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </Enter>
         </header>
 
-        <div className="wrap relative grid max-w-[1100px] gap-12 pb-[clamp(80px,10vw,140px)] lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="wrap relative grid max-w-[1100px] grid-cols-[minmax(0,1fr)] gap-12 pb-[clamp(80px,10vw,140px)] lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="prose-lorvex" dangerouslySetInnerHTML={{ __html: a.html }} />
           <aside className="hidden lg:block">
             <div className="sticky top-28 grid gap-4">
@@ -93,6 +96,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <span className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold">Bekijk dienst <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
                 </Link>
               )}
+              {horeca && <BestellenCard />}
               <a href={waLink(`Hoi Robert, ik las "${a.title}" en heb een vraag.`)} className="btn-accent w-full"><MessageCircle size={17} /> Stel je vraag</a>
             </div>
           </aside>
@@ -109,7 +113,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
-      <CtaBand />
+      {horeca ? <BestellenCta article={a.title} /> : <CtaBand />}
       <JsonLd data={ld} />
     </>
   );

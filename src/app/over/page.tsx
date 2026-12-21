@@ -72,7 +72,7 @@ export default function Over() {
           <Reveal delay={0.15}>
             <p className="lead mt-8">Ik ben 24 en kom uit {site.city}. Ik heb een opleiding als developer en kennis van technische systemen vanuit mijn werk als systeembeheerder. De afgelopen vijf jaar bouwde ik websites, web apps en SaaS voor ondernemers.</p>
             <p className="lead mt-5">Ik ontwerp en bouw zelf. Websites, web apps, SaaS en apps, en de systemen erachter. Ik moderniseer bestaande software, koppel API&apos;s en zet AI-agents in waar dat tijd bespaart.</p>
-            <p className="lead mt-5">Ik kijk niet alleen naar hoe iets eruitziet, maar naar wat het oplevert: meer aanvragen, minder gemiste klanten en minder handwerk.</p>
+            <p className="lead mt-5">Ik kijk niet alleen naar hoe iets eruitziet, maar naar wat het oplevert: meer aanvragen, minder gemiste klanten en minder handwerk. Bekijk wat ons <Link href="/webbureau" className="underline underline-offset-4">webbureau in Alkmaar</Link> doet, of <Link href="/" className="underline underline-offset-4">Lorvex Bestellen</Link> voor de horeca.</p>
           </Reveal>
           <div className="mt-12 grid grid-cols-3 gap-6">
             {[{ n: 5, s: '', l: 'uitgelichte projecten' }, { n: 5, s: '', l: 'jaar ervaring' }, { n: 24, s: '', l: 'jaar, uit Alkmaar' }].map((x) => (

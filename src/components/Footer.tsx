@@ -39,7 +39,7 @@ export default function Footer() {
           <FooterCol title="Diensten" items={services.map((s) => ({ href: `/diensten/${s.slug}`, label: s.menu }))} />
           <div className="grid content-start gap-12">
             <FooterCol title="Projecten" items={projects.filter(p => p.slug !== 'hewitt-hewitt').map((p) => ({ href: `/projecten/${p.slug}`, label: p.name }))} />
-            <FooterCol title="Werkgebied" items={[{ href: '/werkgebied', label: 'Alle plaatsen' }, ...site.areas.slice(0, 6).map((a) => ({ href: `/werkgebied#${areaSlug(a)}`, label: `Website laten maken ${a}` }))]} />
+            <FooterCol title="Werkgebied" items={[{ href: '/werkgebied', label: 'Alle plaatsen' }, ...site.areas.slice(0, 6).map((a) => ({ href: a === 'Alkmaar' ? '/diensten/websites-laten-maken' : `/werkgebied#${areaSlug(a)}`, label: `Website laten maken ${a}` }))]} />
           </div>
           <FooterCol
             title="Lorvex"

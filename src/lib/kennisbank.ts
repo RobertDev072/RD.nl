@@ -30,6 +30,8 @@ export type Article = {
   service?: string;
   html: string;
   headings: { id: string; text: string }[];
+  /** Vragen onder de kop 'Veelgestelde vragen' (### vraag + alinea's), voor FAQPage-structured data. */
+  faq: { q: string; a: string }[];
   words: number;
   minutes: number;
 };
@@ -38,6 +40,17 @@ const DIR = path.join(process.cwd(), 'content', 'kennisbank');
 
 const slugify = (t: string) =>
   t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Platte tekst van een antwoord: links en vet weg, zodat het gelijk is aan wat de bezoeker leest. */
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+
+function parseFaq(body: string): Article['faq'] {
+  const section = body.split(/^## Veelgestelde vragen\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+  return section.split(/^### /m).slice(1).map((part) => {
+    const [q, ...a] = part.split('\n');
+    return { q: plain(q), a: plain(a.join(' ')) };
+  }).filter((f) => f.q && f.a);
+}
 
 function parse(file: string): Article {
   const raw = fs.readFileSync(path.join(DIR, file), 'utf8');
@@ -57,6 +70,7 @@ function parse(file: string): Article {
     if (depth === 2) headings.push({ id, text });
     return `<h${depth} id="${id}">${marked.parseInline(text)}</h${depth}>`;
   };
+  const faq = parseFaq(body);
   const html = marked.parse(body, { renderer, async: false }) as string;
   const words = body.split(/\s+/).filter(Boolean).length;
   return {
@@ -71,6 +85,7 @@ function parse(file: string): Article {
     service: meta.service || undefined,
     html,
     headings,
+    faq,
     words,
     minutes: Math.max(2, Math.round(words / 220))
   };
@@ -86,6 +101,12 @@ export function getArticles(): Article[] {
 }
 
 export const getArticle = (slug: string) => getArticles().find((a) => a.slug === slug);
+
+/** Eerst artikelen over hetzelfde onderwerp, daarna de nieuwste. */
+export function relatedArticles(a: Article, n = 3): Article[] {
+  const rest = getArticles().filter((x) => x.slug !== a.slug);
+  return [...rest.filter((x) => x.category === a.category), ...rest.filter((x) => x.category !== a.category)].slice(0, n);
+}
 
 export const formatDate = (d: string) =>
   new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });

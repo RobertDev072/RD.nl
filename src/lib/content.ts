@@ -36,8 +36,8 @@ export const services: Service[] = [
     keyword: 'website laten maken alkmaar',
     seoTitle: 'Website laten maken in Alkmaar vanaf €350',
     seoDescription: 'Website laten maken in Alkmaar? Lorvex bouwt snelle websites op maat vanaf €350 + €25 p/m, incl. hosting en onderhoud. Eerst een gratis voorbeeldontwerp.',
-    headline: 'Een website die klanten oplevert.',
-    intro: 'Geen sjabloon met jouw logo erop, maar een site die past bij je zaak. Mobiel eerst, razendsnel en gebouwd om van bezoekers klanten te maken. Je ziet eerst gratis een voorbeeldontwerp.',
+    headline: 'Website laten maken in Alkmaar.',
+    intro: 'Bij Lorvex kost een website van 4 pagina’s €350 eenmalig en €25 per maand, excl. btw. Geen sjabloon met jouw logo erop, maar een site die past bij je zaak. Mobiel eerst, razendsnel en gebouwd om van bezoekers klanten te maken. Je ziet eerst gratis een voorbeeldontwerp.',
     features: [
       { title: 'Mobiel eerst', text: 'De meeste bezoekers komen via hun telefoon. Daar ontwerp ik eerst voor.' },
       { title: 'Eén duidelijke actie', text: 'Bellen, appen, boeken of een offerte. Bezoekers zien direct wat ze moeten doen.' },
@@ -55,9 +55,9 @@ export const services: Service[] = [
     ],
     projects: ['sg-onderneming', 'bn-elektra'],
     plan: 'start',
-    updated: '2026-12-15',
+    updated: '2026-12-21',
     body: [
-      { h: 'Website laten maken in Alkmaar', p: [
+      { h: 'Voor wie bouwen we websites?', p: [
         'Lorvex is een webbureau in Alkmaar. We bouwen websites voor ondernemers in Alkmaar en de rest van Noord-Holland: van installateurs en bouwbedrijven tot kappers, restaurants, coaches en dienstverleners. Elke site maken we op maat, zonder standaardthema, zodat hij past bij jouw zaak en jouw klanten.',
         'Een website is voor ons pas af als hij iets oplevert. Daarom bouwen we elke site rond één doel: dat bezoekers bellen, appen, een afspraak maken of een offerte aanvragen. Alles wat daar niet aan bijdraagt laten we weg.'
       ] },
