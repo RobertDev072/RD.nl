@@ -3,6 +3,7 @@ title: Wanneer loont een eigen bestelsite naast Thuisbezorgd?
 seoTitle: Eigen bestelsite naast Thuisbezorgd
 description: Wat bespaart een snackbar als 40 van de 200 bestellingen rechtstreeks binnenkomen? Reken mee met commissie, betaalverkeer en de eenmalige inrichting.
 date: 2026-12-20
+updated: 2026-12-21
 keyword: eigen bestelsite naast Thuisbezorgd
 category: Horeca
 ---
@@ -44,3 +45,7 @@ Met 11 directe bestellingen kom je op € 19,58. Bij 12 kom je op € 21,36. Daa
 Schrijf vóór de start op hoeveel orders je per kanaal krijgt. Noteer tijdens de proef het aantal directe bestellingen, de omzet, de betaal- en bezorgkosten en hoeveel gasten terugkomen. Vraag een paar vaste gasten hoe ze eerder bestelden. Wie altijd al telefonisch bestelde, bespaart je ook na de overstap geen platformcommissie.
 
 Bij [Lorvex Bestellen](/) kun je een [proefmaand met je eigen menu en logo aanvragen](/#proefmaand). Robert neemt de resultaten na 30 dagen met je door. Stop je dan, dan betaal je Lorvex niets. Eventuele transactiekosten van Mollie blijven voor je eigen rekening.
+
+## Hoe begin je met directe bestellingen?
+
+Start met een [bestelpagina zonder eigen website](/kennisbank/online-bestellen-zonder-website). Geef afhaalgasten een [QR-code voor het afhaalmenu](/kennisbank/qr-code-afhaalmenu) mee. Verandert ook wie de ritten uitvoert? Bereken dan apart de [kosten van zelf bezorgen](/kennisbank/zelf-bezorgen-of-laten-bezorgen).
