@@ -8,14 +8,15 @@ Eén zoekwoord = één hoofdpagina. Schrijf geen tweede pagina voor een zoekwoor
 
 | Zoekwoord | Prio | Pagina | Status |
 |---|---|---|---|
-| webbureau alkmaar | 1 | / (home) | pagina |
-| webdesign alkmaar | 1 | / (home) | pagina |
-| website maker alkmaar | 1 | / (home) | pagina |
+| bestelsysteem voor restaurants / zonder commissie | 1 | / (home) | pagina |
+| webbureau alkmaar | 1 | /webbureau | pagina |
+| webdesign alkmaar | 1 | /webbureau | pagina |
+| website maker alkmaar | 1 | /webbureau | pagina |
 | website laten maken alkmaar | 1 | /diensten/websites-laten-maken | pagina |
 | websites maken alkmaar | 1 | /diensten/websites-laten-maken | pagina |
 | webdesigner alkmaar | 1 | /over | pagina |
 | webshop laten maken alkmaar | 1 | /diensten/webshop-laten-maken | pagina |
-| online bestellen zonder commissie / bestelsysteem restaurant | 1 | /diensten/online-bestellen-zonder-commissie | pagina |
+| online bestellen zonder commissie | 1 | / (home); /diensten/online-bestellen-zonder-commissie stuurt hierheen door | pagina |
 | crm laten maken / crm op maat | 1 | /diensten/crm-systeem-op-maat | pagina |
 | erp op maat | 1 | /diensten/erp-systeem-op-maat | pagina |
 | ai automatisering mkb | 1 | /diensten/ai-automatisering | pagina |
@@ -28,6 +29,23 @@ Eén zoekwoord = één hoofdpagina. Schrijf geen tweede pagina voor een zoekwoor
 | web app laten maken | 2 | /diensten/web-apps | pagina |
 | saas laten ontwikkelen | 2 | /diensten/saas-ontwikkeling | pagina |
 | app laten maken | 3 | /diensten/apps-laten-maken | pagina |
+
+## Horeca: Lorvex Bestellen
+
+Eén zoekintentie per pagina. Beloof alleen functies die de bestelapp heeft en houd prijzen gelijk aan `src/lib/pricing.ts` (`npm run check:seo` controleert het kostenartikel).
+
+| Zoekintentie | Prio | Pagina | Status |
+|---|---|---|---|
+| kosten eigen bestelsysteem | 1 | wat-kost-een-eigen-bestelsysteem | gepubliceerd 2026-12-22 |
+| alternatief voor Thuisbezorgd | 1 | alternatief-voor-thuisbezorgd | gepubliceerd 2026-12-22 |
+| eigen bestelapp voor restaurants | 1 | bestelapp-voor-je-restaurant | gepubliceerd 2026-12-22 |
+| bestelsysteem voor snackbars | 1 | bestelsysteem-voor-snackbars | gepubliceerd 2026-12-22 |
+| bestelsysteem voor pizzeria's | 1 | bestelsysteem-voor-pizzerias | gepubliceerd 2026-12-22 |
+| bestelsysteem voor sushirestaurants | 1 | bestelsysteem-voor-sushirestaurants | gepubliceerd 2026-12-22 |
+| online menukaart met bestelfunctie / zonder website | 1 | online-bestellen-zonder-website | gepubliceerd 2026-12-22, vergelijking met pdf toegevoegd |
+| online bestellen en afhalen / QR-code afhaalmenu | 2 | qr-code-afhaalmenu | gepubliceerd 2026-12-22, geen aparte afhaalpagina maken |
+| vaste gasten rechtstreeks laten bestellen | 1 | eigen-bestelsite-naast-thuisbezorgd | gepubliceerd 2026-12-20 |
+| zelf bezorgen of laten bezorgen | 2 | zelf-bezorgen-of-laten-bezorgen | gepubliceerd 2026-12-22 |
 
 ## Kennisbank
 
@@ -45,7 +63,6 @@ Eén zoekwoord = één hoofdpagina. Schrijf geen tweede pagina voor een zoekwoor
 | chatbot voor je website | 1 |  | gepland |
 | ai agent voor bedrijven | 1 |  | gepland |
 | whatsapp automatisering voor bedrijven | 1 |  | gepland |
-| alternatief voor thuisbezorgd voor restaurants | 1 |  | gepland |
 | website vernieuwen: wanneer is het tijd? | 2 |  | gepland |
 | online afspraken plannen voor kappers en salons | 2 |  | gepland |
 | wat is een web app en wanneer heb je er een nodig | 2 |  | gepland |

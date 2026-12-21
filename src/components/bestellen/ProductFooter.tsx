@@ -23,6 +23,8 @@ export default function ProductFooter() {
           <a href="#main" aria-label="Naar boven"><LogoCompact className="w-44" /></a>
           <nav aria-label="Over Lorvex" className="flex flex-wrap gap-5 text-sm">
             <Link href="/webbureau" className="inline-flex items-center gap-1">Andere diensten <ArrowUpRight size={15}/></Link>
+            <Link href="/diensten/websites-laten-maken">Website laten maken in Alkmaar</Link>
+            <Link href="/kennisbank">Kennisbank</Link>
             <Link href="/over">Over Lorvex</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
             <a href={'mailto:' + site.email}>{site.email}</a>
           </nav>

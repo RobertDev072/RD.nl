@@ -24,7 +24,7 @@ export default function CaseHighlight() {
           </ul>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/projecten/hewitt-hewitt" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-medium text-night">Bekijk het project <ArrowRight size={17} /></Link>
-            <Link href="/diensten/online-bestellen-zonder-commissie" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[15px]">Bestelsysteem zonder commissie</Link>
+            <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-[15px]">Bestelsysteem zonder commissie</Link>
           </div>
         </Reveal>
         <Reveal>

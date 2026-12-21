@@ -48,4 +48,4 @@ Bij [Lorvex Bestellen](/) kun je een [proefmaand met je eigen menu en logo aanvr
 
 ## Hoe begin je met directe bestellingen?
 
-Start met een [bestelpagina zonder eigen website](/kennisbank/online-bestellen-zonder-website). Geef afhaalgasten een [QR-code voor het afhaalmenu](/kennisbank/qr-code-afhaalmenu) mee. Verandert ook wie de ritten uitvoert? Bereken dan apart de [kosten van zelf bezorgen](/kennisbank/zelf-bezorgen-of-laten-bezorgen).
+Start met een [bestelpagina zonder eigen website](/kennisbank/online-bestellen-zonder-website). Geef afhaalgasten een [QR-code voor het afhaalmenu](/kennisbank/qr-code-afhaalmenu) mee. Twijfel je nog tussen een platform en een eigen pagina? Bekijk dan eerst [welk alternatief voor Thuisbezorgd past](/kennisbank/alternatief-voor-thuisbezorgd). Verandert ook wie de ritten uitvoert? Bereken dan apart de [kosten van zelf bezorgen](/kennisbank/zelf-bezorgen-of-laten-bezorgen).

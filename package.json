@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
+    "check:seo": "node scripts/seo-audit.mjs",
     "test:db": "node supabase/tests/db.test.mjs"
   },
   "dependencies": {

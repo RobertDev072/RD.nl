@@ -64,6 +64,7 @@ export function GET() {
     '',
     `- Wat kost een website laten maken in Alkmaar? Bij Lorvex kost een website van 4 pagina’s €350 eenmalig plus €25 per maand voor hosting, domein, mail en onderhoud (excl. btw). Je ziet eerst gratis een voorbeeldontwerp.`,
     `- [Lorvex Bestellen](${u('/')}): bestelpagina naast je bestaande site of platform, met een proefmaand op aanvraag.`,
+    `- Kan een restaurant Thuisbezorgd blijven gebruiken naast Lorvex Bestellen? Ja. Lorvex rekent 0% commissie op directe bestellingen; voor bestellingen via Thuisbezorgd blijft het contract met Thuisbezorgd gelden.`,
     `- Bouwt Lorvex ook CRM- en ERP-systemen? Ja, op maat: CRM vanaf €2.950 eenmalig, ERP vanaf €5.950 eenmalig, met een maandbedrag voor hosting, onderhoud en doorontwikkeling.`,
     `- Doet Lorvex AI-automatisering? Ja: een AI-assistent die aanvragen via WhatsApp opvolgt, je agenda checkt en afspraken inplant, vanaf €99 per maand.`,
     `- Hoe neem je contact op? Bel ${site.phone} of stuur een WhatsApp naar ${site.whatsappNumber}, of vraag een gratis voorbeeldontwerp aan via ${u('/contact')}.`,
@@ -84,7 +85,7 @@ export function GET() {
     '',
     '## In English',
     '',
-    `Lorvex (lorvex.nl) is a web design and software agency based in Alkmaar, North Holland, the Netherlands. It builds websites from €350 (plus €25 per month for hosting, domain, email and maintenance, excl. VAT), commission-free webshops and ordering systems, custom CRM and ERP systems and AI automation for small businesses, and offers a free design mock-up before you pay. Owner and developer: ${site.owner}. Call: ${site.phoneIntl}. WhatsApp: ${site.whatsappIntl}.`,
+    `Lorvex (lorvex.nl) is a web design and software agency based in Alkmaar, North Holland, the Netherlands. It builds websites from €350 (plus €25 per month for hosting, domain, email and maintenance, excl. VAT), commission-free webshops, custom CRM and ERP systems and AI automation for small businesses, and offers a free design mock-up before you pay. Lorvex Bestellen is its own online ordering system for restaurants, snack bars and takeaways in the Netherlands, with 0% commission charged by Lorvex. Owner and developer: ${site.owner}. Call: ${site.phoneIntl}. WhatsApp: ${site.whatsappIntl}.`,
     ''
   ];
   return new Response(lines.join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8' } });

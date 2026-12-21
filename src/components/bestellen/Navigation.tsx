@@ -6,6 +6,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LogoCompact } from '../Logo';
 import css from './bestellen.module.css';
 
+// Rechtstreeks naar het portaal, zonder tussenpagina op deze site (zie next.config.mjs).
+const loginUrl = process.env.LORVEX_LOGIN_URL || '/inloggen';
+let warmed = false;
+/** Het portaal slaapt na een tijd stilte. Wek het zodra iemand naar de inlogknop gaat of het menu opent. */
+function warmPortal() {
+  if (warmed || !loginUrl.startsWith('https:')) return;
+  warmed = true;
+  fetch(loginUrl, { mode: 'no-cors', credentials: 'omit' }).catch(() => { warmed = false; });
+}
+
 const links = [
   ['systeem', 'Eigenaarsdemo'], ['proefmaand', 'Proefmaand'], ['voordeel', 'Je voordeel'],
   ['prijs', 'Prijzen'], ['portfolio', 'Portfolio']
@@ -30,12 +40,12 @@ export function ProductHeader() {
         </a>
         <a href="#contact" className={css.contactBtn} onClick={() => setOpen(false)}>Probeer 30 dagen <ArrowUpRight size={17} /></a>
         <button ref={menu} className={css.hamburger} aria-expanded={open} aria-controls="hoofdmenu"
-          aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => setOpen(!open)}>
+          aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => { warmPortal(); setOpen(!open); }}>
           {open ? <X /> : <Menu />}
         </button>
         <nav id="hoofdmenu" aria-label="Hoofdmenu" data-open={open} onClick={() => setOpen(false)}>
           {links.map(([href, label]) => <a key={href} href={'#'+href}>{label}</a>)}
-          <Link className={css.login} href="/inloggen"><LogIn size={16} aria-hidden="true" /> Inloggen</Link>
+          <a className={css.login} href={loginUrl} onPointerEnter={warmPortal} onFocus={warmPortal}><LogIn size={16} aria-hidden="true" /> Inloggen</a>
           <Link className="lg:hidden" href="/webbureau">Andere diensten</Link>
         </nav>
       </div>

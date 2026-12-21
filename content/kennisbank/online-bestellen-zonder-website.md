@@ -15,6 +15,17 @@ Begin op de plek waar gasten nu al naar je menu vragen. Krijg je steeds telefoon
 
 Heeft je zaak twee vestigingen? Zet de straatnaam bij elke link. Een gast die bij de verkeerde vestiging afrekent, merkt dat soms pas aan de balie.
 
+## Wat is het verschil met een pdf-menukaart?
+
+| | Pdf of foto van je kaart | Online menukaart met bestelfunctie |
+|---|---|---|
+| Lezen op een telefoon | Vaak inzoomen | Past zich aan het scherm aan |
+| Prijs wijzigen | Nieuw bestand maken en overal vervangen | Eén keer aanpassen |
+| Uitverkocht gerecht | Blijft staan | Zet je tijdelijk uit |
+| Bestellen | Gast moet bellen of appen | Gast kiest en betaalt op de pagina |
+
+Je kunt dezelfde pagina ook alleen als menukaart gebruiken. Zet bestellen dan uit totdat je keuken eraan toe is.
+
 ## Welke gegevens moeten meteen duidelijk zijn?
 
 Een gast wil vóór het vullen van het mandje weten of bestellen zin heeft. Controleer of de kaart actuele prijzen bevat, of afhalen en bezorgen duidelijk te onderscheiden zijn en waar gasten informatie over allergenen en contact vinden. Vermeld het afhaaladres ook als het afwijkt van het restaurantadres.

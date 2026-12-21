@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero eyebrow={`Dienst · ${s.title}`} title={s.headline.replace(/(\S+)\.$/, '*$1*.')} intro={s.intro}>
+      <PageHero eyebrow={<><Link href="/diensten" className="hover:text-ink">Diensten</Link> / {s.title}</>} title={s.headline.replace(/(\S+)\.$/, '*$1*.')} intro={s.intro}>
         <div className="flex flex-wrap gap-3">
           <Link href={contactHref} className="btn-accent">Vraag gratis voorbeeldontwerp aan <ArrowRight size={17} /></Link>
           <a href={waLink(`Hoi Robert, ik heb een vraag over: ${s.menu}`)} className="btn-ghost"><MessageCircle size={18} /> Bespreek je project</a>

@@ -2,6 +2,25 @@
 
 Nieuwste bovenaan. De SEO-agent voegt hier elke week een entry toe.
 
+## 2026-12-22 · Horeca-content, inlogknop en SEO-controle (branch `claude/seo-bestellen-inlog`)
+
+- Nulmeting Search Console 21 november t/m 18 december 2026 (aangeleverd door Robert): 3.390 vertoningen, 8 klikken, CTR 0,24%,
+  gemiddelde positie 74,1. "Website laten maken Alkmaar": 437 vertoningen, positie 91.
+- PR #26 overgenomen (drie horeca-artikelen). Zes nieuwe horeca-artikelen, elk met een eigen vraag. Zie `seo/zoekwoorden.md`.
+  Functies zijn nagekeken in de code van de bestelapp, ook wat er níet in zit (meerdere betaalde toppings, halve-halve pizza).
+- Horeca-artikelen eindigen met een demonstratie van Lorvex Bestellen in plaats van een gratis website-ontwerp. Het
+  WhatsApp-bericht noemt het artikel. Zo is te zien waar een aanvraag vandaan komt, zonder tracking of cookies.
+- Dienstpagina websites: de H1 is nu "Website laten maken in Alkmaar". De footerlink "Website laten maken Alkmaar" ging naar
+  /werkgebied en gaat nu naar de dienstpagina. De horeca-footer linkt er ook heen.
+- Opgelost: lege tussenpagina na Inloggen, tabellen in artikelen die op telefoon buiten het scherm staken, hometitel van 61 tekens,
+  interne link naar een redirect.
+- Nieuw: `npm run check:seo` controleert titels, descriptions, canonicals, H1, alt, JSON-LD, FAQ-tekst, interne links en pakketprijzen.
+- Core Web Vitals zijn niet gemeten. Volgende meting half januari.
+- Adviezen voor Robert:
+  1. Vraag de sitemap opnieuw aan in Search Console en laat de zes nieuwe pagina's indexeren.
+  2. Beslis of je klikken op WhatsApp en bellen wilt meten met cookieloze statistieken. Dat vraagt een aanpassing van de privacyverklaring.
+  3. Vraag klanten om een Google-review.
+
 ## 2026-12-16 · Telefoon en WhatsApp gesplitst, vermeldingen (branch `fix/telefoon-whatsapp-vermeldingen`)
 
 - Bellen: 06 41227451 (tel:+31641227451), ook in alle structured data. WhatsApp: 06 28669488 (wa.me/31628669488), alleen voor

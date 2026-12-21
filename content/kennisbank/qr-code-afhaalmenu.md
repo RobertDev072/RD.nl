@@ -25,3 +25,7 @@ Test de echte afdruk bij avondlicht, zowel op een iPhone als op een Android-tele
 Houd twee weken bij hoeveel tassen met de code meegaan. Vraag bij het afhalen hoe mensen de bestelpagina vonden. Als 12 van de 200 uitgegeven tassen een gemelde herhaalbestelling opleveren, is dat 6 per 100 tassen. Deze uitkomst zegt nog niets over hoeveel gasten anders via een platform hadden besteld.
 
 Gebruik voor de financiële inschatting het [rekenvoorbeeld voor directe bestellingen](/kennisbank/eigen-bestelsite-naast-thuisbezorgd).
+
+## Hoe regel je online bestellen en afhalen?
+
+Laat gasten vooraf een afhaaltijd kiezen en zet het adres in de bevestiging. Bepaal hoeveel bestellingen je keuken per half uur aankan. Geef afgeronde bestellingen een vaste plek bij de deur of balie, op volgorde van tijd. Zo hoeft iemand die al betaald heeft niet opnieuw in de rij.

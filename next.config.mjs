@@ -31,8 +31,19 @@ const aliases = [
   ['/website-laten-maken-den-helder', '/werkgebied#den-helder']
 ];
 
+// Adres van de inlogpagina van Lorvex Bestellen. De knop gaat er rechtstreeks heen en /inloggen stuurt al vóór het
+// tonen van een pagina door. Zonder (geldige) variabele toont /inloggen de contactpagina uit src/app/inloggen.
+function bestellenLogin() {
+  try {
+    const url = new URL('/inloggen', process.env.LORVEX_BESTELLEN_URL);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch { return ''; }
+}
+const loginUrl = bestellenLogin();
+
 const nextConfig = {
   reactStrictMode: true,
+  env: { LORVEX_LOGIN_URL: loginUrl },
   images: { formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
   async headers() {
@@ -45,7 +56,10 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return aliases.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...aliases.map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...(loginUrl ? [{ source: '/inloggen', destination: loginUrl, permanent: false }] : [])
+    ];
   }
 };
 export default nextConfig;
