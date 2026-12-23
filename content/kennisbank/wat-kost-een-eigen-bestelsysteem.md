@@ -1,8 +1,9 @@
 ---
 title: Wat kost een eigen bestelsysteem voor je restaurant?
-seoTitle: Wat kost een eigen bestelsysteem?
-description: Reken met inrichting, maandbedrag en betaalkosten. Bekijk drie voorbeelden voor een restaurant met 20, 60 of 150 directe bestellingen per maand.
+seoTitle: Bestelsysteem horeca inclusief inrichting
+description: Vergelijk de kosten bij 20, 60 en 150 bestellingen per maand. Bekijk bij 60 bestellingen het totaal voor 12 betaalde maanden inclusief inrichting.
 date: 2026-12-21
+updated: 2026-12-23
 keyword: kosten eigen bestelsysteem restaurant
 category: Horeca
 ---
@@ -32,6 +33,18 @@ Hoe meer gasten rechtstreeks bestellen, hoe kleiner het maandbedrag per bestelli
 | 20 | € 20 | € 6,40 | € 26,40 | € 1,32 |
 | 60 | € 20 | € 19,20 | € 39,20 | € 0,65 |
 | 150 | € 20 | € 48,00 | € 68,00 | € 0,45 |
+
+## Wat kost Basic over 12 betaalde maanden inclusief inrichting?
+
+Bij 60 directe bestellingen per maand betaal je in dit voorbeeld **€ 765,40 voor de inrichting en 12 abonnementsmaanden samen**. Dat is gemiddeld **€ 1,06 per bestelling**. We gaan uit van één geslaagde iDEAL-betaling per bestelling en betalen de inrichting in één keer.
+
+- [Inrichting Basic](/#prijs) inclusief btw — € 295
+- Abonnement inclusief btw — 12 × € 20 = € 240
+- Betalingen tegen het [voorbeeldtarief voor iDEAL](https://www.mollie.com/payments/ideal) — 720 × € 0,32 = € 230,40
+
+**Waarom staat er € 0,65 in de tabel?** Daar deel je alleen de maandkosten van € 39,20 door 60. Hier tel je ook de eenmalige inrichting mee en deel je het totaal door 720 bestellingen. Rond pas aan het eind af.
+
+Reken met het tarief op je eigen Mollie-factuur. Een eventuele [proefmaand](/#proefmaand), bezorging, een bonprinter en andere uitbreidingen vallen buiten dit voorbeeld.
 
 Bezorg je zelf? Tel dan je bezorger en vervoer mee. Hoe je dat doet lees je bij [zelf bezorgen of laten bezorgen](/kennisbank/zelf-bezorgen-of-laten-bezorgen).
 
