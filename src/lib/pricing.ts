@@ -118,25 +118,20 @@ export const priceLine = (p: Plan) =>
 export const bestelPakketten = [
   {
     name: 'Basic',
-    setup: 295,
-    terms: 2,
-    monthly: 20,
+    monthly: 29,
     audience: 'Voor kleine zaken die hun eerste directe bestellingen willen ontvangen.',
     features: ['Tot 50 gerechten', 'Afhalen en bezorgen', 'iDEAL via je eigen Mollie-account', 'Bestelpagina in je huisstijl', 'Gerechten, categorieën en beschikbaarheid zelf beheren']
   },
   {
     name: 'Pro',
-    setup: 595,
-    terms: 4,
-    monthly: 39,
+    monthly: 49,
     audience: 'Voor zaken die al vaste gasten hebben en vaker rechtstreeks willen verkopen.',
     features: ['Alles uit Basic', 'Onbeperkt gerechten', 'Kortingscodes en acties', 'Omzetstatistieken en klantenoverzicht', 'QR bestellen in de zaak', 'Voorrang bij ondersteuning']
   }
 ] as const;
 
 export const bestelInbegrepen = 'Hosting, domein, zakelijke e-mail en onderhoud zijn inbegrepen.';
-export const bestelInrichting = (p: (typeof bestelPakketten)[number]) =>
-  `${euro(p.setup)} in één keer of ${p.terms} × ${euro(p.setup / p.terms)}`;
-export const bestelPrijs = bestelPakketten
-  .map(p => `Voor ${p.name} betaal je ${bestelInrichting(p)} voor de inrichting. Na betaling van de inrichting betaal je ${euro(p.monthly)} per maand.`)
-  .join(' ') + ` Prijzen inclusief btw. ${bestelInbegrepen} Lorvex rekent 0% commissie. Je betaalt eventuele transactiekosten rechtstreeks aan Mollie.`;
+/** Minimale looptijd na de gratis proefmaand, in maanden. */
+export const bestelLooptijd = 12;
+export const bestelVoorwaarden = `Geen inrichtingskosten. Na de gratis proefmaand geldt een looptijd van ${bestelLooptijd} maanden, daarna kun je per maand opzeggen.`;
+export const bestelPrijs = `Lorvex Bestellen kost ${bestelPakketten.map(p => `${euro(p.monthly)} per maand voor ${p.name}`).join(' en ')}, inclusief btw. ${bestelVoorwaarden} ${bestelInbegrepen} Lorvex rekent 0% commissie. Je betaalt eventuele transactiekosten rechtstreeks aan Mollie.`;

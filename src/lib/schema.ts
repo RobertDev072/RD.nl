@@ -1,5 +1,5 @@
 import { services, getService } from './content';
-import { bestelPakketten, bestelInbegrepen, plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
+import { bestelPakketten, bestelInbegrepen, bestelVoorwaarden, plans, AI_ASSISTANT_FROM, type Plan } from './pricing';
 import { sameAs, site } from './site';
 import { abs, areaServedLd, BUSINESS_ID, ORG_ID, PERSON_ID, WEBSITE_ID } from './seo';
 
@@ -31,9 +31,8 @@ export const bestelOffers = bestelPakketten.map(p => ({
   '@type': 'Offer',
   name: `Lorvex Bestellen ${p.name}`,
   url: abs(`/#${p.name.toLowerCase()}`),
-  description: `${p.audience} ${bestelInbegrepen}`,
+  description: `${p.audience} ${bestelVoorwaarden} ${bestelInbegrepen}`,
   priceSpecification: [
-    { '@type': 'PriceSpecification', price: p.setup, priceCurrency: 'EUR', valueAddedTaxIncluded: true, description: 'Eenmalige inrichting' },
     { '@type': 'UnitPriceSpecification', price: p.monthly, priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true, description: 'Abonnement per maand' }
   ],
   seller: { '@id': BUSINESS_ID }

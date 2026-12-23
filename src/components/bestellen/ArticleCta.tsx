@@ -11,7 +11,7 @@ export function BestellenCard() {
   return (
     <Link href="/#systeem" className="card group block bg-night p-6 text-white">
       <p className="text-[18px] font-semibold leading-snug">Lorvex Bestellen</p>
-      <p className="mt-2 text-[13.5px] leading-relaxed text-white/65">Je eigen bestelpagina. {basic.name} {euro(basic.monthly)} of {pro.name} {euro(pro.monthly)} per maand incl. btw, na de inrichting.</p>
+      <p className="mt-2 text-[13.5px] leading-relaxed text-white/65">Je eigen bestelpagina. {basic.name} {euro(basic.monthly)} of {pro.name} {euro(pro.monthly)} per maand incl. btw. Geen inrichtingskosten.</p>
       <span className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold">Probeer de demo <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
     </Link>
   );

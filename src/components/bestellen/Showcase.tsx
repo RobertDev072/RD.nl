@@ -57,7 +57,7 @@ export function Showreel({ campaign = false }: { campaign?: boolean }) {
         <video ref={movie} controls playsInline preload="none" aria-describedby={descriptionId} />
         <div className={css.caption}>
           <p id={descriptionId} className={campaign ? css.transcript : undefined}>{campaign
-            ? 'Vaste gasten bestellen via je eigen menukaart. De bestelling komt direct binnen in de keuken. Lorvex rekent 0% commissie. Je betaalt de inrichting, je abonnement en de transactiekosten van Mollie.'
+            ? 'Vaste gasten bestellen via je eigen menukaart. De bestelling komt direct binnen in de keuken. Lorvex rekent 0% commissie. Je betaalt je abonnement en de transactiekosten van Mollie.'
             : 'Een gast kiest twee porties vegetarische roti en rekent af. De keuken accepteert de bestelling en zet die klaar voor afhalen. Voorbeeld met een fictieve bon.'}</p>
           {campaign && <a className="btn-light" href="#proefmaand" onClick={close}>Probeer 30 dagen <ArrowDownRight size={17} /></a>}
         </div>

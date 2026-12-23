@@ -10,12 +10,12 @@ import Kitchen from '@/components/bestellen/Kitchen';
 import Calculator from '@/components/bestellen/Calculator';
 import css from '@/components/bestellen/bestellen.module.css';
 import { getProject, projects } from '@/lib/content';
-import { bestelPrijs, bestelPakketten, bestelInbegrepen, bestelInrichting, euro } from '@/lib/pricing';
+import { bestelPrijs, bestelPakketten, bestelInbegrepen, bestelVoorwaarden, euro } from '@/lib/pricing';
 import { getArticles } from '@/lib/kennisbank';
 import { abs, faqLd, graph, ORG_ID, pageMetadata, webPageLd } from '@/lib/seo';
 
 const title = 'Bestelsysteem voor je restaurant, 0% commissie | Lorvex';
-const description = `Eigen bestelsysteem voor restaurants, snackbars en afhaalzaken. Vanaf ${euro(bestelPakketten[0].monthly)} per maand na de inrichting, 0% commissie aan Lorvex. Bekijk de demo.`;
+const description = `Eigen bestelsysteem voor restaurants, snackbars en afhaalzaken. Vanaf ${euro(bestelPakketten[0].monthly)} per maand, zonder inrichtingskosten en met 0% commissie. Bekijk de demo.`;
 const home = pageMetadata({title, description, path: '/', absoluteTitle: true, ogTitle: 'Bestellen via je eigen site', kicker: 'Lorvex Bestellen · 0% commissie'});
 
 // Vaste volgorde: eerst de vragen waarmee een ondernemer begint, daarna per soort zaak.
@@ -31,14 +31,14 @@ export const metadata = {
 const faq = [
   {q:'Wat is Lorvex Bestellen?', a:'Lorvex Bestellen is een online bestelsysteem voor restaurants, snackbars en afhaalzaken in Nederland. Je krijgt een eigen bestelpagina in je huisstijl voor afhalen en bezorgen. Lorvex komt uit Alkmaar en Robert Rocha bouwt het systeem.'},
   {q:'Kan ik bestellingen ontvangen zonder eigen website?', a:'Ja. Je bestelpagina is ook je online menukaart, met je eigen naam, logo en gerechten. Deel de link via je Google-bedrijfsprofiel, Instagram of een QR-code op de toonbank.'},
-  {q:'Wat betekent 0% commissie bij Lorvex?', a:'Lorvex ontvangt geen percentage van je directe bestellingen. Je betaalt eerst de inrichting en daarna het maandpakket. Je betaalt je eigen Mollie-tarief per online betaling. Voor bestellingen via Thuisbezorgd blijven de kosten uit je platformcontract gelden.'},
+  {q:'Wat betekent 0% commissie bij Lorvex?', a:'Lorvex ontvangt geen percentage van je directe bestellingen. Je betaalt een vast maandbedrag, zonder inrichtingskosten. Daarnaast betaal je je eigen Mollie-tarief per online betaling. Voor bestellingen via Thuisbezorgd blijven de kosten uit je platformcontract gelden.'},
   {q:'Ik heb al een website. Wat verandert er?', a:'Je houdt je website en je webbouwer. We maken een bestelpagina in je huisstijl, bijvoorbeeld op bestel.jouwzaak.nl. Jij of je webbouwer zet een knop ‘Bestel online’ bij je menukaart. De rest van je site blijft staan.'},
   {q:'Kan ik Thuisbezorgd blijven gebruiken?', a:'Ja. Je kunt beide kanalen naast elkaar gebruiken. Je vaste gasten kunnen direct bij je bestellen via je site of een QR-code op je eigen menukaart. Voor rechtstreekse bestellingen regel je zelf het afhalen of bezorgen.'},
   {q:'Hoe komt het geld op mijn rekening?', a:'Je koppelt je eigen Mollie-account. Gasten betalen online via iDEAL en Mollie betaalt uit volgens je eigen afspraken. Lorvex houdt geen percentage in. Je betaalt wel transactiekosten aan je betaalprovider.'},
   {q:'Wat kost Lorvex Bestellen?', a:bestelPrijs},
-  {q:'Hoe werkt de proefmaand?', a:'Vraag een plek aan. Als er plek is en je de bestellink actief deelt via flyers of QR in je zaak, zetten we je menu met je logo live. Na 30 dagen beslis je met Robert of je doorgaat. Bij stoppen betaal je Lorvex niets. Mollie rekent eventuele kosten voor geslaagde betalingen volgens je eigen tarief.'},
+  {q:'Hoe werkt de proefmaand?', a:'Vraag een plek aan. Als er plek is en je de bestellink actief deelt via flyers of QR in je zaak, zetten we je menu met je logo live. Na 30 dagen beslis je met Robert of je doorgaat. Bij stoppen betaal je Lorvex niets. Ga je door, dan geldt een looptijd van 12 maanden. Daarna kun je per maand opzeggen. Mollie rekent eventuele kosten voor geslaagde betalingen volgens je eigen tarief.'},
   {q:'Werkt mijn bonprinter ook?', a:'Stuur het merk, het model en het type aansluiting mee. We controleren eerst of de printer samenwerkt met je apparaat en bespreken vooraf de kosten van een koppeling.'},
-  {q:'Kan ik mijn vaste gasten laten sparen?', a:'Ja, als uitbreiding. Je kiest zelf de beloning en het aantal bestellingen. Denk aan een gratis drankje bij de vijfde bestelling. De kosten van het spaarprogramma spreken we vooraf af.'}
+  {q:'Kan ik mijn vaste gasten laten sparen?', a:'Nog niet. Een spaarprogramma voor gasten is nog niet beschikbaar. Met Pro kun je wel kortingscodes maken en in het klantenoverzicht zien wie vaker bestelt.'}
 ];
 
 export default function Home() {
@@ -65,7 +65,7 @@ export default function Home() {
               <a className="btn-ghost" href="#systeem">Bekijk de demo <ArrowDown size={17} /></a>
             </div>
             <a href="#prijs" className="mt-5 inline-block text-[clamp(12px,1vw,15px)] font-medium text-muted hover:underline">
-              Basic {euro(bestelPakketten[0].setup)} inrichting, daarna {euro(bestelPakketten[0].monthly)} per maand incl. btw.
+              Vanaf {euro(bestelPakketten[0].monthly)} per maand incl. btw. Geen inrichtingskosten.
             </a>
           </div>
         </section>
@@ -84,7 +84,7 @@ export default function Home() {
             {([
               [Smartphone,'Een bestelpagina voor je zaak','Robert zet je kaart en logo online. Heb je al een site? Voeg een bestelknop toe. Heb je er nog geen? Gebruik de bestelpagina als je online menukaart.'],
               [QrCode,'Deel je eigen bestellink','Zet je link op je Google-profiel en Instagram. Gebruik een QR op je toonbank of bij afhaalorders. Voor flyers bij platformorders gelden de afspraken met dat platform.'],
-              [ReceiptText,'Bekijk samen de cijfers','Na 30 dagen bekijken we hoeveel bestellingen direct binnenkwamen en wat je aan betalen kwijt was. Als je doorgaat, betaal je eerst de inrichting in één keer of in termijnen. Daarna start je abonnement.']
+              [ReceiptText,'Bekijk samen de cijfers','Na 30 dagen bekijken we hoeveel bestellingen direct binnenkwamen en wat je aan betalen kwijt was. Als je doorgaat, start je abonnement voor 12 maanden. Je betaalt geen inrichtingskosten.']
             ] as const).map(([Icon, name, copy]) =>
               <div key={name}>
                 <Icon size={28} strokeWidth={1.6}/>
@@ -125,7 +125,7 @@ export default function Home() {
           <Reveal>
             <p className={css.kicker}><CalculatorIcon/> Pakketprijs</p>
             <h2 className={css.heading+' my-6'}>Wat betaal je aan Lorvex?</h2>
-            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Je betaalt eerst de inrichting, in één keer of in termijnen. Na betaling van de inrichting betaal je alleen het maandbedrag van Basic of Pro aan Lorvex.</p>
+            <p className="max-w-[42ch] text-lg leading-relaxed text-white/80">Je betaalt alleen het maandbedrag van Basic of Pro. Geen inrichtingskosten vooraf.</p>
             <p className="mt-6 max-w-[48ch] text-sm leading-relaxed text-white/65">Lorvex regelt hosting, domein, zakelijke e-mail en onderhoud. Op directe bestellingen rekent Lorvex 0% commissie. De besparing blijft bij jou.</p>
             <Link href="/kennisbank/eigen-bestelsite-naast-thuisbezorgd" className="mt-6 inline-flex items-center gap-2 underline underline-offset-4">Wanneer loont een eigen bestelsite? <ArrowRight size={17}/></Link>
           </Reveal>
@@ -135,20 +135,20 @@ export default function Home() {
       <section id="prijs" className={css.wrap+' '+css.block}>
         <p className={css.kicker}><ReceiptText/> Prijzen inclusief btw</p>
         <h2 className={css.heading+' mt-5'}>Kies wat bij je zaak past.</h2>
-        <p className="mt-5 max-w-[67ch] text-muted">{bestelInbegrepen} Voor standaardgebruik betaal je aan Lorvex alleen de inrichting en het gekozen maandpakket.</p>
+        <p className="mt-5 max-w-[67ch] text-muted">{bestelVoorwaarden} {bestelInbegrepen}</p>
         <div className="mt-9 grid gap-5 md:grid-cols-2">
           {bestelPakketten.map(p => <article id={p.name.toLowerCase()} key={p.name} className="card flex scroll-mt-28 flex-col p-7 sm:p-9">
             <h3 className="text-2xl font-semibold">{p.name}</h3>
             <p className="mt-2 text-muted">{p.audience}</p>
-            <p className="mt-6 text-base">Eerst de inrichting. {bestelInrichting(p)}.</p>
-            <p className="mt-2"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand na betaling van de inrichting</p>
+            <p className="mt-6"><strong className="text-[clamp(42px,5vw,64px)] leading-tight tracking-tighter">{euro(p.monthly)}</strong> per maand</p>
+            <p className="mt-2 text-base">Geen inrichtingskosten.</p>
             <ul className="my-7 grid gap-3 border-t border-line pt-6">
               {p.features.map(item => <li key={item} className="flex items-start gap-3"><Check size={18} className="mt-1 shrink-0"/>{item}</li>)}
             </ul>
             <a className="btn-primary mt-auto self-start" href="#contact">Bespreek {p.name} <ArrowUpRight size={17}/></a>
           </article>)}
         </div>
-        <p className="mt-5 text-sm text-muted">Bij online betalen betaal je transactiekosten rechtstreeks aan Mollie. Een bonprinter, spaarprogramma of maatwerk bespreek je apart.</p>
+        <p className="mt-5 text-sm text-muted">Bij online betalen betaal je transactiekosten rechtstreeks aan Mollie. Een bonprinter of maatwerk bespreek je apart.</p>
       </section>
       <section id="vragen" className={css.wrap+' '+css.split+' !items-start pb-24'}>
         <h2 className={css.heading}>Veelgestelde vragen</h2>
@@ -191,10 +191,9 @@ export default function Home() {
           areaServed:'Nederland', provider:{'@id':ORG_ID},
           offers:bestelPakketten.map(p => ({
             '@type':'Offer', name:'Lorvex Bestellen '+p.name, url:abs('/#'+p.name.toLowerCase()),
-            description: 'Inrichting '+bestelInrichting(p)+'. Na volledige betaling start het maandpakket. '+bestelInbegrepen+' Je betaalt de transactiekosten aan Mollie.',
+            description: bestelVoorwaarden+' '+bestelInbegrepen+' Je betaalt de transactiekosten aan Mollie.',
             priceSpecification:[
-              {'@type':'UnitPriceSpecification',name:'Eenmalige inrichting',price:p.setup,priceCurrency:'EUR',valueAddedTaxIncluded:true},
-              {'@type':'UnitPriceSpecification',name:'Maandpakket na inrichting',price:p.monthly,priceCurrency:'EUR',unitCode:'MON',valueAddedTaxIncluded:true}
+              {'@type':'UnitPriceSpecification',name:'Maandpakket',price:p.monthly,priceCurrency:'EUR',unitCode:'MON',valueAddedTaxIncluded:true}
             ]
           }))
         },

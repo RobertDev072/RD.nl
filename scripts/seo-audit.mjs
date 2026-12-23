@@ -64,9 +64,9 @@ const inbound = (p) => [...pages].filter(([from, v]) => from !== p && v.main.has
 for (const p of pages.keys()) if (p !== '/privacy' && inbound(p) < 1) errors.push(`${p}: geen interne link vanuit de inhoud van een andere pagina`);
 
 // De bedragen in het kostenartikel moeten gelijk zijn aan src/lib/pricing.ts (via /llms.txt, dat eruit wordt gemaakt).
-const line = (await (await fetch(`${BASE}/llms.txt`)).text()).split('\n').find((l) => l.startsWith('Voor Basic betaal je')) || '';
+const line = (await (await fetch(`${BASE}/llms.txt`)).text()).split('\n').find((l) => l.startsWith('Lorvex Bestellen kost')) || '';
 const amounts = [...new Set(line.match(/€\s[\d.,]*\d/g) || [])].map((a) => a.replace(/\s/g, ' '));
-if (amounts.length < 4) errors.push('llms.txt: pakketprijzen niet gevonden');
+if (amounts.length < 2) errors.push('llms.txt: pakketprijzen niet gevonden');
 const cost = pages.get('/kennisbank/wat-kost-een-eigen-bestelsysteem')?.body.replace(/\s/g, ' ') || '';
 for (const a of amounts) if (!cost.includes(a)) errors.push(`kostenartikel mist ${a} uit pricing.ts`);
 

@@ -27,6 +27,6 @@ Gebruik als laatste argument van `film.py` eventueel alleen `breed`, `verticaal`
 
 ## Tekst bij de verticale video
 
-Bestellen je vaste gasten elke vrijdag hetzelfde? Geef ze een eigen bestellink. Je kunt Thuisbezorgd blijven gebruiken om nieuwe gasten te bereiken. Op rechtstreekse bestellingen rekent Lorvex 0% commissie. Je betaalt de inrichting, daarna je maandpakket en apart je transactiekosten aan Mollie.
+Bestellen je vaste gasten elke vrijdag hetzelfde? Geef ze een eigen bestellink. Je kunt Thuisbezorgd blijven gebruiken om nieuwe gasten te bereiken. Op rechtstreekse bestellingen rekent Lorvex 0% commissie. Je betaalt een vast bedrag per maand, zonder inrichtingskosten. Transactiekosten betaal je apart aan Mollie.
 
 Vraag een proefmaand aan met je eigen menu en logo op [lorvex.nl](https://lorvex.nl/#proefmaand).

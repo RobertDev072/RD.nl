@@ -45,4 +45,4 @@ Ja. Is de tonijn op, dan zet je het gerecht in het beheer op uitverkocht of verb
 
 ### Wat kost het voor een grote kaart?
 
-Pro kost € 595 voor de inrichting en daarna € 39 per maand, inclusief btw. Het aantal gerechten is onbeperkt. Lees ook [welke kosten er verder bij horen](/kennisbank/wat-kost-een-eigen-bestelsysteem).
+Pro kost € 49 per maand, inclusief btw en zonder inrichtingskosten. Het aantal gerechten is onbeperkt. Lees ook [welke kosten er verder bij horen](/kennisbank/wat-kost-een-eigen-bestelsysteem).

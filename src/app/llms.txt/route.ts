@@ -37,7 +37,7 @@ export function GET() {
     'Een bestaande website kan naar de menukaart linken. Zonder website kan de zaak de bestelpagina als online menukaart delen via een Google-bedrijfsprofiel of QR-code.',
     bestelPrijs,
     `[Rekenvoorbeeld met 40 directe orders naast Thuisbezorgd](${u('/kennisbank/eigen-bestelsite-naast-thuisbezorgd')}) en [calculator voor de eigen tarieven](${u('/#voordeel')}). Vergelijk alleen de omzet die overstapt.`,
-    'Een proefmaand van 30 dagen is op aanvraag met eigen menu en logo. Maximaal drie zaken tegelijk. Bij stoppen na de proef betaalt de zaak alleen eventuele transactiekosten aan Mollie. Bonprinter en spaarprogramma zijn optionele uitbreidingen.',
+    'Een proefmaand van 30 dagen is op aanvraag met eigen menu en logo. Maximaal drie zaken tegelijk. Bij stoppen na de proef betaalt de zaak alleen eventuele transactiekosten aan Mollie. Een bonprinter is een optionele uitbreiding. Een spaarprogramma voor gasten is nog niet beschikbaar.',
     '',
     '## Prijzen webbureaupakketten',
     '',

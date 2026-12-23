@@ -21,14 +21,14 @@ const faq = [
   { q: 'Wat kosten CRM en ERP op maat?', a: 'Een CRM op maat begint bij €2.950 eenmalig en vanaf €149 per maand. ERP en bedrijfssystemen beginnen bij €5.950 eenmalig en vanaf €249 per maand. Na een kort gesprek krijg je een vaste prijs.' },
   { q: 'Wat zit er in het maandbedrag van een websitepakket?', a: 'Hosting, SSL, je .nl-domein, zakelijke mailboxen, dagelijkse back-ups, updates en een aantal uur wijzigingen per maand. Je hebt één aanspreekpunt en één factuur.' },
   { q: 'Hoe betaal ik een websitepakket?', a: 'De bouw betaal je eenmalig: de helft bij akkoord, de rest bij livegang. Het maandbedrag betaal je maandelijks per factuur of automatische incasso.' },
-  { q: 'Kan ik opzeggen?', a: 'Na de eerste 12 maanden is het pakket maandelijks opzegbaar. Je domein en website zetten we dan kosteloos naar jou over.' },
+  { q: 'Kan ik een websitepakket opzeggen?', a: 'Na de eerste 12 maanden is het pakket maandelijks opzegbaar. Je domein en website zetten we dan kosteloos naar jou over.' },
   { q: 'Is de website van mij?', a: 'Ja. Na betaling van de bouw zijn de teksten, foto’s en het ontwerp van jou. Bij opzeggen krijg je alles mee.' },
   { q: 'Wat als ik iets wil dat niet in een pakket staat?', a: 'Dan krijg je vooraf een vaste prijs. Voor CRM, ERP en grotere platformen maken we altijd een offerte op maat na een kort gesprek.' }
 ];
 
 export default function Prijzen() {
   const ld = graph(
-    webPageLd({ path: '/prijzen', name: title, description, dateModified: '2026-12-15' }),
+    webPageLd({ path: '/prijzen', name: title, description, dateModified: '2026-12-23' }),
     { '@type': 'OfferCatalog', '@id': abs('/prijzen#pakketten'), name: 'Pakketten en prijzen van Lorvex', itemListElement: [...bestelOffers, ...plans.map(planOffer)] },
     faqLd(faq, '/prijzen'),
     breadcrumbLd([{ name: 'Prijzen', path: '/prijzen' }])

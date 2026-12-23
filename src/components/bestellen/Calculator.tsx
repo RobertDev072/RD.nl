@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { bestelInbegrepen, bestelInrichting, bestelPakketten, euro } from '@/lib/pricing';
+import { bestelInbegrepen, bestelPakketten, bestelVoorwaarden, euro } from '@/lib/pricing';
 
 const format = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
 
@@ -38,8 +38,8 @@ export default function Calculator() {
         </label>
       </div>
       <div aria-live="polite" className="mt-4 rounded-xl bg-canvas p-4 text-sm">
-        <p><strong>Eerst de inrichting.</strong> {bestelInrichting(selected)}.</p>
-        <p className="mt-2"><strong>Daarna {euro(selected.monthly)} per maand</strong> zodra de inrichting volledig betaald is.</p>
+        <p><strong>{euro(selected.monthly)} per maand.</strong> Geen inrichtingskosten.</p>
+        <p className="mt-2">{bestelVoorwaarden.replace('Geen inrichtingskosten. ', '')}</p>
         <p className="mt-3 text-muted">Inclusief btw. {bestelInbegrepen} Lorvex rekent 0% commissie.</p>
       </div>
       <details className="mt-5 rounded-xl border border-line p-4">
@@ -77,9 +77,8 @@ export default function Calculator() {
               : difference < 0
                 ? `Je maandkosten stijgen naar schatting met ${format.format(-difference / 100)}.`
                 : 'Je maandkosten blijven gelijk.'}</p>
-            <p className="mt-1 text-sm text-muted">De eenmalige inrichting staat buiten deze maandvergelijking. We rekenen met € 0,32 per Mollie-betaling. Controleer je eigen tarief. {difference > 0 && 'Je houdt de besparing zelf.'}</p>
+            <p className="mt-1 text-sm text-muted">We rekenen met € 0,32 per Mollie-betaling. Controleer je eigen tarief. {difference > 0 && 'Je houdt de besparing zelf.'}</p>
             <p className="mt-1 text-sm text-muted">Voor bestellingen die via Thuisbezorgd blijven binnenkomen, betaal je de commissie gewoon aan Thuisbezorgd.</p>
-            {difference > 0 && <p className="mt-1 text-sm text-muted">Bij deze besparing verdien je de inrichting terug in circa {Math.ceil(toCents(selected.setup) / difference)} abonnementsmaanden.</p>}
           </> : <p className="text-sm">Vul geldige bedragen en een heel aantal bestellingen in.</p>}
         </div>
       </details>

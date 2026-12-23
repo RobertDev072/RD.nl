@@ -1,6 +1,6 @@
 .case {background:#eae8e2;border-radius:32px;padding:clamp(18px,3vw,54px);max-width:680px}
-.label,.row,.switches,.switches button,.orderLine,.stamps,.action,.print {display:flex;align-items:center}
-.row,.orderLine,.stamps {justify-content:space-between;gap:8px}
+.label,.row,.switches,.switches button,.orderLine,.action,.print {display:flex;align-items:center}
+.row,.orderLine {justify-content:space-between;gap:8px}
 .label {gap:12px;font-size:20px;letter-spacing:-.03em}
 .label span {margin-left:auto;font-size:13px;font-weight:550;letter-spacing:0}
 .switches {margin:24px auto 16px;justify-content:space-between}
@@ -15,10 +15,6 @@
 .screen>div>.action {flex:1}
 .print {border:1px solid #ccc;width:48px}
 .action:hover {background:#3d3b39}
-.stamps {margin-block:30px}
-.stamps svg {border:1px dashed #ccc;border-radius:100%;padding:2.5%;width:17%;height:auto;color:#aaa}
-.stamps svg[data-full=true] {background:#ffe5cb;color:#ee6221;border-color:#ffe5cb;fill:currentColor;animation:stamp .5s both}
-@keyframes stamp {from {transform:scale(.7) rotate(-17deg)}}
 .printOnly {display:none}
 @media(min-width:801px) and (max-width:1090px),(max-width:465px){
   .case {padding:16px}

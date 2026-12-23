@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useState, type ReactNode } from 'react';
-import { ArrowRight, Boxes, Check, Link2, CirclePercent, WalletCards, Clock3, Gift, Printer, ReceiptText, RefreshCcw, ShoppingBag, Star, Wallet } from 'lucide-react';
+import { ArrowRight, Boxes, Check, Link2, CirclePercent, WalletCards, Clock3, Printer, QrCode, ReceiptText, RefreshCcw, ShoppingBag, Wallet } from 'lucide-react';
 import Catalog, { initialDishes, type Dish } from './Catalog';
 import { LogoMark } from '../Logo';
 import page from './bestellen.module.css';
@@ -10,8 +10,7 @@ import css from './kitchen.module.css';
 const views = [
   { title: 'Bestelling', icon: ShoppingBag },
   { title: 'Transactie', icon: Wallet },
-  { title: 'Menu', icon: Boxes },
-  { title: 'Spaarkaart', icon: Gift }
+  { title: 'Menu', icon: Boxes }
 ];
 
 const steps = ['Nieuw', 'In bereiding', 'Klaar voor afhalen'];
@@ -21,7 +20,7 @@ const benefits = [
   [CirclePercent,'0% commissie','Op directe bestellingen','voordeel',0],
   [WalletCards,'Online betalen','iDEAL via Mollie','demobon',1],
   [Printer,'Bonprinter','Optioneel te koppelen','demobon',0],
-  [Gift,'Spaarprogramma','Optionele uitbreiding','demobon',3]
+  [QrCode,'QR bestellen','In de zaak, met Pro','pro',0]
 ] as const;
 
 export default function Kitchen({ children }: { children: ReactNode }) {
@@ -43,7 +42,6 @@ export default function Kitchen({ children }: { children: ReactNode }) {
 
 function Dashboard({ view, setView }: { view: number; setView: (index: number) => void }) {
   const [step, setStep] = useState(0);
-  const [reward, setReward] = useState(4);
   const [dishes, setDishes] = useState<Dish[]>(initialDishes);
   const [arrived, setArrived] = useState(false);
   const [refund, setRefund] = useState<'idle' | 'confirm' | 'done'>('idle');
@@ -117,13 +115,6 @@ function Dashboard({ view, setView }: { view: number; setView: (index: number) =
           </> : <p className="my-5 text-sm text-muted">Ontvang eerst een demobestelling om een terugstorting te oefenen.</p>}
         </>}
         {view === 2 && <Catalog dishes={dishes} setDishes={setDishes}/>}
-        {view === 3 && <>
-          <div className={css.row}><h3>Sparen voor een drankje</h3><Gift size={26}/></div>
-          <p className="mt-2 text-sm text-muted">Voorbeeld van een optioneel spaarprogramma</p>
-          <div className={css.stamps}>{[1,2,3,4,5].map(i => <Star aria-hidden key={i} data-full={reward>=i} />)}</div>
-          <p className="mb-5 text-base" aria-live="polite">{reward===5 ? 'Kaart vol! De gast krijgt een gratis drankje.' : 'Nog één bestelling voor een gratis drankje.'}</p>
-          <button className={css.action} onClick={() => setReward(reward===5 ? 4 : 5)}>{reward===5 ? 'Opnieuw proberen' : 'Geef een stempel'} <Star size={16}/></button>
-        </>}
       </div>
     </div>
   );

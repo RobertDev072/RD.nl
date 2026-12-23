@@ -25,7 +25,7 @@ Een voorbeeld met ronde getallen. Stel, je verkoopt via een platform voor €3.0
 | 15% | € 450 |
 | 20% | € 600 |
 
-Een eigen webshop bij Lorvex kost €79 per maand (tot 100 producten), Lorvex Bestellen voor horeca heeft [eigen pakketten](/#prijs). In beide gevallen betaal je ook de inrichting en transactiekosten. Hoe hoger je omzet via eigen kanalen, hoe sneller dat verschil oploopt. Reken het voor je eigen omzet en commissie na voordat je beslist.
+Een eigen webshop bij Lorvex kost €79 per maand (tot 100 producten), Lorvex Bestellen voor horeca heeft [eigen pakketten](/#prijs). Voor de webshop betaal je ook de bouw. Bij allebei betaal je transactiekosten. Hoe hoger je omzet via eigen kanalen, hoe sneller dat verschil oploopt. Reken het voor je eigen omzet en commissie na voordat je beslist.
 
 
 ## Wat heb je nodig voor een eigen webshop?
