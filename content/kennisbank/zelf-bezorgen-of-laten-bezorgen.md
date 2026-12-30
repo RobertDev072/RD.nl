@@ -2,11 +2,14 @@
 title: Zelf bezorgen of laten bezorgen als restaurant?
 description: Bereken wat een eigen bezorger per bestelling kost. Vergelijk een rustige avond en een piekavond met de bezorgkosten op je platformfactuur.
 date: 2026-12-21
+updated: 2026-12-30
 keyword: zelf bezorgen of laten bezorgen
 category: Horeca
 ---
 
-**De kosten van zelf bezorgen hangen vooral af van het aantal ritten per betaald uur.** Deel de totale personeelskosten van een dienst door het aantal bezorgde bestellingen en tel daar de vervoerskosten per bestelling bij op.
+**Wat kost zelf bezorgen per bestelling?** Tel de personeelskosten en de vervoerskosten van dezelfde dienst bij elkaar op. Deel dat bedrag door het aantal bezorgde bestellingen.
+
+Stel dat je bezorger 10 ritten maakt. Op 4 ritten neemt hij één bestelling mee en op 6 ritten twee. Dat zijn 16 bestellingen. Bij 4 uur werk à € 20 inclusief werkgeverslasten en € 1 vervoer per bestelling kom je uit op (€ 80 + € 16) / 16 = **€ 6 per bestelling**. Gebruik voor je eigen berekening de werkelijke kosten van de dienst.
 
 ## Wat kost een bezorger op een rustige avond?
 
