@@ -3,6 +3,7 @@ title: Welk alternatief voor Thuisbezorgd past bij je restaurant?
 seoTitle: Alternatief voor Thuisbezorgd voor restaurants
 description: Vergelijk een ander platform, een eigen bestelpagina en telefonisch bestellen. Met de vragen die bepalen wat bij jouw restaurant past.
 date: 2026-12-21
+updated: 2026-12-31
 keyword: alternatief voor Thuisbezorgd
 category: Horeca
 ---
@@ -29,7 +30,7 @@ Let op wat er in dat percentage zit. Een tarief mét bezorgers vergelijk je alle
 
 - **Je bent net open.** Nog weinig mensen kennen je. Een platform kan dan helpen om gevonden te worden.
 - **Je hebt veel vaste gasten.** Geef ze een eigen link. Voor die bestellingen betaal je geen platformcommissie.
-- **Je hebt geen bezorger.** Begin met afhalen via je eigen pagina en laat bezorging bij het platform.
+- **Je hebt geen eigen bezorger.** Kun je ook tijdens de avondspits afhaalbestellingen op tijd meegeven? Zet dan op je eigen website bij de menukaart een knop ‘Bestellen om af te halen’. Zet het afhaaladres en de tijden ernaast. Zo kunnen vaste gasten makkelijk rechtstreeks bestellen op een pagina in de huisstijl van je zaak. Je kunt Thuisbezorgd blijven gebruiken om nieuwe gasten te bereiken. Bied daar alleen bezorging aan als die voor jouw zaak geregeld is.
 - **Je krijgt vooral telefoontjes.** Een online kaart met prijzen en afhaaltijden haalt een deel van die gesprekken weg.
 
 ## Moet je stoppen met Thuisbezorgd?
