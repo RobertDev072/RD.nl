@@ -27,7 +27,7 @@ Dit zijn de vaste pakketten van Lorvex. Ze geven ook een goed beeld van hoe de p
 | CRM op maat | vanaf € 2.950 | vanaf € 149 |
 | ERP en bedrijfssystemen | vanaf € 5.950 | vanaf € 249 |
 
-Alle bedragen in de tabel zijn exclusief btw. Bekijk op de [prijzenpagina](/prijzen) hoeveel tijd er per pakket is voor kleine wijzigingen.
+Alle bedragen in de tabel zijn exclusief btw. Op de [prijzenpagina](/prijzen) zie je hoeveel tijd elk pakket biedt voor wijzigingen of doorontwikkeling.
 
 ## Eenmalige kosten en vaste kosten
 
