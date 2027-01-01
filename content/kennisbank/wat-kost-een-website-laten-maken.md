@@ -1,18 +1,18 @@
 ---
 title: Wat kost een website laten maken in 2027?
-description: Wat kost een website laten maken in 2027? Eenmalige en maandelijkse kosten, prijzen per type site en waar je op let, met de vaste prijzen van Lorvex.
+description: Wat kost een website laten maken in 2027? Vergelijk de pakketten en bekijk wat je voor de bouw en de eerste twaalf maanden betaalt.
 date: 2026-11-09
-updated: 2026-12-15
+updated: 2027-01-01
 keyword: wat kost een website laten maken
 category: Websites
 service: websites-laten-maken
 ---
 
-Een van de eerste vragen die ondernemers stellen is: *wat kost een website laten maken?* Het eerlijke antwoord is dat het afhangt van wat je nodig hebt. In dit artikel lees je waar de prijs van afhangt, welke kosten eenmalig zijn en welke terugkomen, en waar je op let om niet te veel te betalen. Met concrete prijzen, zodat je weet waar je in 2027 aan toe bent.
+## Wat kost een website van vier pagina’s in het eerste jaar?
 
-## Kort antwoord
+Bij Lorvex, webbureau in Alkmaar, kost een website van vier pagina’s met pakket Start **€ 650 exclusief btw** voor de bouw en de eerste twaalf maanden, zonder extra’s. De bouw kost € 350. Voor het eerste jaar komt daar 12 × € 25 = € 300 bij. De minimale looptijd is twaalf maanden. Daarna kun je per maand opzeggen.
 
-In Nederland lopen de prijzen ver uiteen: van een paar honderd euro voor een eenvoudige site tot vele duizenden euro's voor een groot maatwerkproject. Bij Lorvex, webbureau in Alkmaar, kost een website van 4 pagina's **€350 eenmalig plus €25 per maand** voor hosting, domein, mail en onderhoud. Alle prijzen zijn exclusief btw, en je ziet eerst gratis een voorbeeldontwerp.
+Voor € 25 per maand krijg je hosting, een SSL-certificaat, een .nl-domein, één zakelijke mailbox, dagelijkse back-ups en updates. Elke maand heb je 30 minuten voor kleine wijzigingen.
 
 ## Wat kost welk type website?
 
@@ -27,7 +27,7 @@ Dit zijn de vaste pakketten van Lorvex. Ze geven ook een goed beeld van hoe de p
 | CRM op maat | vanaf € 2.950 | vanaf € 149 |
 | ERP en bedrijfssystemen | vanaf € 5.950 | vanaf € 249 |
 
-Het maandbedrag dekt hosting, domein, zakelijke mail, back-ups, updates en een aantal uur wijzigingen. Alle details staan op de [prijzenpagina](/prijzen).
+Alle bedragen in de tabel zijn exclusief btw. Bekijk op de [prijzenpagina](/prijzen) hoeveel tijd er per pakket is voor kleine wijzigingen.
 
 ## Eenmalige kosten en vaste kosten
 
